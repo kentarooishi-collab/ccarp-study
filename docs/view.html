@@ -35,12 +35,12 @@ main li { margin: .2em 0; }
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="../">← ポータル</a><a href="./">資料一覧</a><span class="sp"></span><a href="../slides/">スライド</a><a href="../drill/">問題演習</a></div></header>
+<header class="top"><div class="in"><a href="../">← ポータル</a><a href="./">資料一覧</a><span class="sp"></span><a href="../slides/">スライド</a><a href="../drill/">問題演習</a><a href="../cases/">実践編</a></div></header>
 <main id="doc"><p class="err">読み込んでいます…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
 (() => {
-  const DOCS = { guide: "01_study-guide.md", drill: "03_practice-200.md" };
+  const DOCS = { guide: "01_study-guide.md", drill: "03_practice-200.md", cases: "04_advanced-cases.md" };
   const d = new URLSearchParams(location.search).get("d");
   const el = document.getElementById("doc");
   if (!DOCS[d]) { el.innerHTML = '<p class="err">資料が見つかりません。<a href="./">資料一覧</a>から選んでください。</p>'; return; }

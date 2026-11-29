@@ -129,6 +129,11 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 .toplinks a { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; }
 .toplinks a:hover { border-color: var(--accent); color: var(--accent); }
 a.chip-btn { text-decoration: none; }
+.toplinks a.adv { border-color: var(--d-S); color: var(--d-S); }
+.next-track { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--d-S); border-radius: 14px; padding: 14px 18px; font-size: 13.5px; }
+.next-track b { font-size: 15px; }
+.next-track .go { font-weight: 700; color: var(--d-S); white-space: nowrap; }
+.next-track:hover { border-color: var(--d-S); }
 .slide-cta { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 1px; margin-top: 2px; }
 .slide-cta:hover { color: var(--accent); }
 
@@ -191,6 +196,7 @@ const DECK = "../slides/";
 const PORTAL = "../";
 const OBJ_SLIDE = { "3.1":11,"3.2":11,"3.3":14,"3.4":11,"3.5":14,"3.6":14,"3.7":12,"3.8":13,"4.1":18,"4.2":19,"4.3":19,"4.4":20,"4.5":18,"4.6":20,"1.1":25,"1.2":25,"1.3":24,"1.4":24,"1.5":25,"1.6":25,"5.1":29,"5.2":30,"5.3":29,"5.4":30,"5.5":30,"6.1":35,"6.2":35,"6.3":35,"6.4":35,"6.5":34,"2.1":39,"2.2":40,"2.3":40,"2.4":40,"2.5":40,"7.1":44,"7.2":44,"7.3":44 };
 const DOM_SLIDE = { I: 10, E: 17, S: 23, G: 28, C: 33, M: 38, P: 43 };
+const CASES_URL = "../cases/";
 const slideUrl = n => `${DECK}#slide-${n}`;
 const KEY = "ccarp-drill-v1";
 const EXAM_MIN = 120;
@@ -225,7 +231,7 @@ function home() {
   <header class="top">
     <div><p class="eyebrow">CLAUDE CERTIFIED ARCHITECT ・ PROFESSIONAL</p><h1>CCAR-P 問題演習</h1>
     <p class="sub">Exam Guide 第6章の学習目標38項目に沿った練習問題 ${Q.length}問</p></div>
-    <nav class="toplinks"><a href="${PORTAL}" target="_blank" rel="noopener">学習ポータル</a><a href="${DECK}" target="_blank" rel="noopener">学習ガイド（スライド）</a></nav>
+    <nav class="toplinks"><a href="${PORTAL}" target="_blank" rel="noopener">学習ポータル</a><a href="${DECK}" target="_blank" rel="noopener">学習ガイド（スライド）</a><a class="adv" href="${CASES_URL}" target="_blank" rel="noopener">実践編 14問</a></nav>
   </header>
   <p class="note">AIが作成した練習用の問題です。実試験の問題ではありません。合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行ってください。進み具合はこのブラウザにだけ保存されます。</p>
   <section class="strip" aria-label="全体の進み具合">
@@ -239,6 +245,7 @@ function home() {
     <button class="mode" data-act="weak"><b>苦手を復習（${wrong + flagged > 0 ? Q.filter(q => (store.hist[q.id] && !store.hist[q.id].last) || store.flags[q.id]).length : 0}問）</b><span>間違えた問題と、印をつけた問題</span></button>
     <button class="mode" data-act="random"><b>ランダムに20問</b><span>まだ解いていない問題を優先して出題</span></button>
   </section>
+  <a class="next-track" href="${CASES_URL}" target="_blank" rel="noopener"><span><b>次のステップ：実践編（上級ケース演習 14問）</b><br>200問で正答率7〜8割に届いたら、制約とデータから判断する記述式の演習へ</span><span class="go">実践編へ →</span></a>
   <section style="display:flex;flex-direction:column;gap:12px">
     <div class="sec-h"><h2>領域ごとに練習</h2><span class="hint">1問ずつ答え合わせと解説が出ます</span></div>
     <div class="domains">`;
