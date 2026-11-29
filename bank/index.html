@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P 問題バンク</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: an open shelf of contributed question sets — intake status on top, filters, list, then a single question sheet */
+:root {
+  --bg: #F4F3EE; --surface: #FDFCF9; --surface2: #E8E5DC; --ink: #1B2A3A; --muted: #4A5563; --line: #D3CBBD;
+  --accent: #3D5A80; --accent-soft: #E0E7F0; --ok: #2E7D4F; --ok-soft: #DDF0E3; --ng: #B23A3A; --ng-soft: #F6DEDC; --warn: #8A6D1E; --warn-soft: #F1E9D3;
+  --band: #18253A; --band-ink: #F4F3EE; --band-muted: #B9C4D2; --band-accent: #9DB6D8;
+  --d-I: #B8502A; --d-E: #C26A3E; --d-S: #2A6F75; --d-G: #2F7E86; --d-C: #3F8E8A; --d-M: #3D5A80; --d-P: #56739A;
+  --font-body: 'Noto Sans JP', system-ui, sans-serif; --font-head: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; --font-num: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121A22; --surface: #1A2530; --surface2: #23313E; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F;
+  --accent: #9DB6D8; --accent-soft: #22303F; --ok: #6CC48F; --ok-soft: #1E3A2A; --ng: #EF8A8A; --ng-soft: #432325; --warn: #D9BE6E; --warn-soft: #3A3320;
+  --band: #0B1117; --band-ink: #E8E4DC; --band-muted: #A9B4C0; --band-accent: #9DB6D8;
+  --d-I: #F0A47F; --d-E: #E8B48F; --d-S: #7CC3C8; --d-G: #8ED0D2; --d-C: #9FD6CF; --d-M: #9DB6D8; --d-P: #B5C7E0; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.8; }
+h1, h2, h3 { margin: 0; line-height: 1.35; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible, .opt:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.inner { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.nav { background: var(--band); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nav .inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-block: 10px; font-size: 13.5px; }
+.nav a { color: var(--band-ink); text-decoration: none; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; }
+.nav a:hover, .nav a.on { border-color: var(--band-accent); color: var(--band-accent); }
+.nav .sp { flex: 1; }
+.hero { background: var(--band); color: var(--band-ink); padding-block: 28px 32px; }
+.hero .inner { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-family: var(--font-num); font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--band-accent); }
+.hero h1 { font-family: var(--font-head); font-size: clamp(28px, 5vw, 40px); font-weight: 900; }
+.hero .lead { color: var(--band-muted); max-width: 50em; }
+.kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+.kpi { border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; min-width: 120px; }
+.kpi b { font-family: var(--font-num); font-size: 24px; }
+.kpi span { font-size: 12px; color: var(--band-muted); }
+main .inner { display: flex; flex-direction: column; gap: 28px; padding-block: 28px 80px; }
+.sec { display: flex; flex-direction: column; gap: 12px; }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-h h2 { font-family: var(--font-head); font-size: 21px; }
+.sec-h p { font-size: 13px; color: var(--muted); }
+.alert { border: 1px solid var(--ng); background: var(--ng-soft); border-radius: 12px; padding: 12px 16px; }
+.alert summary { cursor: pointer; font-weight: 700; color: var(--ng); }
+.alert.warn { border-color: var(--warn); background: var(--warn-soft); }
+.alert.warn summary { color: var(--warn); }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-top: 8px; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.tw th, .tw td { padding: 7px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tw th { background: var(--surface2); font-size: 12.5px; }
+.tw tr:last-child td { border-bottom: none; }
+.filters { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.frow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.frow .lb { color: var(--muted); min-width: 64px; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; }
+.chip.on { border-color: var(--dc, var(--ink)); box-shadow: inset 0 -3px 0 var(--dc, var(--ink)); font-weight: 700; }
+select { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 3px 8px; max-width: 100%; }
+.bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bar .sp { flex: 1; }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 16px; font-weight: 700; text-decoration: none; display: inline-block; }
+.btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--dc); border-radius: 12px; padding: 10px 14px; }
+.item:hover { border-color: var(--dc); }
+.item .t { font-weight: 700; font-size: 14.5px; line-height: 1.5; min-width: 0; }
+.item .m { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: var(--surface2); color: var(--muted); }
+.pill.draft { background: var(--warn-soft); color: var(--warn); }
+.pill.reviewed { background: var(--ok-soft); color: var(--ok); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.ng { background: var(--ng-soft); color: var(--ng); }
+.pill.case { background: var(--accent-soft); color: var(--accent); }
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.set { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); }
+.set:hover { border-color: var(--accent); }
+.set b { font-size: 14.5px; }
+.set span { font-size: 12.5px; color: var(--muted); }
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.how div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.how b { font-size: 14px; }
+.how .n { font-family: var(--font-num); font-weight: 700; color: var(--accent); font-size: 12.5px; }
+.empty { color: var(--muted); padding: 24px; text-align: center; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+.note { font-size: 12.5px; color: var(--muted); background: var(--surface2); border-radius: 10px; padding: 10px 14px; }
+
+/* sheet */
+.crumbs { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.link { background: none; border: none; color: var(--muted); padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.paper { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--dc); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--muted); }
+.tag { border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; color: var(--bg); background: var(--dc); }
+.paper h2 { font-family: var(--font-head); font-size: 21px; }
+.md { min-width: 0; }
+.md p { margin: .4em 0; }
+.md table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.md th, .md td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.md th { background: var(--surface2); font-size: 12.5px; }
+.md .tw { margin: .6em 0; }
+.md ul, .md ol { margin: .3em 0; padding-left: 1.4em; }
+.md code { background: var(--surface2); padding: 0 4px; border-radius: 4px; font-size: .92em; }
+.blk { display: flex; flex-direction: column; gap: 6px; }
+.blk h3 { font-size: 12.5px; font-family: var(--font-num); letter-spacing: .08em; color: var(--muted); }
+.req { display: flex; flex-wrap: wrap; gap: 8px; }
+.req span { background: var(--warn-soft); color: var(--warn); font-weight: 700; font-size: 13.5px; border-radius: 8px; padding: 4px 10px; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--bg); cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .L { font-family: var(--font-num); font-weight: 700; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--surface2); }
+.opt .T { padding-top: 2px; min-width: 0; }
+.opt.on { border-color: var(--ink); }
+.opt.on .L { background: var(--ink); color: var(--bg); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.right .L { background: var(--ok); color: var(--bg); }
+.opt.wrong { border-color: var(--ng); background: var(--ng-soft); }
+.opt.wrong .L { background: var(--ng); color: var(--bg); }
+.opt .why { grid-column: 2; font-size: 13px; color: var(--muted); }
+.opt.locked { cursor: default; }
+.sel { font-size: 13px; font-weight: 700; color: var(--accent); }
+.verdict { border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.verdict.ok { background: var(--ok-soft); }
+.verdict.ng { background: var(--ng-soft); }
+.verdict h3 { font-size: 16px; }
+.verdict.ok h3 { color: var(--ok); }
+.verdict.ng h3 { color: var(--ng); }
+.src { font-size: 12.5px; color: var(--muted); }
+.tasks { margin: 0; padding-left: 1.4em; font-weight: 700; }
+.fld { display: flex; flex-direction: column; gap: 4px; }
+.fld label { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fld label span { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+textarea { font: inherit; font-size: 14.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 72px; resize: vertical; width: 100%; }
+.ans { background: var(--accent-soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.ans h3 { font-size: 16px; color: var(--accent); }
+.ans ul { margin: 0; padding-left: 1.3em; }
+.score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.score label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.total { font-family: var(--font-num); font-size: 22px; font-weight: 700; }
+.related { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.related a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--ink); background: var(--surface); }
+.pager { display: flex; justify-content: space-between; gap: 10px; }
+@media (max-width: 720px) { .how, .score { grid-template-columns: 1fr 1fr; } .paper { padding: 16px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="inner"><a href="../">← ポータル</a><span class="sp"></span><a href="../slides/">スライド</a><a href="../drill/">200問</a><a href="../cases/">実践編</a><a class="on" href="./">問題バンク</a></div></nav>
+<header class="hero" id="hero"><div class="inner">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow">QUESTION BANK ・ 追加問題</p>
+    <h1>問題バンク</h1>
+    <p class="lead">AIなどで作った問題を、決まった形のMarkdownで置くと自動でチェックして取り込む場所です。基礎編・実践編とは別に、追加の問題がここにたまっていきます。</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<main><div class="inner" id="app"><p class="empty">問題を読み込んでいます…</p></div></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+const OBJ = {"1.1": "業務の課題をClaudeを使ったソリューションに落とし込む", "1.2": "入力→処理→出力→フィードバックの一連の構成を設計する", "1.3": "構成の型を選ぶ（ワークフロー、エージェント、拡張されたLLM）", "1.4": "マルチエージェントとオーケストレーションを設計する", "1.5": "複雑な問題を分解する手法を使う", "1.6": "価値の柱（効率・変革・生産性・コスト・性能SLA）に合わせる", "2.1": "トレードオフに基づいてモデルを選ぶ", "2.2": "システムプロンプト・テンプレート・ガードレールを設計する", "2.3": "プロンプト技法（zero-shot、few-shot、chain-of-thought）", "2.4": "コンテキストウィンドウを最適化し、トークンを管理する", "2.5": "再利用（キャッシュ、部品化したプロンプト、Skills）", "3.1": "ツール・エージェント構成の機能の肥大化を評価する", "3.2": "認証・認可の要件から、セキュリティの穴を見つける", "3.3": "精度とレイテンシのトレードオフを評価し、設定の理由を説明する", "3.4": "大規模な可観測性の課題を分析し、監視の方法を選ぶ", "3.5": "RAGパイプラインをチャンク分割・インデックスの方針とともに設計する", "3.6": "データの形と問い合わせの型に合った検索方法を選ぶ", "3.7": "接続方式（MCP／API・CLI／agent-to-agent）を評価して選ぶ", "3.8": "段階的に読み込む方式と、最初に全部載せる方式を比べる", "4.1": "評価指標を決める（精度・レイテンシ・コスト・安全性・セキュリティ）", "4.2": "複数の手法を組み合わせて評価データとテストの仕組みを設計する", "4.3": "A/Bテストを行い、反復的に改善する", "4.4": "問題を診断する（プロンプトの失敗、ハルシネーション、モデルの不適合）", "4.5": "トークン・レイテンシ・コストと性能のトレードオフを最適化する", "4.6": "ログと可観測性ツールで性能を監視する", "5.1": "ガードレールと安全の統制を実装する", "5.2": "LLMシステムのリスク・限界・故障モードを見つける", "5.3": "人が確認する（HITL）検証の方針を適用する", "5.4": "規制への準拠（GDPR、HIPAA、FedRAMP など）", "5.5": "倫理的な配慮（バイアス、公平性、透明性）", "6.1": "構造化されたヒアリングで要件を集める", "6.2": "構成の判断とトレードオフを説明する", "6.3": "フィードバックと期待値をそろえる（SLAを含む）", "6.4": "構成を文書化し、実装の手引きを渡す", "6.5": "各段階を支える（発見・設計・引継ぎ・監視・改善）", "7.1": "チーム向けにClaudeのツールと環境を設定する", "7.2": "AIを使ったツールで開発の流れを改善する", "7.3": "デバッグと運用上の問題解決を支援する"};
+const OBJ_SLIDE = {"3.1": 11, "3.2": 11, "3.3": 14, "3.4": 11, "3.5": 14, "3.6": 14, "3.7": 12, "3.8": 13, "4.1": 18, "4.2": 19, "4.3": 19, "4.4": 20, "4.5": 18, "4.6": 20, "1.1": 25, "1.2": 25, "1.3": 24, "1.4": 24, "1.5": 25, "1.6": 25, "5.1": 29, "5.2": 30, "5.3": 29, "5.4": 30, "5.5": 30, "6.1": 35, "6.2": 35, "6.3": 35, "6.4": 35, "6.5": 34, "2.1": 39, "2.2": 40, "2.3": 40, "2.4": 40, "2.5": 40, "7.1": 44, "7.2": 44, "7.3": 44};
+const REPO = "https://github.com/kentarooishi-collab/ccarp-study";
+const DN = { I: ["01", "Integration"], E: ["02", "Evaluation"], S: ["03", "Solution Design"], G: ["04", "Governance"], C: ["05", "Stakeholder"], M: ["06", "Models・Prompting"], P: ["07", "Dev Productivity"] };
+const TYPE = { single: "1つ選ぶ", multi: "複数選ぶ", case: "記述" };
+const LEVEL = { standard: "標準", advanced: "上級", expert: "超上級" };
+const RUB = [["c", "結論", 2, "どれを選ぶか（採用しない、もありうる）"], ["k", "制約との整合", 3, "要件・数値・前提と、結論の理由"], ["r", "比較・逆転条件", 2, "次善の案を退ける理由と、判断が逆転する条件"], ["v", "検証方法", 3, "何を、どう測って確かめるか"]];
+const KEY = "ccarp-bank-v1";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => { if (!s) return ""; const h = window.marked ? marked.parse(String(s).replace(/</g, "&lt;")) : `<p>${esc(s)}</p>`; return h.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>"); };
+const dc = d => `var(--d-${d})`;
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+let D = null, Q = [], st = load();
+let f = { d: "", type: "", level: "", status: "", set: "", author: "" };
+const app = document.getElementById("app"), hero = document.getElementById("hero");
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { r: {}, c: {} }; } catch (e) { return { r: {}, c: {} }; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+const res = q => { if (q.type === "case") { const c = st.c[q.id]; const s = c && c.s; return s && s.some(x => x !== null && x !== undefined && x !== "") ? { k: "ok", t: `${s.reduce((a, x) => a + (+x || 0), 0)} / 10点` } : null; } const r = st.r[q.id]; return r ? (r.ok ? { k: "ok", t: "正解" } : { k: "ng", t: "不正解" }) : null; };
+const filtered = () => Q.filter(q => (!f.d || q.domain === f.d) && (!f.type || (f.type === "choice" ? q.type !== "case" : q.type === "case")) && (!f.level || q.level === f.level) && (!f.status || q.status === f.status) && (!f.set || q.set === f.set) && (!f.author || q.author === f.author));
+
+function kpis() {
+  const s = D.stats, done = Q.filter(q => res(q)).length;
+  document.getElementById("kpis").innerHTML = [[s.total, "問題"], [D.sets.length, "セット"], [Q.filter(q => q.status === "reviewed").length, "確認済み"], [done, "解いた問題"], [new Date(D.generated).toLocaleDateString("ja-JP"), "最終取り込み"]].map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join("");
+}
+
+function board() {
+  hero.hidden = false; kpis();
+  const L = filtered();
+  const authors = [...new Set(Q.map(q => q.author))];
+  let h = "";
+  if (D.errors.length) h += `<details class="alert"><summary>取り込めなかった問題・ファイルが ${D.errors.length} 件あります</summary><div class="tw"><table><thead><tr><th>ファイル</th><th>行</th><th>問題</th><th>理由</th></tr></thead><tbody>${D.errors.map(e => `<tr><td><a href="${REPO}/blob/main/${esc(e.file)}#L${e.line}">${esc(e.file.replace("bank/inbox/", ""))}</a></td><td class="num">${e.line}</td><td>${esc(e.title)}</td><td>${esc(e.msg)}</td></tr>`).join("")}</tbody></table></div></details>`;
+  if (D.warnings.length) h += `<details class="alert warn"><summary>警告が ${D.warnings.length} 件あります（取り込みは済み）</summary><div class="tw"><table><thead><tr><th>ファイル</th><th>行</th><th>問題</th><th>内容</th></tr></thead><tbody>${D.warnings.map(e => `<tr><td>${esc(e.file.replace("bank/inbox/", ""))}</td><td class="num">${e.line}</td><td>${esc(e.title)}</td><td>${esc(e.msg)}</td></tr>`).join("")}</tbody></table></div></details>`;
+  h += `<section class="sec"><div class="sec-h"><h2>問題を選ぶ</h2><p>条件で絞り込んで、上から順に解けます</p></div>
+  <div class="filters">
+    <div class="frow"><span class="lb">領域</span><button class="chip ${f.d ? "" : "on"}" data-f="d" data-v="">すべて</button>${Object.entries(DN).map(([k, [ch, n]]) => { const c = Q.filter(q => q.domain === k).length; return c ? `<button class="chip ${f.d === k ? "on" : ""}" style="--dc:${dc(k)}" data-f="d" data-v="${k}">${ch} ${n}（${c}）</button>` : ""; }).join("")}</div>
+    <div class="frow"><span class="lb">形式</span>${[["", "すべて"], ["choice", "選択式"], ["case", "記述式"]].map(([v, t]) => `<button class="chip ${f.type === v ? "on" : ""}" data-f="type" data-v="${v}">${t}</button>`).join("")}
+      <span class="lb" style="margin-left:12px">レベル</span>${[["", "すべて"], ...Object.entries(LEVEL)].map(([v, t]) => `<button class="chip ${f.level === v ? "on" : ""}" data-f="level" data-v="${v}">${t}</button>`).join("")}</div>
+    <div class="frow"><span class="lb">確認</span>${[["", "すべて"], ["reviewed", "確認済みだけ"], ["draft", "未確認だけ"]].map(([v, t]) => `<button class="chip ${f.status === v ? "on" : ""}" data-f="status" data-v="${v}">${t}</button>`).join("")}
+      <span class="lb" style="margin-left:12px">作成</span><select id="fa" aria-label="作成者で絞り込む"><option value="">すべて</option>${authors.map(a => `<option ${f.author === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+      <span class="lb" style="margin-left:12px">セット</span><select id="fs" aria-label="セットで絞り込む"><option value="">すべて</option>${D.sets.map(s => `<option value="${esc(s.set)}" ${f.set === s.set ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select></div>
+  </div>
+  <div class="bar"><span class="num" style="font-weight:700">${L.length}問</span><span class="src">うち解いた問題 ${L.filter(q => res(q)).length}問</span><span class="sp"></span>${L.length ? `<a class="btn main" href="#q-${encodeURIComponent((L.find(q => !res(q)) || L[0]).id)}">${L.some(q => res(q)) ? "続きから解く" : "この条件で解き始める"}</a>` : ""}</div>
+  <div class="list">${L.length ? L.map(q => { const r = res(q); return `<a class="item" style="--dc:${dc(q.domain)}" href="#q-${encodeURIComponent(q.id)}"><span class="t">${esc(q.title)}</span>${r ? `<span class="pill ${r.k}">${r.t}</span>` : `<span class="pill">未回答</span>`}<span class="m"><span>${DN[q.domain][0]} ${DN[q.domain][1]}</span><span class="pill ${q.type === "case" ? "case" : ""}">${TYPE[q.type]}</span><span class="pill">${LEVEL[q.level]}</span><span class="pill ${q.status}">${q.status === "reviewed" ? "確認済み" : "未確認"}</span><span class="num">目標 ${q.obj.join("・")}</span><span>${esc(q.author)}</span></span></a>`; }).join("") : `<p class="empty">条件に合う問題がありません</p>`}</div></section>
+  <section class="sec"><div class="sec-h"><h2>問題セット</h2><p>MDファイル1つが1セット</p></div><div class="sets">${D.sets.map(s => `<button class="set" data-set="${esc(s.set)}"><b>${esc(s.title)}</b><span>${esc(s.author)} ・ ${s.date ? esc(s.date) + " ・ " : ""}${s.count}問${s.rejected ? `（取り込めなかった ${s.rejected}問）` : ""} ・ ${s.status === "reviewed" ? "確認済み" : "未確認"}</span></button>`).join("") || `<p class="empty">まだセットがありません</p>`}</div></section>
+  <section class="sec"><div class="sec-h"><h2>問題の追加のしかた</h2><p>置くだけで、数分後にこのページに反映されます</p></div>
+  <div class="how">
+    <div><span class="n">STEP 1</span><b>AIに作らせる</b><span><a href="${REPO}/blob/main/bank/PROMPT.md">指示文（PROMPT.md）</a>をAIに貼り、テーマと問題数を書き換える</span></div>
+    <div><span class="n">STEP 2</span><b>MDを置く</b><span>出てきたMDを <a href="${REPO}/upload/main/bank/inbox">bank/inbox にアップロード</a>（ブラウザでドラッグ＆ドロップ）</span></div>
+    <div><span class="n">STEP 3</span><b>自動でチェック</b><span>書式・答え・領域と学習目標・重複を確かめ、<a href="${REPO}/actions">Actions</a>に結果が出る</span></div>
+    <div><span class="n">STEP 4</span><b>ここに反映</b><span>エラーの問題は上の「取り込めなかった問題」に理由と行番号が出る。直して置き直す</span></div>
+  </div>
+  <p class="src">書式の詳細：<a href="${REPO}/blob/main/bank/FORMAT.md">FORMAT.md</a>。確認が済んだセットは、MDの先頭の <code>status: draft</code> を <code>reviewed</code> に変える。</p></section>
+  <p class="note">問題はAIが作成した練習用です。「未確認」の問題は、計算や解答を人や別のAIでまだ確かめていません。実試験の問題ではなく、合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行ってください。回答はこのブラウザにだけ保存されます。</p>`;
+  app.innerHTML = h;
+}
+
+function sheet(id) {
+  const q = Q.find(x => x.id === id); if (!q) return board();
+  hero.hidden = true;
+  const L = filtered(); const seq = L.includes(q) ? L : Q; const k = seq.indexOf(q), prev = seq[k - 1], next = seq[k + 1];
+  let h = `<div class="sec"><div class="crumbs"><a class="link" href="#">← 一覧へ</a><span class="num">${k + 1} / ${seq.length}</span></div>
+  <article class="paper" style="--dc:${dc(q.domain)}">
+    <div class="meta"><span class="tag">${DN[q.domain][0]} ${DN[q.domain][1]}</span><span class="pill ${q.type === "case" ? "case" : ""}">${TYPE[q.type]}</span><span class="pill">${LEVEL[q.level]}</span><span class="pill ${q.status}">${q.status === "reviewed" ? "確認済み" : "未確認"}</span><span class="num">目標 ${q.obj.join("・")}</span><span>${esc(q.author)} ・ ${esc(q.set)}</span></div>
+    <h2>${esc(q.title)}</h2>`;
+  if (q.type === "case") h += caseBody(q); else h += choiceBody(q);
+  h += `</article>`;
+  if (q.type === "case") h += caseForm(q);
+  h += `<section class="blk"><h3>関連する基礎編</h3><div class="related">${q.obj.map(o => `<a href="../drill/#o-${o.replace(".", "-")}">200問：目標${o} ${esc(OBJ[o] || "")}</a>`).join("")}${[...new Set(q.obj.map(o => OBJ_SLIDE[o]).filter(Boolean))].map(n => `<a href="../slides/#slide-${n}">スライド p.${n}</a>`).join("")}</div></section>
+  <div class="pager">${prev ? `<a class="btn" href="#q-${encodeURIComponent(prev.id)}">← 前の問題</a>` : "<span></span>"}${next ? `<a class="btn main" href="#q-${encodeURIComponent(next.id)}">次の問題 →</a>` : `<a class="btn main" href="#">一覧へ戻る</a>`}</div></div>`;
+  app.innerHTML = h; window.scrollTo({ top: 0 });
+}
+function choiceBody(q) {
+  const r = st.r[q.id]; const chosen = (r && r.ans) || (window._sel && window._sel.id === q.id ? window._sel.ans : []); const shown = !!r; const multi = q.type === "multi";
+  let h = `<div class="blk md">${md(q.stem)}</div><p class="sel">${multi ? `${q.answer.length}つ選んでください` : "1つ選んでください"}</p><div class="opts" role="${multi ? "group" : "radiogroup"}">`;
+  Object.entries(q.options).forEach(([L, T]) => {
+    let cls = "opt" + (chosen.includes(L) ? " on" : "");
+    if (shown) { cls += " locked"; if (q.answer.includes(L)) cls += " right"; else if (chosen.includes(L)) cls += " wrong"; }
+    const why = shown && q.whyNot && q.whyNot[L] ? `<span class="why">${esc(q.whyNot[L])}</span>` : "";
+    h += `<label class="${cls}"><input type="${multi ? "checkbox" : "radio"}" name="opt" value="${L}" ${chosen.includes(L) ? "checked" : ""} ${shown ? "disabled" : ""}><span class="L">${L}</span><span class="T">${esc(T)}</span>${why}</label>`;
+  });
+  h += `</div>`;
+  if (shown) h += `<div class="verdict ${r.ok ? "ok" : "ng"}"><h3>${r.ok ? "正解" : "不正解"}　正解は ${q.answer.join("・")}</h3><div class="md">${md(q.explanation)}</div>${q.source ? `<p class="src">出典の目安：${esc(q.source)}</p>` : ""}</div><div class="bar"><button class="btn" data-act="retry">もう一度解く</button></div>`;
+  else h += `<div class="bar"><button class="btn main" data-act="check" ${chosen.length !== q.answer.length ? "disabled" : ""}>答え合わせ</button><span class="src">A〜F キーで選択、Enter で答え合わせ</span></div>`;
+  return h;
+}
+function caseBody(q) {
+  let h = `<div class="blk"><h3>状況</h3><div class="md">${md(q.situation)}</div></div>`;
+  if (q.data) h += `<div class="blk"><h3>データ</h3><div class="md">${md(q.data)}</div></div>`;
+  if (q.req && q.req.length) h += `<div class="blk"><h3>満たすべき要件</h3><div class="req">${q.req.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>`;
+  if (q.cands && Object.keys(q.cands).length) h += `<div class="blk"><h3>候補</h3><div class="opts">${Object.entries(q.cands).map(([k, t]) => `<div class="opt locked"><span class="L">${k}</span><span class="T">${esc(t)}</span></div>`).join("")}</div></div>`;
+  h += `<div class="blk"><h3>設問</h3><ol class="tasks">${q.tasks.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`;
+  return h;
+}
+function caseForm(q) {
+  const c = st.c[q.id] || { a: {}, s: [null, null, null, null] };
+  let h = `<section class="paper" style="--dc:var(--ink)"><div class="sec-h"><h2 style="font-size:18px">あなたの判断</h2><p class="src" id="saved">入力は自動で保存されます</p></div>
+  ${RUB.map(([k, n, p, d]) => `<div class="fld"><label for="f-${k}">${n}（${p}点）<span>${d}</span></label><textarea id="f-${k}" data-k="${k}">${esc((c.a || {})[k] || "")}</textarea></div>`).join("")}`;
+  if (!c.open) h += `<div class="bar"><button class="btn main" data-act="reveal">解答例と採点基準を見る</button><span class="src">書き終えてから開くのがおすすめ</span></div>`;
+  else h += `<div class="ans"><h3>解答例</h3><p><b>${esc(q.conclusion)}</b></p>${q.why && q.why.length ? `<ul>${q.why.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${q.verify ? `<div><b>検証：</b>${md(q.verify)}</div>` : ""}${q.source ? `<p class="src">根拠の目安：${esc(q.source)}</p>` : ""}</div>
+    <div class="score">${RUB.map(([k, n, p], i) => `<label>${n}<select data-i="${i}" aria-label="${n}の点数"><option value="">—</option>${Array.from({ length: p + 1 }, (_, v) => `<option value="${v}" ${c.s[i] !== null && c.s[i] !== undefined && c.s[i] !== "" && +c.s[i] === v ? "selected" : ""}>${v} / ${p}</option>`).join("")}</select></label>`).join("")}</div>
+    <p>合計 <span class="total" id="total">${(c.s || []).reduce((a, x) => a + (+x || 0), 0)}</span> / 10 点</p>`;
+  return h + `</section>`;
+}
+
+const cur = () => { const m = (location.hash || "").match(/^#q-(.+)$/); return m ? Q.find(x => x.id === decodeURIComponent(m[1])) : null; };
+app.addEventListener("click", e => {
+  const ch = e.target.closest("[data-f]"); if (ch) { f[ch.dataset.f] = ch.dataset.v; board(); return; }
+  const s = e.target.closest("[data-set]"); if (s) { f = { d: "", type: "", level: "", status: "", set: s.dataset.set, author: "" }; board(); window.scrollTo({ top: 0 }); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return; const q = cur(); if (!q) return;
+  if (b.dataset.act === "check") check(q);
+  if (b.dataset.act === "retry") { delete st.r[q.id]; window._sel = null; save(); sheet(q.id); }
+  if (b.dataset.act === "reveal") { st.c[q.id] = st.c[q.id] || { a: {}, s: [null, null, null, null] }; st.c[q.id].open = true; save(); sheet(q.id); }
+});
+app.addEventListener("change", e => {
+  if (e.target.id === "fa") { f.author = e.target.value; return board(); }
+  if (e.target.id === "fs") { f.set = e.target.value; return board(); }
+  const q = cur(); if (!q) return;
+  if (e.target.name === "opt") choose(q, e.target.value);
+  if (e.target.matches("select[data-i]")) { const c = st.c[q.id]; c.s[+e.target.dataset.i] = e.target.value === "" ? null : +e.target.value; save(); document.getElementById("total").textContent = c.s.reduce((a, x) => a + (+x || 0), 0); }
+});
+app.addEventListener("input", e => {
+  const q = cur(); if (!q || !e.target.matches("textarea[data-k]")) return;
+  st.c[q.id] = st.c[q.id] || { a: {}, s: [null, null, null, null] }; st.c[q.id].a[e.target.dataset.k] = e.target.value; save();
+  const s = document.getElementById("saved"); if (s) s.textContent = "保存しました";
+});
+function choose(q, L) {
+  if (st.r[q.id]) return;
+  let a = window._sel && window._sel.id === q.id ? window._sel.ans : [];
+  a = q.type === "multi" ? (a.includes(L) ? a.filter(x => x !== L) : (a.length < q.answer.length ? a.concat(L) : a)) : [L];
+  window._sel = { id: q.id, ans: a }; sheet(q.id);
+}
+function check(q) {
+  const a = (window._sel && window._sel.id === q.id) ? window._sel.ans : []; if (a.length !== q.answer.length) return;
+  st.r[q.id] = { ans: a, ok: same(a, q.answer), t: Date.now() }; window._sel = null; save(); sheet(q.id);
+}
+document.addEventListener("keydown", e => {
+  const q = cur(); if (!q || q.type === "case" || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("textarea, select")) return;
+  const k = e.key.toUpperCase();
+  if (q.options[k]) { e.preventDefault(); choose(q, k); }
+  else if (e.key === "Enter" && !st.r[q.id]) { e.preventDefault(); check(q); }
+});
+function route() {
+  const h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  let m;
+  if ((m = h.match(/^q-(.+)$/))) return sheet(m[1]);
+  if ((m = h.match(/^d-([IESGCMP])$/))) f = { d: m[1], type: "", level: "", status: "", set: "", author: "" };
+  if ((m = h.match(/^set-(.+)$/))) f = { d: "", type: "", level: "", status: "", set: m[1], author: "" };
+  board();
+}
+fetch("data/bank.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  D = d; Q = d.questions; window.addEventListener("hashchange", route); route();
+}).catch(() => { app.innerHTML = `<p class="empty">問題データを読み込めませんでした。少し待ってから再読み込みしてください（取り込み直後は数分かかることがあります）。</p>`; });
+</script>
+</body>
+</html>
