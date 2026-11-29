@@ -183,7 +183,7 @@ document.getElementById("tools").innerHTML = [
   ["基礎編", D.app, "PRACTICE", "問題演習 200問", `${D.total}問。模擬試験・領域別の練習・成績表`, "問題演習を開く →", ""],
   ["実践編", D.cases, "ADVANCED", `上級ケース演習 ${D.caseList.length}問`, `記述式。網羅版${D.caseList.filter(c => c.level === "standard").length}問＋超上級${D.caseList.filter(c => c.level === "expert").length}問`, "実践編を開く →", "adv"],
   ["追加", D.bank, "QUESTION BANK", "問題バンク", "AIで追加した問題を自動で取り込む。<span id=\"bankCount\"></span>", "問題バンクを開く →", "bank"],
-  ["資料", D.drive, "DOCS", "資料", "学習ガイド・200問・実践編14問（Markdown）", "資料を開く →", ""]
+  ["資料", D.drive, "DOCS", "資料", "学習ガイド・200問・実践編54問（Markdown）", "資料を開く →", ""]
 ].map(([t, h, k, b, s, g, c]) => `<a class="tool ${c}" href="${esc(h)}"><span class="trk">${t}</span><span class="k">${k}</span><b>${b}</b><span>${s}</span><span class="go">${g}</span></a>`).join("");
 const std = D.caseList.filter(c => c.level === "standard"), xp = D.caseList.filter(c => c.level === "expert");
 document.getElementById("advGrid").innerHTML = `<div class="lv"><h3>網羅版<span>${std.length}問</span></h3><p>標準レベル。38の学習目標すべてを、各領域5問以上で。領域を選んで始められます。</p>
@@ -213,7 +213,7 @@ document.getElementById("doms").innerHTML = D.domains.map(d => {
   </details>`;
 }).join("");
 
-document.getElementById("drive").innerHTML = [A(D.drive, "資料一覧"), A(D.guideMd, "学習ガイドMD（v2）"), A(D.drillMd, "問題演習200問MD"), A(D.casesMd, "実践編14問MD")].join("");
+document.getElementById("drive").innerHTML = [A(D.drive, "資料一覧"), A(D.guideMd, "学習ガイドMD（v2）"), A(D.drillMd, "問題演習200問MD"), A(D.casesMd, "実践編54問MD")].join("");
 if (D.bankData) {
   fetch(D.bankData, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(b => {
     if (!b) return;

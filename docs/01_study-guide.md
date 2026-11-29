@@ -11,7 +11,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 問題数・時間 | 63問・120分（1問あたり約1分50秒） |
+| 問題数・時間 | 63問・120分（1問あたり約1分54秒） |
 | 形式 | 単一選択と複数選択（選ぶ数は問題に書かれる） |
 | 合格ライン | 換算スコア720（100〜1,000）。正答率72%ではない |
 | 結果 | 合否、換算スコア、領域ごとの正答率 |
@@ -283,7 +283,7 @@
 
 ## 6. 出典（2026-11-29 に原典を確認）
 
-- Exam Guide v1.0（2026年7月）：[Drive](https://anthropic-partners.skilljar.com/page/partner-certifications)
+- Exam Guide v1.0（2026年7月）：[公式ページ（Skilljar）](https://anthropic-partners.skilljar.com/page/partner-certifications)
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)（2024-12）
 - [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)（2025-06）
 - [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09）
