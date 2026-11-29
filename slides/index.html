@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P 学習ガイド（スライド）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
+<style>
+:root {
+  --ink: #1B2A3A;
+  --ink2: #2C3E50;
+  --paper: #F7F5F0;
+  --paper2: #EDE8DE;
+  --card: #FDFCF9;
+  --muted: #4A5563;
+  --line: #D8D1C4;
+  --arrow: #A89F8F;
+  --p1: #B8502A;
+  --p2: #2A6F75;
+  --p3: #3D5A80;
+  --p4: #8A6D1E;
+  --p1s: #F5E2D8;
+  --p2s: #DCECEC;
+  --p3s: #E0E7F0;
+  --p4s: #F1E9D3;
+  --l1: #F0A47F;
+  --l2: #7CC3C8;
+  --l3: #9DB6D8;
+  --l4: #D9BE6E;
+  --dvtext: #C9D3DC;
+}
+
+body { font-family: 'Noto Sans JP', Arial, sans-serif; color: #1B2A3A; }
+
+section {
+  counter-increment: page;
+  background: #F7F5F0;
+  color: #1B2A3A;
+  font-family: 'Noto Sans JP', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 { font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', Arial, sans-serif; margin: 0; }
+
+/* ---------- common text ---------- */
+.eyebrow { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--p1); margin: 0 0 12px; }
+.title { font-size: 56px; font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0 0 16px; }
+.lead { font-size: 28px; line-height: 1.6; color: var(--muted); margin: 0 0 36px; }
+.body { font-size: 28px; line-height: 1.6; color: var(--ink); margin: 0; }
+.small { font-size: 24px; line-height: 1.55; color: var(--muted); margin: 0; }
+.spacer { flex: 1; }
+
+.pt2 .eyebrow { color: var(--p2); }
+.pt3 .eyebrow { color: var(--p3); }
+.pt4 .eyebrow { color: var(--p4); }
+
+/* ---------- footer ---------- */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; height: 36px; display: flex; justify-content: space-between; align-items: center; }
+.foot-label { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; color: var(--muted); margin: 0; }
+.pageno { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; color: var(--muted); margin: 0; }
+.pageno::after { content: counter(page); }
+
+/* ---------- layout ---------- */
+.row { display: flex; flex-direction: row; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.grid5 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 20px; }
+.f1 { flex: 1; min-width: 0; }
+
+/* ---------- cards ---------- */
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card.tint1 { background: var(--p1s); border-color: var(--p1s); }
+.card.tint2 { background: var(--p2s); border-color: var(--p2s); }
+.card.tint3 { background: var(--p3s); border-color: var(--p3s); }
+.card.tint4 { background: var(--p4s); border-color: var(--p4s); }
+.card.top1 { border-top: 8px solid var(--p1); }
+.card.top2 { border-top: 8px solid var(--p2); }
+.card.top3 { border-top: 8px solid var(--p3); }
+.card.top4 { border-top: 8px solid var(--p4); }
+.card.topk { border-top: 8px solid var(--ink); }
+.card-tag { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 1px; color: var(--p1); margin: 0; }
+.pt2 .card-tag { color: var(--p2); }
+.pt3 .card-tag { color: var(--p3); }
+.pt4 .card-tag { color: var(--p4); }
+.card-title { font-size: 32px; font-weight: 700; line-height: 1.35; color: var(--ink); margin: 0; }
+.card-text { font-size: 24px; line-height: 1.6; color: var(--muted); margin: 0; }
+.card-strong { font-size: 24px; line-height: 1.6; font-weight: 700; color: var(--ink); margin: 0; }
+.card-list { font-size: 24px; line-height: 1.6; color: var(--muted); margin: 0; padding-left: 32px; }
+.icon { width: 48px; height: 48px; color: var(--p1); }
+.pt2 .icon { color: var(--p2); }
+.pt3 .icon { color: var(--p3); }
+.pt4 .icon { color: var(--p4); }
+
+/* ---------- flow steps ---------- */
+.flow { display: flex; flex-direction: row; align-items: stretch; gap: 16px; }
+.step { flex: 1; min-width: 0; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.step.hl { background: var(--ink); border-color: var(--ink); }
+.step-n { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--p1); margin: 0; }
+.pt2 .step-n { color: var(--p2); }
+.pt3 .step-n { color: var(--p3); }
+.pt4 .step-n { color: var(--p4); }
+.step-t { font-size: 28px; font-weight: 700; line-height: 1.4; color: var(--ink); margin: 0; }
+.step-d { font-size: 24px; line-height: 1.55; color: var(--muted); margin: 0; }
+.step.hl .step-n { color: var(--l1); }
+.step.hl .step-t { color: var(--paper); }
+.step.hl .step-d { color: var(--dvtext); }
+.arr { width: 48px; height: 24px; background: var(--arrow); align-self: center; flex: none; }
+.arr-d { width: 24px; height: 40px; background: var(--arrow); align-self: center; flex: none; }
+
+/* ---------- pills ---------- */
+.pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.pill { font-size: 24px; font-weight: 700; line-height: 1.3; padding: 8px 20px; border-radius: 40px; background: var(--paper2); color: var(--ink); margin: 0; }
+.pill.p1 { background: var(--p1); color: var(--card); }
+.pill.p2 { background: var(--p2); color: var(--card); }
+.pill.p3 { background: var(--p3); color: var(--card); }
+.pill.p4 { background: var(--p4); color: var(--card); }
+.pill.k { background: var(--ink); color: var(--card); }
+.pill.line { background: var(--card); border: 2px solid var(--line); color: var(--muted); }
+
+/* ---------- callouts ---------- */
+.callout { background: var(--ink); border-radius: 16px; padding: 28px 40px; box-sizing: border-box; display: flex; flex-direction: row; align-items: center; gap: 24px; }
+.callout-icon { width: 44px; height: 44px; color: var(--l1); flex: none; }
+.callout-text { font-size: 28px; line-height: 1.55; color: var(--paper); margin: 0; }
+.note { background: var(--p1s); border-left: 8px solid var(--p1); border-radius: 12px; padding: 22px 32px; box-sizing: border-box; }
+.pt2 .note { background: var(--p2s); border-left: 8px solid var(--p2); }
+.pt3 .note { background: var(--p3s); border-left: 8px solid var(--p3); }
+.pt4 .note { background: var(--p4s); border-left: 8px solid var(--p4); }
+.note-text { font-size: 24px; line-height: 1.6; color: var(--ink); margin: 0; }
+
+/* ---------- tables ---------- */
+.tbl { width: 100%; font-family: 'Noto Sans JP', Arial, sans-serif; font-size: 24px; color: var(--ink); }
+.tbl-head { background: var(--paper2); }
+.tbl-alt { background: var(--card); }
+
+/* ---------- divider (chapter cover) ---------- */
+.divider { background: #1B2A3A; color: #F7F5F0; flex-direction: row; align-items: center; gap: 72px; padding: 128px 128px 200px; }
+.dv-num { font-family: 'Space Grotesk', 'Zen Kaku Gothic New', Arial, sans-serif; font-size: 300px; font-weight: 700; line-height: 1; color: var(--l1); margin: 0; width: 500px; flex: none; }
+.dv-word { font-family: 'Space Grotesk', 'Zen Kaku Gothic New', Arial, sans-serif; font-size: 160px; font-weight: 700; line-height: 1; color: var(--l1); margin: 0; width: 500px; flex: none; }
+.dv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.dv-part { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--l1); margin: 0; }
+.dv-title { font-family: 'Space Grotesk', 'Zen Kaku Gothic New', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #F7F5F0; }
+.dv-jp { font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', Arial, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.45; color: var(--dvtext); margin: 0 0 12px; }
+.dv-label { font-size: 24px; font-weight: 700; color: #F7F5F0; margin: 8px 0 0; }
+.dv-goals { font-size: 28px; line-height: 1.6; color: var(--dvtext); margin: 0; padding-left: 36px; }
+.dv-meta { font-size: 24px; line-height: 1.5; color: #A3B3C2; margin: 8px 0 0; }
+.dv-bar { position: absolute; left: 128px; bottom: 72px; width: 1664px; display: flex; flex-direction: row; gap: 8px; }
+.dv-step { flex: 1; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; text-align: center; padding: 8px 0; border-radius: 8px; background: #2C3E50; color: #A3B3C2; margin: 0; }
+.dv-step.on { background: var(--l1); color: #1B2A3A; }
+.dvp2 .dv-num, .dvp2 .dv-part { color: var(--l2); }
+.dvp3 .dv-num, .dvp3 .dv-part { color: var(--l3); }
+.dvp4 .dv-num, .dvp4 .dv-part { color: var(--l4); }
+.dvp2 .dv-step.on { background: var(--l2); }
+.dvp3 .dv-step.on { background: var(--l3); }
+.dvp4 .dv-step.on { background: var(--l4); }
+
+/* ---------- cover ---------- */
+.cover { flex-direction: row; align-items: center; gap: 96px; padding: 128px; }
+.cv-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.cv-title { font-size: 96px; font-weight: 900; line-height: 1.15; color: var(--ink); }
+.cv-sub { font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', Arial, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.5; color: var(--muted); margin: 0; }
+.cv-rule { width: 120px; height: 8px; background: var(--p1); }
+.cv-meta { font-size: 24px; line-height: 1.6; color: var(--muted); margin: 0; }
+.cv-tiles { width: 640px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tile { border-radius: 14px; padding: 18px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; }
+.tile.t1 { background: var(--p1); }
+.tile.t2 { background: var(--p2); }
+.tile.t3 { background: var(--p3); }
+.tile.t4 { background: var(--p4); }
+.tile-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: #FDFCF9; margin: 0; }
+.tile-t { font-size: 24px; font-weight: 700; line-height: 1.35; color: #FDFCF9; margin: 0; }
+
+/* ---------- agenda / map ---------- */
+.ag-part { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; margin: 0; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+.ag-row { display: flex; flex-direction: row; align-items: center; gap: 20px; }
+.ag-num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; color: #FDFCF9; width: 64px; padding: 6px 0; text-align: center; border-radius: 10px; margin: 0; flex: none; }
+.ag-num.t1 { background: var(--p1); }
+.ag-num.t2 { background: var(--p2); }
+.ag-num.t3 { background: var(--p3); }
+.ag-num.t4 { background: var(--p4); }
+.ag-num.tk { background: var(--ink); }
+.ag-title { font-size: 28px; font-weight: 700; color: var(--ink); margin: 0; }
+.ag-en { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; color: var(--muted); margin: 0; }
+.ag-page { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; color: var(--muted); margin: 0; flex: none; }
+
+.map-head { border-radius: 14px; padding: 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; }
+.map-head.t1 { background: var(--p1); }
+.map-head.t2 { background: var(--p2); }
+.map-head.t3 { background: var(--p3); }
+.map-head.t4 { background: var(--p4); }
+.map-part { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #FDFCF9; margin: 0; }
+.map-name { font-size: 24px; font-weight: 700; line-height: 1.4; color: #FDFCF9; margin: 0; }
+.map-box { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; }
+.map-jp { font-size: 28px; font-weight: 700; line-height: 1.35; color: var(--ink); margin: 0; }
+.map-en { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; line-height: 1.3; color: var(--muted); margin: 0; }
+
+/* ---------- timeline ---------- */
+.tl-col { flex: 1; min-width: 0; border-top: 6px solid var(--line); display: flex; flex-direction: column; gap: 16px; padding-right: 28px; }
+.tl-dot { width: 32px; height: 32px; background: var(--p1); margin-top: -19px; }
+.tl-dot.now { background: var(--ink); }
+.tl-date { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 32px; font-weight: 700; color: var(--p1); margin: 0; }
+.tl-date.now { color: var(--ink); }
+
+/* ---------- bars ---------- */
+.bar-track { height: 28px; background: var(--paper2); border-radius: 14px; overflow: hidden; }
+.bar-fill { height: 28px; border-radius: 14px; background: var(--p1); }
+
+/* ---------- motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0px); } }
+.rise { animation: rise 0.5s ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+/* ---------- CCAR-P additions ---------- */
+.src-list { display: flex; flex-direction: column; gap: 18px; }
+.src-row { display: flex; flex-direction: row; gap: 18px; align-items: flex-start; }
+.src-key { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: #FDFCF9; width: 48px; text-align: center; padding: 4px 0; border-radius: 8px; margin: 0; flex: none; }
+.src-key.ka { background: var(--p1); }
+.src-key.kb { background: var(--p2); }
+.src-key.kc { background: var(--p3); }
+.src-t { font-size: 24px; font-weight: 700; line-height: 1.45; color: var(--ink); margin: 0; }
+.src-d { font-size: 24px; line-height: 1.5; color: var(--muted); margin: 0; }
+
+.wrow { display: grid; grid-template-columns: 56px 560px 1fr 120px 200px; gap: 24px; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--line); }
+.wname { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0; }
+.wch { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--muted); margin: 0; }
+.wpct { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: var(--ink); text-align: right; margin: 0; }
+.bar-fill.f2 { background: var(--p2); }
+.bar-fill.f3 { background: var(--p3); }
+
+.layer { display: grid; grid-template-columns: 240px 1fr 1fr; gap: 0; border-radius: 12px; overflow: hidden; background: var(--card); border: 2px solid var(--line); }
+.layer-k { background: var(--p2); padding: 18px 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+.layer-kt { font-size: 28px; font-weight: 700; color: #FDFCF9; margin: 0; }
+.layer-c { padding: 18px 28px; box-sizing: border-box; }
+.layer-c2 { padding: 18px 28px; box-sizing: border-box; background: var(--p2s); }
+
+.time-row { display: flex; flex-direction: row; gap: 8px; }
+.time-blk { border-radius: 12px; padding: 18px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; }
+.time-blk.b1 { background: var(--p4); }
+.time-blk.b2 { background: var(--p1); }
+.time-blk.b3 { background: var(--p2); }
+.time-h { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: #FDFCF9; margin: 0; }
+.time-t { font-size: 24px; font-weight: 700; color: #FDFCF9; margin: 0; }
+.crit { font-size: 24px; line-height: 1.5; color: var(--muted); margin: 0; width: 560px; flex: none; }
+
+/* ---------- objective checklist ---------- */
+.obj-list { display: flex; flex-direction: column; gap: 0; }
+.obj-row { display: grid; grid-template-columns: 72px 1fr 520px; gap: 24px; align-items: center; padding: 12px 0; border-bottom: 2px solid var(--line); }
+.obj-head { padding-top: 0; }
+.obj-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--muted); margin: 0; }
+.obj-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: var(--ink); margin: 0; }
+.obj-w { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0; }
+.obj-new { color: var(--p1); }
+.kv { display: grid; grid-template-columns: 300px 1fr; gap: 0; border-top: 2px solid var(--line); }
+.kv-k { font-size: 24px; font-weight: 700; color: var(--ink); margin: 0; padding: 12px 0; border-bottom: 2px solid var(--line); }
+.kv-v { font-size: 24px; line-height: 1.5; color: var(--muted); margin: 0; padding: 12px 0; border-bottom: 2px solid var(--line); }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1.1; color: var(--ink); margin: 0; }
+
+/* ---------- viewer ---------- */
+html, body { margin: 0; height: 100%; background: #0E151C; overflow: hidden; }
+.viewer { position: fixed; inset: 0 0 56px 0; display: grid; place-items: center; }
+.stage-box { position: relative; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; box-shadow: 0 8px 40px rgba(0,0,0,.45); }
+.deck { position: relative; width: 1920px; height: 1080px; counter-reset: page; }
+.deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.deck > section:not(.active) { display: none !important; }
+.deck aside { display: none; }
+x-shape, x-icon { display: block; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 58% 30%, 58% 0, 100% 50%, 58% 100%, 58% 70%, 0 70%); }
+x-shape[kind="ellipse"] { border-radius: 50%; }
+.icon svg, .callout-icon svg, x-icon svg { width: 100%; height: 100%; }
+.bar-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); background: #141C25; color: #E8E4DC; font-family: 'Noto Sans JP', system-ui, sans-serif; font-size: 14px; }
+.bar-nav a, .bar-nav button, .bar-nav select { font: inherit; color: #E8E4DC; background: #1C2733; border: 1px solid #33424F; border-radius: 8px; padding: 6px 12px; text-decoration: none; cursor: pointer; }
+.bar-nav a:hover, .bar-nav button:hover { border-color: #F0A47F; }
+.bar-nav select { max-width: 46vw; }
+.bar-nav .count { font-family: 'Space Grotesk', sans-serif; min-width: 64px; text-align: center; }
+.bar-nav .sp { flex: 1; }
+@media (max-width: 640px) { .bar-nav .hide-s { display: none; } }
+</style>
+</head>
+<body>
+<div class="viewer" id="viewer"><div class="stage-box" id="box"><div class="stage" id="stage"><div class="deck" id="deck">
+<section id="cover" class="cover" data-transition="fade">
+<div class="cv-left">
+<p class="eyebrow">CLAUDE CERTIFIED ARCHITECT ・ PROFESSIONAL</p>
+<h1 class="cv-title">CCAR-P<br>学習ガイド</h1>
+<div class="cv-rule"></div>
+<p class="cv-sub">不足している領域を、どこで学び、<br>どう確かめるかを7領域ごとに図解で整理</p>
+<p class="cv-meta"><a href="../"><b>学習ポータル</b></a> ・ <a href="../drill/"><b>問題演習（200問）</b></a></p>
+<p class="cv-meta">2026年11月29日時点 ・ 「05_不足領域の学習先と進め方」をもとに再構成 ・ Claude Associate 学習ガイドの続編</p>
+</div>
+<div class="cv-tiles">
+<div class="tile t1 rise" style="--i:0"><p class="tile-n">19%</p><p class="tile-t">01 Integration</p></div>
+<div class="tile t1 rise" style="--i:1"><p class="tile-n">16%</p><p class="tile-t">02 Evaluation</p></div>
+<div class="tile t2 rise" style="--i:2"><p class="tile-n">17%</p><p class="tile-t">03 Solution Design</p></div>
+<div class="tile t2 rise" style="--i:3"><p class="tile-n">14%</p><p class="tile-t">04 Governance</p></div>
+<div class="tile t2 rise" style="--i:4"><p class="tile-n">14%</p><p class="tile-t">05 Stakeholder</p></div>
+<div class="tile t3 rise" style="--i:5"><p class="tile-n">13%</p><p class="tile-t">06 Models・Prompting</p></div>
+<div class="tile t3 rise" style="--i:6"><p class="tile-n">7%</p><p class="tile-t">07 Dev Productivity</p></div>
+<div class="tile t4 rise" style="--i:7"><p class="tile-n">PLAN</p><p class="tile-t">進め方と受験日</p></div>
+</div>
+<aside>CCAR-Pの7つの出題領域について、今の学習状況から見た不足分を「どこで学び、どう確かめるか」に整理した資料です。右の数字はExam Guide v1.0第6章の配点。色は進め方のパートを表します（オレンジ＝手を動かして埋める、青緑＝Prep Courseで通して学ぶ、紺＝未習得部分だけ補う、黄土＝進め方）。</aside>
+</section>
+
+<section id="about">
+<p class="eyebrow">INTRODUCTION</p>
+<h2 class="title">この資料の使い方</h2>
+<p class="lead">Associateで固めた「判断の型」を土台に、CCAR-Pで足りない部分を7つの出題領域ごとに埋めていくためのガイド。</p>
+<div class="grid2">
+<div class="card top1 rise" style="--i:0">
+<p class="card-tag">何がわかるか</p>
+<p class="card-text">Exam Guide 第6章の<b>学習目標38項目すべて</b>に、学ぶ場所を割り当てた。各領域の「押さえる論点」「どこで学ぶか」「どう確かめるか（演習と完了の判定）」。教材は Prep Course・無料講座・公式記事の3か所に振り分けています。</p>
+</div>
+<div class="card top2 rise" style="--i:1">
+<p class="card-tag">どう読むか</p>
+<p class="card-text">章の表紙 → 学習目標の一覧で抜けを確認 → 論点を図でつかむ → 学習先と演習を決める。最後の「進め方」で、順番と受験日の判断につなげます。</p>
+</div>
+<div class="card top3 rise" style="--i:2">
+<p class="card-tag">確認範囲の注意</p>
+<p class="card-text">Prep Course のログイン後の中身は未確認。公式記事・Docs由来の論点は原典を読んで照合済み。各スライドの下に出典を、自作の整理にはその旨を書いています。</p>
+</div>
+<div class="card top4 rise" style="--i:3">
+<p class="card-tag">位置づけ</p>
+<p class="card-text">Claude Associate 学習ガイドの続編。配点は Exam Guide v1.0（2026年7月版）第6章の記載。実試験の問題ではありません。</p>
+</div>
+</div>
+<div class="foot"><p class="foot-label">INTRODUCTION</p><p class="pageno"></p></div>
+</section>
+
+<section id="now">
+<p class="eyebrow">INTRODUCTION ・ 現在地</p>
+<h2 class="title">土台は済み。ここから試験範囲の専用対策に入る</h2>
+<div class="flow" style="margin-top:12px">
+<div class="step rise" style="--i:0"><p class="step-n">済</p><p class="step-t">Associate 10講座</p><p class="step-d">AI側の4特性と人間側の4Dsを整理</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:1"><p class="step-n">一部</p><p class="step-t">前提講座</p><p class="step-d">6講座のうち2講座が済</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:2"><p class="step-n">次</p><p class="step-t">Prep Course＋技術講座</p><p class="step-d">不足領域を埋める</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step hl rise" style="--i:3"><p class="step-n">11/30</p><p class="step-t">受験日を決めて予約</p><p class="step-d">無料適用・変更条件を確認</p></div>
+</div>
+<p class="card-tag" style="margin-top:20px">PREP COURSE の前提講座</p>
+<div class="grid3" style="margin-top:12px; gap:16px">
+<div class="card" style="padding:14px 22px; flex-direction:row; align-items:flex-start; gap:16px"><p class="pill p2">済</p><div class="col" style="gap:2px"><p class="card-strong">Claude 101</p><p class="card-text">Associate 第2講座</p></div></div>
+<div class="card" style="padding:14px 22px; flex-direction:row; align-items:flex-start; gap:16px"><p class="pill p2">済</p><div class="col" style="gap:2px"><p class="card-strong">AI Capabilities and Limitations</p><p class="card-text">Associate 第1講座</p></div></div>
+<div class="card" style="padding:14px 22px; flex-direction:row; align-items:flex-start; gap:16px"><p class="pill p4">一部</p><div class="col" style="gap:2px"><p class="card-strong">AI Fluency: Framework &amp; Foundations</p><p class="card-text">4Dsは整理済み、講座本体は未受講</p></div></div>
+<div class="card" style="padding:14px 22px; flex-direction:row; align-items:flex-start; gap:16px"><p class="pill p1">未</p><div class="col" style="gap:2px"><p class="card-strong">Building with the Claude API</p><p class="card-text">→ 06 Models・Prompting</p></div></div>
+<div class="card" style="padding:14px 22px; flex-direction:row; align-items:flex-start; gap:16px"><p class="pill p1">未</p><div class="col" style="gap:2px"><p class="card-strong">Introduction to Model Context Protocol</p><p class="card-text">→ 01 Integration</p></div></div>
+<div class="card" style="padding:14px 22px; flex-direction:row; align-items:flex-start; gap:16px"><p class="pill p1">未</p><div class="col" style="gap:2px"><p class="card-strong">Claude Code in Action</p><p class="card-text">→ 07 Dev Productivity</p></div></div>
+</div>
+<div class="foot"><p class="foot-label">INTRODUCTION</p><p class="pageno"></p></div>
+<aside>未受講の前提講座3つは、それぞれ対応する章で扱います。MCP講座はIntegration、API講座はModels・Prompting、Claude Code講座はDeveloper Productivityです。</aside>
+</section>
+
+<section id="exam-format">
+<p class="eyebrow">INTRODUCTION ・ 試験の形式</p>
+<h2 class="title">63問・120分。知識より、場面での判断が問われる</h2>
+<div class="grid4" style="margin-top:8px">
+<div class="card rise" style="--i:0"><p class="big">63</p><p class="card-text">問。単一選択と複数選択（選ぶ数は問題に書かれる）</p></div>
+<div class="card rise" style="--i:1"><p class="big">120</p><p class="card-text">分。1問あたり約1分50秒</p></div>
+<div class="card rise" style="--i:2"><p class="big">720</p><p class="card-text">合格ライン（100〜1,000の換算スコア。正答率72%ではない）</p></div>
+<div class="card rise" style="--i:3"><p class="big">38</p><p class="card-text">学習目標。問題はこの目標に沿って作られる</p></div>
+</div>
+<div class="grid2" style="margin-top:28px">
+<div class="card top1">
+<p class="card-tag">公式サンプルから見える出題の型</p>
+<ul class="card-list">
+<li>不要な権限は、記録や確認を足すより<b>取り除く</b>（最小権限）</li>
+<li>毎回同じ長い前置き → 固定部分を先頭に置き<b>キャッシュ</b></li>
+<li>資料更新後に自信ありげな誤答 → まず<b>検索・インデックス</b>を疑う</li>
+</ul>
+</div>
+<div class="card top4">
+<p class="card-tag">Exam Guide 第7章の準備方法</p>
+<ul class="card-list">
+<li>第6章の目標ごとに自己診断する</li>
+<li>API・モデル・プロンプト・MCP・Skills の公式Docsを読む</li>
+<li><b>RAG・評価・可観測性を含むE2Eの仕組みを1つ作って動かす</b></li>
+</ul>
+</div>
+</div>
+<div class="foot"><p class="foot-label">INTRODUCTION ・ Exam Guide v1.0 第5・7・8章</p><p class="pageno"></p></div>
+<aside>Exam Guide自身が「どの教材も合格を保証しない」と明記しています。この資料は38目標すべてに学ぶ場所を割り当てましたが、合否の判断は自己診断と公式サンプルで行います。受験料は175ドル、不合格時の再受験は14日後から。結果は合否と換算スコアに加えて、領域ごとの正答率が出ます。</aside>
+</section>
+
+<section id="exam-map">
+<p class="eyebrow">INTRODUCTION ・ 試験の全体像</p>
+<h2 class="title">7つの出題領域と配点、いまのカバー状況</h2>
+<div class="col" style="gap:0; margin-top:8px">
+<div class="wrow rise" style="--i:0"><p class="wch">01</p><p class="wname">Integration</p><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><p class="wpct">19%</p><div class="pills"><p class="pill p1">薄い・最優先</p></div></div>
+<div class="wrow rise" style="--i:1"><p class="wch">02</p><p class="wname">Evaluation, Testing &amp; Optimization</p><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><p class="wpct">16%</p><div class="pills"><p class="pill p1">一部・優先</p></div></div>
+<div class="wrow rise" style="--i:2"><p class="wch">03</p><p class="wname">Solution Design &amp; Architecture</p><div class="bar-track"><div class="bar-fill f2" style="width:85%"></div></div><p class="wpct">17%</p><div class="pills"><p class="pill line">一部</p></div></div>
+<div class="wrow rise" style="--i:3"><p class="wch">04</p><p class="wname">Governance, Safety &amp; Risk</p><div class="bar-track"><div class="bar-fill f2" style="width:70%"></div></div><p class="wpct">14%</p><div class="pills"><p class="pill line">一部</p></div></div>
+<div class="wrow rise" style="--i:4"><p class="wch">05</p><p class="wname">Stakeholder Communication &amp; Lifecycle</p><div class="bar-track"><div class="bar-fill f2" style="width:70%"></div></div><p class="wpct">14%</p><div class="pills"><p class="pill line">薄い</p></div></div>
+<div class="wrow rise" style="--i:5"><p class="wch">06</p><p class="wname">Claude Models, Prompting &amp; Context</p><div class="bar-track"><div class="bar-fill f3" style="width:65%"></div></div><p class="wpct">13%</p><div class="pills"><p class="pill line">いちばん厚い</p></div></div>
+<div class="wrow rise" style="--i:6"><p class="wch">07</p><p class="wname">Developer Productivity &amp; Enablement</p><div class="bar-track"><div class="bar-fill f3" style="width:35%"></div></div><p class="wpct">7%</p><div class="pills"><p class="pill line">ほぼ未着手</p></div></div>
+</div>
+<p class="small" style="margin-top:20px">配点：Exam Guide v1.0（2026年7月版）第6章。棒の長さは配点（20%を全幅とした目安）、色は進め方のパート。</p>
+<div class="foot"><p class="foot-label">INTRODUCTION</p><p class="pageno"></p></div>
+</section>
+
+<section id="priority">
+<p class="eyebrow">INTRODUCTION ・ 優先度</p>
+<h2 class="title">配点が大きく、カバーが薄いものから埋める</h2>
+<div class="row" style="gap:20px; align-items:stretch; margin-top:16px">
+<div class="col f1" style="gap:12px">
+<div class="map-head t1"><p class="map-part">PART 1</p><p class="map-name">つなぐ・測る</p></div>
+<div class="map-box"><p class="map-jp">01 Integration</p><p class="map-en">19% ・ 薄い</p></div>
+<div class="map-box"><p class="map-jp">02 Evaluation</p><p class="map-en">16% ・ 一部</p></div>
+<div class="note" style="flex:1"><p class="note-text"><b>手を動かして作る</b><br>MCPサーバーと評価セットを1つずつ</p></div>
+</div>
+<x-shape kind="arrow-right" class="arr" style="margin-top:36px"></x-shape>
+<div class="col f1 pt2" style="gap:12px">
+<div class="map-head t2"><p class="map-part">PART 2</p><p class="map-name">設計する・守る・合意する</p></div>
+<div class="map-box"><p class="map-jp">03 Solution Design</p><p class="map-en">17% ・ 一部</p></div>
+<div class="map-box"><p class="map-jp">04 Governance</p><p class="map-en">14% ・ 一部</p></div>
+<div class="map-box"><p class="map-jp">05 Stakeholder</p><p class="map-en">14% ・ 薄い</p></div>
+<div class="note" style="flex:1"><p class="note-text"><b>Prep Course を通しで受講</b><br>判断理由を自分の言葉で書く</p></div>
+</div>
+<x-shape kind="arrow-right" class="arr" style="margin-top:36px"></x-shape>
+<div class="col f1 pt3" style="gap:12px">
+<div class="map-head t3"><p class="map-part">PART 3</p><p class="map-name">使いこなす</p></div>
+<div class="map-box"><p class="map-jp">06 Models・Prompting</p><p class="map-en">13% ・ いちばん厚い</p></div>
+<div class="map-box"><p class="map-jp">07 Dev Productivity</p><p class="map-en">7% ・ ほぼ未着手</p></div>
+<div class="note" style="flex:1"><p class="note-text"><b>未習得の部分だけ</b><br>APIとClaude Codeで動かして確かめる</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">INTRODUCTION</p><p class="pageno"></p></div>
+<aside>PART 1の2領域は配点が大きく、いまのカバーが薄いので最初に手を動かして埋めます。PART 2は試験範囲に最も近いPrep Courseが主教材。PART 3は自己診断で「未習得」と出た部分だけを補います。</aside>
+</section>
+
+<section id="places">
+<p class="eyebrow">INTRODUCTION ・ 学習の場所</p>
+<h2 class="title">学ぶ場所は3つ。役割で使い分ける</h2>
+<div class="grid3" style="margin-top:16px">
+<div class="card top1 rise" style="--i:0">
+<div class="row" style="gap:14px; align-items:center"><p class="src-key ka">A</p><p class="card-tag">PREP COURSE</p></div>
+<h3 class="card-title">試験範囲に最も近い主教材</h3>
+<p class="card-text">Partner Academy（会社アカウント）。課題の構成化、PoC→本番、多層の安全対策、評価を受け入れ基準にする、規制→統制、ヒアリングと引継ぎ、運用チームの立ち上げ。</p>
+<p class="card-strong">主に 03・04・05 章</p>
+</div>
+<div class="card top2 pt2 rise" style="--i:1">
+<div class="row" style="gap:14px; align-items:center"><p class="src-key kb">B</p><p class="card-tag">ANTHROPIC ACADEMY</p></div>
+<h3 class="card-title">技術の前提を埋める無料講座</h3>
+<p class="card-text">anthropic.skilljar.com。Prep Course の前提講座と、MCP・API・Claude Code の技術講座。</p>
+<p class="card-strong">主に 01・06・07 章</p>
+</div>
+<div class="card top3 pt3 rise" style="--i:2">
+<div class="row" style="gap:14px; align-items:center"><p class="src-key kc">C</p><p class="card-tag">公式記事・DOCS</p></div>
+<h3 class="card-title">判断の理由と仕様の一次情報</h3>
+<p class="card-text">Engineering at Anthropic／Claude Docs／modelcontextprotocol.io。なぜその構成にするのか、技術仕様はどうなっているかを確かめる。</p>
+<p class="card-strong">全章で参照</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="callout">
+<x-icon name="Lightbulb" class="callout-icon"></x-icon>
+<p class="callout-text">A＝何が問われるか、B＝それを作るための技術、C＝なぜそう設計するか。合否の判断は Exam Guide 第6章の自己診断で行う。</p>
+</div>
+<div class="foot"><p class="foot-label">INTRODUCTION</p><p class="pageno"></p></div>
+</section>
+
+<section id="agenda">
+<p class="eyebrow">CONTENTS</p>
+<h2 class="title">目次</h2>
+<div class="grid2" style="gap:96px; margin-top:16px">
+<div class="col" style="gap:20px">
+<div class="ag-row"><p class="ag-num tk">00</p><div class="f1"><p class="ag-title">導入：現在地・配点・学習の場所</p></div><p class="ag-page">p.2</p></div>
+<p class="ag-part" style="color:#B8502A">PART 1 ・ つなぐ・測る</p>
+<div class="ag-row"><p class="ag-num t1">01</p><div class="f1"><p class="ag-title">Integration</p><p class="ag-en">19% ・ MCP、最小権限、段階的読み込み、RAG</p></div><p class="ag-page">p.9</p></div>
+<div class="ag-row"><p class="ag-num t1">02</p><div class="f1"><p class="ag-title">Evaluation, Testing &amp; Optimization</p><p class="ag-en">16% ・ 評価設計、原因の切り分け、監視</p></div><p class="ag-page">p.16</p></div>
+<p class="ag-part" style="color:#2A6F75">PART 2 ・ 設計する・守る・合意する</p>
+<div class="ag-row"><p class="ag-num t2">03</p><div class="f1"><p class="ag-title">Solution Design &amp; Architecture</p><p class="ag-en">17% ・ 構成の型、E2E、価値の柱</p></div><p class="ag-page">p.22</p></div>
+</div>
+<div class="col" style="gap:20px">
+<div class="ag-row"><p class="ag-num t2">04</p><div class="f1"><p class="ag-title">Governance, Safety &amp; Risk</p><p class="ag-en">14% ・ 多層防御、GDPR等、倫理</p></div><p class="ag-page">p.27</p></div>
+<div class="ag-row"><p class="ag-num t2">05</p><div class="f1"><p class="ag-title">Stakeholder Communication &amp; Lifecycle</p><p class="ag-en">14% ・ ヒアリング、合意、文書化</p></div><p class="ag-page">p.32</p></div>
+<p class="ag-part" style="color:#3D5A80">PART 3 ・ 使いこなす</p>
+<div class="ag-row"><p class="ag-num t3">06</p><div class="f1"><p class="ag-title">Claude Models, Prompting &amp; Context</p><p class="ag-en">13% ・ プロンプト技法、キャッシュ、Skills</p></div><p class="ag-page">p.37</p></div>
+<div class="ag-row"><p class="ag-num t3">07</p><div class="f1"><p class="ag-title">Developer Productivity &amp; Enablement</p><p class="ag-en">7% ・ Claude Code の設定、デバッグ支援</p></div><p class="ag-page">p.42</p></div>
+<div class="ag-row"><p class="ag-num t4">∑</p><div class="f1"><p class="ag-title">進め方：順番・受験日・ルール</p></div><p class="ag-page">p.46</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">CONTENTS</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch01" class="divider dvp1" data-transition="fade">
+<p class="dv-num">01</p>
+<div class="dv-body">
+<p class="dv-part">PART 1 ・ つなぐ・測る</p>
+<h2 class="dv-title">Integration</h2>
+<p class="dv-jp">外部のデータ・ツールとつなぐ ── 配点19%、カバーが薄いので最優先</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>MCPの構成要素（サーバー／クライアント、tools・resources・prompts）を説明できる</li>
+<li>MCP／API／CLI／Agent-to-agent を要件から選び分けられる</li>
+<li>権限・認証・ログ・ツールの肥大化対策を構成図に書き込める</li>
+</ul>
+<p class="dv-meta">主な教材：Academy「Introduction to MCP」「MCP: Advanced Topics」＋公式記事3本 ・ 演習：Snowflake読み取り専用MCPサーバー</p>
+</div>
+<div class="dv-bar"><p class="dv-step on">01</p><p class="dv-step">02</p><p class="dv-step">03</p><p class="dv-step">04</p><p class="dv-step">05</p><p class="dv-step">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="c1-obj" class="pt1">
+<p class="eyebrow">01 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">8つの目標のうち、4つは今回足した</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">1.1</p><p class="obj-t">ツール・エージェント構成の「機能の肥大化」を評価する</p><p class="obj-w">論点（肥大化）／段階的な読み込み</p></div><div class="obj-row"><p class="obj-n">1.2</p><p class="obj-t">認証・認可の要件から、セキュリティの穴を見つける</p><p class="obj-w">論点（最小権限・認証）</p></div><div class="obj-row"><p class="obj-n">1.3</p><p class="obj-t">精度とレイテンシのトレードオフを評価し、設定の理由を説明する</p><p class="obj-w obj-new">★ RAGと検索（精度と速さ）</p></div><div class="obj-row"><p class="obj-n">1.4</p><p class="obj-t">大規模な可観測性の課題を分析し、監視の方法を選ぶ</p><p class="obj-w">論点（可観測性）</p></div><div class="obj-row"><p class="obj-n">1.5</p><p class="obj-t">RAGパイプラインを、チャンク分割・インデックスの方針とともに設計する</p><p class="obj-w obj-new">★ RAGと検索</p></div><div class="obj-row"><p class="obj-n">1.6</p><p class="obj-t">データの形と問い合わせの型に合った検索方法を選ぶ</p><p class="obj-w obj-new">★ RAGと検索（データの形）</p></div><div class="obj-row"><p class="obj-n">1.7</p><p class="obj-t">接続方式（MCP／API・CLI／agent-to-agent）を評価して選ぶ</p><p class="obj-w">接続方式の選び分け</p></div><div class="obj-row"><p class="obj-n">1.8</p><p class="obj-t">段階的に読み込む方式と、最初に全部載せる方式を比べる</p><p class="obj-w obj-new">★ 段階的な読み込み</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-I"><b>この章の問題を解く（38問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">01 ・ Integration ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+<aside>Exam Guide v1.0 第6章 Domain 3 の8目標を日本語にしたもの。右列の★は最初の版で抜けていて、今回スライドを追加した箇所です。</aside>
+</section>
+
+<section id="c1-points" class="pt1">
+<p class="eyebrow">01 ・ 押さえる論点</p>
+<h2 class="title">つなぐ設計で問われる6つの論点</h2>
+<div class="grid3" style="margin-top:4px; gap:16px">
+<div class="card top1 rise" style="padding:22px 26px; gap:8px; --i:0"><p class="card-tag">MCPの3つの要素</p><h3 class="card-title">誰が使うかで分ける</h3><p class="card-text">tools＝モデルが呼ぶ操作、resources＝アプリが渡す読み取り用データ、prompts＝ユーザーが選ぶ定型の指示。</p></div>
+<div class="card top1 rise" style="padding:22px 26px; gap:8px; --i:1"><p class="card-tag">権限・認証（最小権限）</p><h3 class="card-title">不要な機能は取り除く</h3><p class="card-text">使わない操作は、ログや確認を足すより構成から外す。誰の権限で動くかを決める。</p></div>
+<div class="card top1 rise" style="padding:22px 26px; gap:8px; --i:2"><p class="card-tag">機能の肥大化</p><h3 class="card-title">ツールは多いほど良いわけではない</h3><p class="card-text">人が即答できない構成はモデルも迷う。目的別にまとめ、名前空間で区別する。</p></div>
+<div class="card top1 rise" style="padding:22px 26px; gap:8px; --i:3"><p class="card-tag">ツール結果</p><h3 class="card-title">返すのは判断に要る分だけ</h3><p class="card-text">ページング・絞り込み・切り詰めを既定値つきで。uuidより名前など意味のある項目を。</p></div>
+<div class="card top1 rise" style="padding:22px 26px; gap:8px; --i:4"><p class="card-tag">ツールの説明文</p><h3 class="card-title">新人に渡すつもりで書く</h3><p class="card-text">user ではなく user_id のように曖昧さのない引数名。エラーは次に何をすべきか分かる文にする。</p></div>
+<div class="card top1 rise" style="padding:22px 26px; gap:8px; --i:5"><p class="card-tag">可観測性（大規模）</p><h3 class="card-title">追跡できる形で残す</h3><p class="card-text">呼び出し・引数・結果・時間・トークン・エラーを記録し、全体を追跡（トレース）できるようにする。</p></div>
+</div>
+<div class="foot"><p class="foot-label">01 ・ Integration ・ 出典：Writing effective tools for agents、multi-agent research system、Exam Guide サンプル1</p><p class="pageno"></p></div>
+<aside>公式サンプル1は、返金・アカウント削除のツールを持つサポート用エージェントで、担当者には読み取りと下書きしか要らない、という問題。正解は「不要なツールを外す」。ログ（事後に見つける統制）や確認画面（補う統制）は、不要な権限を取り除くことの代わりにならない、という考え方です。</aside>
+</section>
+
+<section id="c1-choose" class="pt1">
+<p class="eyebrow">01 ・ 接続方式の選び分け</p>
+<h2 class="title">MCP・API・CLI・Agent-to-agent をどう選ぶか</h2>
+<div class="grid4" style="margin-top:12px">
+<div class="card top1 rise" style="--i:0">
+<h3 class="card-title">MCP</h3>
+<p class="card-tag">向いている場面</p>
+<p class="card-text">複数のAIクライアントから、同じ社内データ・ツールを使わせたい</p>
+<p class="card-tag">気にすること</p>
+<p class="card-text">サーバーの権限、ツール数、トランスポート（ローカル／リモート）</p>
+</div>
+<div class="card top1 rise" style="--i:1">
+<h3 class="card-title">API直接</h3>
+<p class="card-tag">向いている場面</p>
+<p class="card-text">自社アプリの中で、決まった処理を呼ぶ</p>
+<p class="card-tag">気にすること</p>
+<p class="card-text">認証情報の管理、リトライ、レート制限</p>
+</div>
+<div class="card top1 rise" style="--i:2">
+<h3 class="card-title">CLI</h3>
+<p class="card-tag">向いている場面</p>
+<p class="card-text">開発者の手元・Claude Code から既存コマンドを使う</p>
+<p class="card-tag">気にすること</p>
+<p class="card-text">実行権限、サンドボックス</p>
+</div>
+<div class="card top1 rise" style="--i:3">
+<h3 class="card-title">Agent-to-agent</h3>
+<p class="card-tag">向いている場面</p>
+<p class="card-text">別のエージェントに仕事を委ねる</p>
+<p class="card-tag">気にすること</p>
+<p class="card-text">責任の所在、受け渡す文脈、失敗時の戻し方</p>
+</div>
+</div>
+<div class="note" style="margin-top:32px"><p class="note-text"><b>演習</b>：この表を自分の言葉で書き直して1枚にする。案件（Copilot Studio × Snowflake × MCP）なら「なぜMCPか、APIではだめか」まで書く。</p></div>
+<div class="foot"><p class="foot-label">01 ・ Integration</p><p class="pageno"></p></div>
+</section>
+
+<section id="c1-context" class="pt1">
+<p class="eyebrow">01 ・ 段階的な読み込み vs 一括</p>
+<h2 class="title">最初に全部載せるか、必要なときに探させるか</h2>
+<div class="grid2" style="margin-top:8px">
+<div class="card top1">
+<p class="card-tag">段階的に読み込む（progressive discovery）</p>
+<h3 class="card-title">ツールや資料が多いとき</h3>
+<ul class="card-list">
+<li><b>Tool Search Tool</b>：ツールに defer_loading を付け、必要なものだけ検索で読み込む。目安は定義が約1万トークン超、またはツール10個以上。よく使う3〜5個は常に載せる</li>
+<li><b>コード実行×MCP</b>：MCPをコードのAPIとして見せ、必要な定義だけ読む。例では15万→2千トークン（98.7%減）</li>
+<li><b>Skills</b>：手順と資料を、関係する作業のときだけ読み込む</li>
+</ul>
+</div>
+<div class="card top2">
+<p class="card-tag" style="color:#2A6F75">最初に一括で載せる（monolithic）</p>
+<h3 class="card-title">小さく、毎回使うとき</h3>
+<ul class="card-list">
+<li>知識ベースが約20万トークン（約500ページ）未満なら、RAGを作らず全部プロンプトに入れる選択肢がある</li>
+<li>その場合は<b>プロンプトキャッシュ</b>と組み合わせる（コスト最大90%減、待ち時間2倍以上短縮と紹介）</li>
+<li>探す手間がない分、仕組みは単純</li>
+</ul>
+</div>
+</div>
+<div class="note" style="margin-top:24px"><p class="note-text"><b>判断の軸</b>：定義・資料の量／毎回使うか／探す手間と精度。中間として「一部を先に載せ、残りは必要時に探す」併用もある（Claude Code は CLAUDE.md を先に読み、ファイルは必要時に検索）。</p></div>
+<div class="foot"><p class="foot-label">01 ・ Integration ・ 出典：Advanced tool use、Code execution with MCP、Contextual Retrieval、Effective context engineering</p><p class="pageno"></p></div>
+</section>
+
+<section id="c1-rag" class="pt1">
+<p class="eyebrow">01 ・ RAGと検索</p>
+<h2 class="title">分け方・探し方・速さを、データと問いに合わせる</h2>
+<div class="flow" style="margin-top:4px">
+<div class="step"><p class="step-t">チャンク分割</p><p class="step-d">数百トークン程度。境界・大きさ・重なりを決める</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="step-t">文脈を補う</p><p class="step-d">各チャンクに文書内の位置づけを50〜100トークン足す</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="step-t">併用で検索</p><p class="step-d">埋め込み（意味）＋BM25（語の一致）</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step hl"><p class="step-t">再ランキング</p><p class="step-d">上位150件から20件に絞って渡す</p></div>
+</div>
+<p class="small" style="margin-top:10px">検索失敗率の低下（Contextual Retrieval の実験）：文脈つき埋め込み 35%減 → BM25併用 49%減 → 再ランキング追加 67%減</p>
+<div class="grid2" style="margin-top:20px">
+<div class="card">
+<p class="card-tag">データの形・問いの型に合わせる</p>
+<ul class="card-list">
+<li>型番・社員番号など<b>完全一致</b>が要る → キーワード（BM25）</li>
+<li>言い換えの多い<b>意味の問い</b> → 埋め込み。迷えば併用</li>
+<li>売上など<b>表形式の集計</b> → 文書検索ではなくSQL・API</li>
+<li>部署・日付で<b>範囲が決まる</b> → メタデータで絞り込み</li>
+</ul>
+</div>
+<div class="card">
+<p class="card-tag">精度と速さのトレードオフ</p>
+<ul class="card-list">
+<li>再ランキング・件数・thinking は精度を上げるが遅く高くなる</li>
+<li>小さいモデル・キャッシュは速く安いが、精度を評価で確かめる</li>
+<li>決めるのは要件のSLA。評価セットで比べて設定の理由を残す</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p class="foot-label">01 ・ Integration ・ 上段の数値は Contextual Retrieval 記事。下段左は一般的な設計原則の整理（自作）</p><p class="pageno"></p></div>
+<aside>公式サンプル3：資料の更新後に、自信ありげな誤答が増え、待ち時間もモデルも変わっていない。最初に疑うのは検索・インデックス（古いチャンクや再インデックスの失敗、埋め込みの不一致）。モデルの重みやtemperatureではありません。</aside>
+</section>
+
+<section id="c1-learn" class="pt1">
+<p class="eyebrow">01 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">MCPを1つ作り、権限・認証・ログの理由を残す</h2>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:12px">
+<div class="col f1" style="gap:20px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list">
+<div class="src-row"><p class="src-key kb">B</p><div><p class="src-t">Introduction to Model Context Protocol</p><p class="src-d">PythonでMCPサーバー／クライアント、tools・resources・prompts</p></div></div>
+<div class="src-row"><p class="src-key kb">B</p><div><p class="src-t">Model Context Protocol: Advanced Topics</p><p class="src-d">sampling、通知、ファイルシステムアクセス、本番向けトランスポート</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Writing effective tools for agents</p><p class="src-d">作るツールの選び方、名前空間、肥大化対策</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Code execution with MCP</p><p class="src-d">ツール定義と結果によるコンテキスト消費の抑え方</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Introducing advanced tool use</p><p class="src-d">Tool Search Tool、プログラムからのツール呼び出し</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Introducing Contextual Retrieval</p><p class="src-d">RAGの検索・チャンク設計（Engineering一覧から）</p></div></div>
+</div>
+</div>
+<div class="col" style="width:720px; flex:none; gap:20px">
+<div class="card tint1">
+<p class="card-tag">どう確かめるか（演習）</p>
+<ol class="card-list">
+<li>Snowflakeに<b>読み取り専用</b>で接続する小さなMCPサーバーを作る</li>
+<li>認証（誰の資格情報か）・権限（読める範囲）・ログ（何を残すか）の設計をメモに残す</li>
+<li>同じデータに文書検索（RAG）も付け、評価セットとログで精度と速さを測る</li>
+</ol>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：MCPサーバーが1つ動き、権限・認証・ログの設計理由を説明できる</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">01 ・ Integration ・ B＝Anthropic Academy、C＝公式記事・Docs</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch02" class="divider dvp1" data-transition="fade">
+<p class="dv-num">02</p>
+<div class="dv-body">
+<p class="dv-part">PART 1 ・ つなぐ・測る</p>
+<h2 class="dv-title">Evaluation, Testing &amp; Optimization</h2>
+<p class="dv-jp">測って良し悪しを決める ── 配点16%、一部カバー済み → 優先</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>合格基準を先に決め、評価セットと採点方法を設計できる</li>
+<li>モデル・プロンプトを同じ条件で比べ、結果を読み解ける</li>
+<li>トークン・待ち時間・コストを「成果物1件あたり」で判断できる</li>
+</ul>
+<p class="dv-meta">主な教材：記事「Demystifying evals for AI agents」＋Docs ・ 演習：SQL生成の評価セット約20件</p>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step on">02</p><p class="dv-step">03</p><p class="dv-step">04</p><p class="dv-step">05</p><p class="dv-step">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="c2-obj" class="pt1">
+<p class="eyebrow">02 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">6つの目標。監視と原因の切り分けを足した</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">2.1</p><p class="obj-t">評価指標を決める（精度・レイテンシ・コスト・安全性・セキュリティ）</p><p class="obj-w obj-new">★ 論点（指標の5軸）</p></div><div class="obj-row"><p class="obj-n">2.2</p><p class="obj-t">複数の手法を組み合わせて、評価データとテストの仕組みを設計する</p><p class="obj-w">論点／評価設計の流れ</p></div><div class="obj-row"><p class="obj-n">2.3</p><p class="obj-t">A/Bテストを行い、反復的に改善する</p><p class="obj-w">評価設計の流れ</p></div><div class="obj-row"><p class="obj-n">2.4</p><p class="obj-t">問題を診断する（プロンプトの失敗、ハルシネーション、モデルの不適合）</p><p class="obj-w obj-new">★ 症状から原因を探す</p></div><div class="obj-row"><p class="obj-n">2.5</p><p class="obj-t">トークン・レイテンシ・コストと性能のトレードオフを最適化する</p><p class="obj-w">論点（最適化）</p></div><div class="obj-row"><p class="obj-n">2.6</p><p class="obj-t">ログと可観測性ツールでシステムの性能を監視する</p><p class="obj-w obj-new">★ 症状から原因を探す（本番監視）</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-E"><b>この章の問題を解く（32問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">02 ・ Evaluation ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+
+</section>
+
+<section id="c2-points" class="pt1">
+<p class="eyebrow">02 ・ 押さえる論点</p>
+<h2 class="title">評価は「先に基準、同じ条件、失敗の分類」</h2>
+<div class="grid3" style="margin-top:4px; gap:16px">
+<div class="card top1 rise" style="padding:24px 28px; --i:0"><p class="card-tag">用語</p><h3 class="card-title">タスク・試行・採点・記録</h3><p class="card-text">task（課題）、trial（1回の試行）、grader（採点）、transcript（途中の記録）、outcome（最後の状態）、harness（実行の仕組み）。</p></div>
+<div class="card top1 rise" style="padding:24px 28px; --i:1"><p class="card-tag">指標の5軸</p><h3 class="card-title">精度だけで決めない</h3><p class="card-text">精度・レイテンシ・コスト・安全性・セキュリティ。合格基準は具体的・測定可能に、先に決める。</p></div>
+<div class="card top1 rise" style="padding:24px 28px; --i:2"><p class="card-tag">2種類の評価</p><h3 class="card-title">能力評価と回帰評価</h3><p class="card-text">能力評価は低い合格率から上げていく。回帰評価はほぼ100%を保つ。満点が続いた能力評価は回帰評価へ移す。</p></div>
+<div class="card top1 rise" style="padding:24px 28px; --i:3"><p class="card-tag">ばらつき</p><h3 class="card-title">pass@k と pass^k</h3><p class="card-text">pass@k＝k回中1回でも成功。pass^k＝k回すべて成功。1回75%なら3回すべて成功は約42%。本番の安定性は後者で見る。</p></div>
+<div class="card top1 rise" style="padding:24px 28px; --i:4"><p class="card-tag">最適化</p><h3 class="card-title">キャッシュとモデルの使い分け</h3><p class="card-text">固定部分を先頭に置いてキャッシュ、モデル選択、出力量の制御。トークン・待ち時間・費用を記録して比べる。</p></div>
+<div class="card topk rise" style="padding:24px 28px; --i:5"><p class="card-tag" style="color:#1B2A3A">判断の単位</p><h3 class="card-title">実用できる成果物1件あたり</h3><p class="card-text">1回の費用だけでなく、修正のターン数と検証の工数まで含めて比べる（Associate第4講座）。</p></div>
+</div>
+<div class="foot"><p class="foot-label">02 ・ Evaluation ・ 出典：Demystifying evals for AI agents、Exam Guide 第6章</p><p class="pageno"></p></div>
+</section>
+
+<section id="c2-flow" class="pt1">
+<p class="eyebrow">02 ・ 評価設計の流れ</p>
+<h2 class="title">基準を決めてから作り、直したら測り直す</h2>
+<div class="flow" style="margin-top:12px">
+<div class="step rise" style="--i:0"><p class="step-n">1</p><p class="step-t">合格基準</p><p class="step-d">何をもって合格か</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-t">評価セット</p><p class="step-d">実際の失敗から20〜50件</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:2"><p class="step-n">3</p><p class="step-t">採点方法</p><p class="step-d">コード・モデル・人</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:3"><p class="step-n">4</p><p class="step-t">同条件で実行</p><p class="step-d">複数回、記録を残す</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:4"><p class="step-n">5</p><p class="step-t">集計・分類</p><p class="step-d">失敗の型を数える</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step hl rise" style="--i:5"><p class="step-n">6</p><p class="step-t">直して再評価</p><p class="step-d">同じセットで測る</p></div>
+</div>
+<p class="card-tag" style="margin-top:36px">採点（グレーダー）の3種類 ・ 安く確実なものから使う</p>
+<div class="grid3" style="margin-top:12px">
+<div class="card"><h3 class="card-title">コードで判定</h3><p class="card-text">完全一致、SQLの実行テスト、結果の数値比較。速く安く、再現できる。</p></div>
+<div class="card"><h3 class="card-title">モデルで判定</h3><p class="card-text">ルーブリックに沿って採点させる。説明文など、正解が1つでないものに。</p></div>
+<div class="card"><h3 class="card-title">人が判定</h3><p class="card-text">最終品質や判断の妥当性。少数を抜き取り、モデル採点のずれも確かめる。</p></div>
+</div>
+<div class="foot"><p class="foot-label">02 ・ Evaluation</p><p class="pageno"></p></div>
+</section>
+
+<section id="c2-diagnose" class="pt1">
+<p class="eyebrow">02 ・ 症状から原因を探す</p>
+<h2 class="title">何が変わったかを見て、最初に疑う場所を決める</h2>
+<div class="kv" style="margin-top:8px">
+<p class="kv-k">指示に従わない・形式が崩れる</p><p class="kv-v"><b>プロンプトの失敗</b>：指示の曖昧さ、例の不足、指示が長い文脈に埋もれている。→ 指示を具体化し、例を足し、評価セットで再確認</p>
+<p class="kv-k">自信ありげに誤る</p><p class="kv-v"><b>ハルシネーション</b>：根拠を渡していない、または検索が外れている。→ 「分からない」を許す、原文を引用させる、引用のない主張は取り消させる</p>
+<p class="kv-k">資料更新の後だけ誤る</p><p class="kv-v"><b>検索・インデックス</b>（公式サンプル3）：古いチャンク、再インデックスの失敗、埋め込みの不一致</p>
+<p class="kv-k">難しい問題だけ落ちる／遅すぎる</p><p class="kv-v"><b>モデルの不適合</b>：作業に対してモデルが弱い、または過剰。→ 同じ評価セットで別モデルと比べる</p>
+<p class="kv-k">本番でじわじわ悪化</p><p class="kv-v"><b>監視</b>：ログ・トレースで入力の変化、エラー率、トークン、待ち時間を追う。回帰評価を定期的に回す</p>
+</div>
+<div class="note" style="margin-top:24px"><p class="note-text">記録を読む：多数の試行で合格率0%なら、エージェントより<b>課題や採点の側が壊れている</b>ことが多い。失敗が「妥当」に見えるかを transcript で確かめる。</p></div>
+<div class="foot"><p class="foot-label">02 ・ Evaluation ・ 出典：Demystifying evals、Reduce hallucinations（Docs）、Exam Guide サンプル3</p><p class="pageno"></p></div>
+</section>
+
+<section id="c2-learn" class="pt1">
+<p class="eyebrow">02 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">SQL生成の評価セットで、Sonnet と Opus を比べる</h2>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:12px">
+<div class="col f1" style="gap:20px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list">
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Demystifying evals for AI agents</p><p class="src-d">評価ハーネス、採点、集計</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Docs：成功基準の定義とテスト作成</p><p class="src-d">基準の書き方、評価データの作り方</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Docs：プロンプトキャッシュ／モデル選択</p><p class="src-d">コストと待ち時間を下げる手段</p></div></div>
+</div>
+<div class="note" style="margin-top:12px"><p class="note-text">Associate第4講座の「自分の業務で比較する」実験を、今度は<b>評価設計として</b>やり直すイメージ。</p></div>
+</div>
+<div class="col" style="width:760px; flex:none; gap:20px">
+<div class="card tint1">
+<p class="card-tag">どう確かめるか（演習）</p>
+<ol class="card-list">
+<li>自然文の依頼＋期待する結果を20〜50件（実際に失敗した例から）</li>
+<li>合格基準を先に決める（実行できる／結果が期待値と一致／集計単位が正しい）</li>
+<li>Sonnet と Opus を同じ条件で実行</li>
+<li>トークン・待ち時間・コストを記録し、「成果物1件あたり」で判断</li>
+</ol>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：評価セットが1つあり、比較結果と採用理由を1枚で説明できる</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">02 ・ Evaluation ・ C＝公式記事・Docs</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch03" class="divider dvp2" data-transition="fade">
+<p class="dv-num">03</p>
+<div class="dv-body">
+<p class="dv-part">PART 2 ・ 設計する・守る・合意する</p>
+<h2 class="dv-title">Solution Design &amp; Architecture</h2>
+<p class="dv-jp">業務要件から構成を決める ── 配点17%、一部カバー済み</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>ワークフロー型かエージェント型かを、理由とともに選べる</li>
+<li>マルチエージェントにする条件と、その代償を説明できる</li>
+<li>PoCから本番への道筋を、価値とSLAで語れる</li>
+</ul>
+<p class="dv-meta">主な教材：Prep Course本体＋記事「Building effective agents」ほか ・ 演習：経理AIエージェントPoCの設計メモ</p>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step">02</p><p class="dv-step on">03</p><p class="dv-step">04</p><p class="dv-step">05</p><p class="dv-step">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="c3-obj" class="pt2">
+<p class="eyebrow">03 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">6つの目標。E2E構成と価値の柱を足した</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">3.1</p><p class="obj-t">業務の課題を、Claudeを使ったAIソリューションに落とし込む</p><p class="obj-w">設計メモの演習</p></div><div class="obj-row"><p class="obj-n">3.2</p><p class="obj-t">入力→処理→出力→フィードバックの一連の構成を設計する</p><p class="obj-w obj-new">★ E2E構成と価値</p></div><div class="obj-row"><p class="obj-n">3.3</p><p class="obj-t">構成の型を選ぶ（ワークフロー、エージェント、拡張されたLLM）</p><p class="obj-w">構成の段階</p></div><div class="obj-row"><p class="obj-n">3.4</p><p class="obj-t">マルチエージェントと、その指揮（オーケストレーション）を設計する</p><p class="obj-w">構成の段階（マルチエージェント）</p></div><div class="obj-row"><p class="obj-n">3.5</p><p class="obj-t">複雑な問題を分解する手法を使う</p><p class="obj-w obj-new">★ E2E構成と価値（分解）</p></div><div class="obj-row"><p class="obj-n">3.6</p><p class="obj-t">価値の柱（効率・変革・生産性・コスト・性能SLA）に合わせる</p><p class="obj-w obj-new">★ E2E構成と価値（5つの柱）</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-S"><b>この章の問題を解く（34問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">03 ・ Solution Design ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+
+</section>
+
+<section id="c3-stages" class="pt2">
+<p class="eyebrow">03 ・ 構成の段階</p>
+<h2 class="title">単純な構成から始め、必要なときだけ複雑にする</h2>
+<div class="flow" style="margin-top:4px">
+<div class="step rise" style="--i:0"><p class="step-n">1</p><p class="step-t">拡張されたLLM</p><p class="step-d">augmented LLM：検索・ツール・記憶を足した呼び出し</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-t">ワークフロー</p><p class="step-d">決めたコードの道筋でLLMとツールを動かす。手順が決まった仕事に</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step hl rise" style="--i:2"><p class="step-n">3</p><p class="step-t">エージェント</p><p class="step-d">モデルが手順とツールを自分で決める。手順数が読めない仕事に</p></div>
+</div>
+<div class="pills" style="margin-top:20px"><p class="pill line">ワークフローの5つの型</p><p class="pill p2">Prompt chaining</p><p class="pill p2">Routing</p><p class="pill p2">Parallelization</p><p class="pill p2">Orchestrator-workers</p><p class="pill p2">Evaluator-optimizer</p></div>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><p class="card-tag">エージェントの代償</p><p class="card-text">柔軟さと引き換えに、コストが上がり誤りが積み重なる。サンドボックスで十分に試す。</p></div>
+<div class="card"><p class="card-tag">マルチエージェント</p><p class="card-text">指揮役が並列のサブエージェントを動かす型。トークンは通常のチャットの約15倍。並列に広げられる調査に向き、文脈の共有や依存が多い仕事（多くのコーディング）には不向き。</p></div>
+<div class="card"><p class="card-tag">3つの原則</p><p class="card-text">設計を単純に保つ／計画の過程を見えるようにする／ツールの説明とテストを丁寧に（ACI）。</p></div>
+</div>
+<div class="foot"><p class="foot-label">03 ・ Solution Design ・ 出典：Building effective agents、How we built our multi-agent research system</p><p class="pageno"></p></div>
+<aside>Parallelization には、仕事を分けて並列に処理する Sectioning と、同じ仕事を複数回やって多数決する Voting の2つがあります。</aside>
+</section>
+
+<section id="c3-e2e" class="pt2">
+<p class="eyebrow">03 ・ E2E構成と価値</p>
+<h2 class="title">入力から改善までを1つの輪で設計し、価値の柱で語る</h2>
+<div class="flow" style="margin-top:4px">
+<div class="step"><p class="step-t">入力</p><p class="step-d">誰が何を渡すか。データの出どころと権限</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="step-t">処理</p><p class="step-d">型の選択、モデル、検索、ツール、ガードレール</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="step-t">出力</p><p class="step-d">形式、人の確認、実行との分離</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step hl"><p class="step-t">フィードバック</p><p class="step-d">ログ・評価・利用者の声を入力と処理の改善へ戻す</p></div>
+</div>
+<div class="grid2" style="margin-top:28px">
+<div class="card">
+<p class="card-tag">複雑な問題の分解</p>
+<ul class="card-list">
+<li>順番がある → 段階に切って連鎖（間に検査を入れる）</li>
+<li>独立した部分がある → 分けて並列に</li>
+<li>中身が事前に分からない → 指揮役が動的に分ける</li>
+<li>品質基準が明確 → 生成と評価を分けて繰り返す</li>
+</ul>
+</div>
+<div class="card">
+<p class="card-tag">価値の5つの柱（Exam Guide）</p>
+<ul class="card-list">
+<li><b>効率</b>：同じ仕事を少ない手間で</li>
+<li><b>変革</b>：これまでできなかった仕事を可能に</li>
+<li><b>生産性</b>：人がより価値の高い仕事へ</li>
+<li><b>コスト</b>：1件あたりの費用</li>
+<li><b>性能SLA</b>：応答時間・稼働率・誤りの許容度</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p class="foot-label">03 ・ Solution Design ・ 柱の名前は Exam Guide 第6章、説明と分解の整理は自作</p><p class="pageno"></p></div>
+</section>
+
+<section id="c3-learn" class="pt2">
+<p class="eyebrow">03 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">経理AIエージェントPoCで「なぜその構成か」を書く</h2>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:12px">
+<div class="col f1" style="gap:20px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list">
+<div class="src-row"><p class="src-key ka">A</p><div><p class="src-t">Prep Course 本体</p><p class="src-d">課題の構成化、PoC→本番の道筋</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Building effective agents</p><p class="src-d">拡張されたLLM → ワークフロー → 自律エージェント</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">How we built our multi-agent research system</p><p class="src-d">マルチエージェントの設計と代償</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Building agents with the Claude Agent SDK</p><p class="src-d">エージェントの組み立て方</p></div></div>
+</div>
+</div>
+<div class="col" style="width:720px; flex:none; gap:20px">
+<div class="card tint2">
+<p class="card-tag">どう確かめるか（演習）</p>
+<p class="card-text">経理AIエージェントPoCを題材に、1枚の設計メモを書く。</p>
+<ol class="card-list">
+<li>ワークフロー型か、エージェント型か、なぜか</li>
+<li>捨てた案と、捨てた理由</li>
+<li>何の価値を、どのSLAで約束するか</li>
+</ol>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：設計メモ1枚で、構成の選択理由と捨てた案を説明できる</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">03 ・ Solution Design ・ A＝Prep Course、C＝公式記事</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch04" class="divider dvp2" data-transition="fade">
+<p class="dv-num">04</p>
+<div class="dv-body">
+<p class="dv-part">PART 2 ・ 設計する・守る・合意する</p>
+<h2 class="dv-title">Governance, Safety &amp; Risk</h2>
+<p class="dv-jp">安全に動かし、止められるようにする ── 配点14%、一部カバー済み</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>安全対策を多層で設計できる（1つの仕組みに頼らない）</li>
+<li>規制や社内規程を、権限・承認・ログの統制に落とせる</li>
+<li>故障モードを想定し、止め方を決められる</li>
+</ul>
+<p class="dv-meta">主な教材：Prep Course本体＋記事「Beyond permission prompts」「How we contain Claude」＋Docs ・ 演習：PoC構成図への書き込み</p>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step">02</p><p class="dv-step">03</p><p class="dv-step on">04</p><p class="dv-step">05</p><p class="dv-step">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="c4-obj" class="pt2">
+<p class="eyebrow">04 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">5つの目標。規制と倫理がまるごと抜けていた</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">4.1</p><p class="obj-t">ガードレールと安全のための統制を実装する</p><p class="obj-w">多層の安全対策</p></div><div class="obj-row"><p class="obj-n">4.2</p><p class="obj-t">LLMシステムのリスク・限界・故障モードを見つける</p><p class="obj-w obj-new">★ 規制・倫理・故障モード</p></div><div class="obj-row"><p class="obj-n">4.3</p><p class="obj-t">人が確認する（HITL）検証の方針を適用する</p><p class="obj-w">多層の安全対策（人）／封じ込め</p></div><div class="obj-row"><p class="obj-n">4.4</p><p class="obj-t">規制への準拠を確保する（GDPR、HIPAA、FedRAMP など）</p><p class="obj-w obj-new">★ 規制・倫理・故障モード</p></div><div class="obj-row"><p class="obj-n">4.5</p><p class="obj-t">倫理的な配慮に対応する（バイアス、公平性、透明性）</p><p class="obj-w obj-new">★ 規制・倫理・故障モード</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-G"><b>この章の問題を解く（28問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">04 ・ Governance ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+
+</section>
+
+<section id="c4-layers" class="pt2">
+<p class="eyebrow">04 ・ 多層の安全対策</p>
+<h2 class="title">1つの仕組みに頼らず、5つの層で守る</h2>
+<div class="col" style="gap:12px; margin-top:8px">
+<div class="layer rise" style="--i:0"><div class="layer-k"><p class="layer-kt">入力</p></div><div class="layer-c"><p class="card-text">機密情報の持ち込み制限、プロンプトインジェクション対策</p></div><div class="layer-c2"><p class="card-text">PoC例：渡すのは集計済みデータだけ</p></div></div>
+<div class="layer rise" style="--i:1"><div class="layer-k"><p class="layer-kt">モデル</p></div><div class="layer-c"><p class="card-text">システムプロンプトの制約、ガードレール（ハルシネーション抑制、ジェイルブレイク対策）</p></div><div class="layer-c2"><p class="card-text">PoC例：根拠のない数値は「不明」と答えさせる</p></div></div>
+<div class="layer rise" style="--i:2"><div class="layer-k"><p class="layer-kt">実行</p></div><div class="layer-c"><p class="card-text">生成と実行の分離、最小権限、サンドボックス・隔離</p></div><div class="layer-c2"><p class="card-text">PoC例：SQLは生成のみ。実行は読み取り専用ロール</p></div></div>
+<div class="layer rise" style="--i:3"><div class="layer-k"><p class="layer-kt">人</p></div><div class="layer-c"><p class="card-text">リスクの高い操作に人の承認（HITL）を置く</p></div><div class="layer-c2"><p class="card-text">PoC例：仕訳の確定は担当者が承認</p></div></div>
+<div class="layer rise" style="--i:4"><div class="layer-k"><p class="layer-kt">記録・停止</p></div><div class="layer-c"><p class="card-text">ログと監査、故障時の止め方（キルスイッチ・ロールバック）</p></div><div class="layer-c2"><p class="card-text">PoC例：誰が・何を・いつ実行したかを保存</p></div></div>
+</div>
+<div class="foot"><p class="foot-label">04 ・ Governance ・ 右列のPoC例は応用案（未検証）</p><p class="pageno"></p></div>
+<aside>左が層、中央がその層で使う仕組み、右が経理AIエージェントPoCに当てはめた例です。右列は自分で考えた応用案なので、実際の案件の要件で置き換えて使います。</aside>
+</section>
+
+<section id="c4-comply" class="pt2">
+<p class="eyebrow">04 ・ 規制・倫理・故障モード</p>
+<h2 class="title">規制は「どのデータを、どこで、誰が」に落とす</h2>
+<div class="grid3" style="margin-top:4px">
+<div class="card top2"><h3 class="card-title">GDPR</h3><p class="card-tag">EUの個人データ</p><p class="card-text">処理の根拠、目的外利用の禁止、データ最小化、本人の権利（開示・削除）、EU域外への移転。→ 送るデータを絞り、保存期間と所在を決める</p></div>
+<div class="card top2"><h3 class="card-title">HIPAA</h3><p class="card-tag">米国の医療情報（PHI）</p><p class="card-text">PHIを扱う委託先とは業務提携契約（BAA）が要る。→ BAAのある提供形態か、PHIを渡さない設計か</p></div>
+<div class="card top2"><h3 class="card-title">FedRAMP</h3><p class="card-tag">米国連邦政府のクラウド</p><p class="card-text">政府機関が使うクラウドに求められる認可。→ 認可を受けた環境・提供経路を選ぶ</p></div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="card">
+<p class="card-tag">倫理（バイアス・公平性・透明性）</p>
+<p class="card-text">属性によって結果が偏らないかを評価セットで確かめる。AIが関わっていること・判断の根拠・限界を利用者に伝える。人に大きく影響する判断は人が決める。</p>
+</div>
+<div class="card">
+<p class="card-tag">LLMシステムの故障モード</p>
+<p class="card-text">ハルシネーション、プロンプトインジェクション、情報の持ち出し、権限の過剰、誤りの積み重なり、検索の劣化、承認疲れ（確認を形だけ通す）。</p>
+</div>
+</div>
+<div class="foot"><p class="foot-label">04 ・ Governance ・ 規制は一般的な概要（自作）。Claudeの提供形態ごとの対応は Anthropic Trust Center で要確認</p><p class="pageno"></p></div>
+<aside>封じ込めを先に：確認画面は約93%が承認され、形骸化しやすい。まず環境側（サンドボックス、ファイル・ネットワークの隔離）で「できること」を絞る。この考え方は「How we contain Claude across products」（2026年5月）と「Beyond permission prompts」より。Claude Codeのサンドボックスは、ファイルとネットワークの両方を隔離し、社内で確認画面を84%減らしたと紹介されています。片方だけでは、鍵の持ち出しやサンドボックスの外への脱出を防げません。</aside>
+</section>
+
+<section id="c4-learn" class="pt2">
+<p class="eyebrow">04 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">規制を統制に落とし、構成図に書き込む</h2>
+<div class="flow" style="margin-top:8px">
+<div class="step"><p class="step-t">規程の要求</p><p class="step-d">例：個人情報を外部に出さない</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="step-t">統制</p><p class="step-d">データ分類と接続先の制限</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="step-t">証跡</p><p class="step-d">アクセスと実行のログ</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step hl"><p class="step-t">定期確認</p><p class="step-d">ログを見て統制を見直す</p></div>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:32px">
+<div class="col f1" style="gap:16px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list" style="gap:12px">
+<div class="src-row"><p class="src-key ka">A</p><div><p class="src-t">Prep Course 本体</p><p class="src-d">多層の安全対策、規制を統制に落とす部分</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Beyond permission prompts ／ How we contain Claude</p><p class="src-d">サンドボックスと権限、製品ごとの封じ込め</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Docs：ガードレール</p><p class="src-d">ハルシネーション抑制、ジェイルブレイク対策</p></div></div>
+</div>
+</div>
+<div class="col" style="width:720px; flex:none; gap:16px">
+<div class="card tint2">
+<p class="card-tag">どう確かめるか（演習）</p>
+<p class="card-text">PoCの構成図に「生成と実行の分離」「人の承認（HITL）」「ログ」「故障時の止め方」を書き込む。確認画面に頼る前に、環境側の封じ込め（隔離・最小権限）で絞れないかを先に考える。</p>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：構成図の各層に、守る仕組みと理由が書かれている</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">04 ・ Governance ・ A＝Prep Course、C＝公式記事・Docs</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch05" class="divider dvp2" data-transition="fade">
+<p class="dv-num">05</p>
+<div class="dv-body">
+<p class="dv-part">PART 2 ・ 設計する・守る・合意する</p>
+<h2 class="dv-title">Stakeholder Communication &amp; Lifecycle</h2>
+<p class="dv-jp">関係者と合意し、運用まで渡す ── 配点14%、カバーが薄い</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>ヒアリングで要件を見つけ、説明して合意を取れる</li>
+<li>導入後の監視・改善・廃止までを計画できる</li>
+<li>稼働システムを運用できるチームへ引き継げる</li>
+</ul>
+<p class="dv-meta">主な教材：Prep Course本体が中心 ・ 演習：自己診断シート4章「3つの場面テスト」</p>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step">02</p><p class="dv-step">03</p><p class="dv-step">04</p><p class="dv-step on">05</p><p class="dv-step">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="c5-obj" class="pt2">
+<p class="eyebrow">05 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">5つの目標。説明・期待値・文書化を足した</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">5.1</p><p class="obj-t">構造化されたヒアリングで要件を集める</p><p class="obj-w obj-new">★ 合意と文書化</p></div><div class="obj-row"><p class="obj-n">5.2</p><p class="obj-t">構成の判断とトレードオフを説明する</p><p class="obj-w obj-new">★ 合意と文書化</p></div><div class="obj-row"><p class="obj-n">5.3</p><p class="obj-t">関係者のフィードバックと期待値をそろえる（SLAを含む）</p><p class="obj-w obj-new">★ 合意と文書化</p></div><div class="obj-row"><p class="obj-n">5.4</p><p class="obj-t">構成を文書化し、実装の手引きを渡す</p><p class="obj-w obj-new">★ 合意と文書化</p></div><div class="obj-row"><p class="obj-n">5.5</p><p class="obj-t">各段階を支える（発見・設計・引継ぎ・監視・改善）</p><p class="obj-w">ライフサイクル</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-C"><b>この章の問題を解く（28問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">05 ・ Stakeholder ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+
+</section>
+
+<section id="c5-cycle" class="pt2">
+<p class="eyebrow">05 ・ ライフサイクル</p>
+<h2 class="title">作って終わりにせず、廃止の判断まで計画する</h2>
+<div class="flow" style="margin-top:12px; gap:8px">
+<div class="step rise" style="--i:0"><p class="step-n">1</p><p class="step-t">要件発見</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:32px; height:20px"></x-shape>
+<div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-t">説明・合意</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:32px; height:20px"></x-shape>
+<div class="step rise" style="--i:2"><p class="step-n">3</p><p class="step-t">PoC</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:32px; height:20px"></x-shape>
+<div class="step rise" style="--i:3"><p class="step-n">4</p><p class="step-t">本番化</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:32px; height:20px"></x-shape>
+<div class="step rise" style="--i:4"><p class="step-n">5</p><p class="step-t">引継ぎ</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:32px; height:20px"></x-shape>
+<div class="step rise" style="--i:5"><p class="step-n">6</p><p class="step-t">監視・改善</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:32px; height:20px"></x-shape>
+<div class="step hl rise" style="--i:6"><p class="step-n">7</p><p class="step-t">廃止判断</p></div>
+</div>
+<p class="card-tag" style="margin-top:36px">自己診断シート4章「3つの場面テスト」との対応</p>
+<div class="grid3" style="margin-top:12px">
+<div class="card top2"><p class="card-tag">場面1 ・ 段階1〜2</p><h3 class="card-title">導入判断の説明</h3><p class="card-text">なぜ導入するのか、何が良くなり何がリスクか。相手の言葉で説明し、合意を取る。</p></div>
+<div class="card top2"><p class="card-tag">場面2 ・ 段階5〜7</p><h3 class="card-title">監視・改善・廃止</h3><p class="card-text">何を見て品質の低下に気づくか、誰が直すか、いつやめるかを先に決めておく。</p></div>
+<div class="card top2"><p class="card-tag">場面3 ・ 全段階</p><h3 class="card-title">反対への対応</h3><p class="card-text">懸念を要件として受け止め、統制や評価の形で答える。</p></div>
+</div>
+<div class="foot"><p class="foot-label">05 ・ Stakeholder</p><p class="pageno"></p></div>
+</section>
+
+<section id="c5-comm" class="pt2">
+<p class="eyebrow">05 ・ 合意と文書化</p>
+<h2 class="title">聞く・選択肢で説明する・期待値をそろえる・残す</h2>
+<div class="grid4" style="margin-top:4px">
+<div class="card top2 rise" style="--i:0"><p class="card-tag">構造化ヒアリング</p><h3 class="card-title">決まった観点で聞く</h3><p class="card-text">業務の目的、利用者、扱うデータと権限、制約（規制・予算・期限）、成功の測り方、失敗したときの影響。</p></div>
+<div class="card top2 rise" style="--i:1"><p class="card-tag">判断の説明</p><h3 class="card-title">選択肢と捨てた理由</h3><p class="card-text">案ごとに精度・速さ・費用・リスクを並べ、採った理由と捨てた理由を相手の言葉で説明する。</p></div>
+<div class="card top2 rise" style="--i:2"><p class="card-tag">期待値とSLA</p><h3 class="card-title">100%正確ではない前提</h3><p class="card-text">許せる誤りの水準、応答時間、人に回す条件を先に合意し、評価結果を定期的に共有して調整する。</p></div>
+<div class="card top2 rise" style="--i:3"><p class="card-tag">文書化と引継ぎ</p><h3 class="card-title">運用できる形で渡す</h3><p class="card-text">構成図、判断の記録（ADR）、評価セットと結果、運用手順書（監視項目・止め方・連絡先）。</p></div>
+</div>
+<div class="callout" style="margin-top:32px">
+<x-icon name="Users" class="callout-icon"></x-icon>
+<p class="callout-text">反対には、懸念を要件として受け取り、統制（権限・承認・ログ）や評価結果の形で答える。</p>
+</div>
+<div class="foot"><p class="foot-label">05 ・ Stakeholder ・ 一般的な実務の整理（自作）。Prep Course の該当レッスンで照合する</p><p class="pageno"></p></div>
+</section>
+
+<section id="c5-learn" class="pt2">
+<p class="eyebrow">05 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">3つの場面に、実体験で文章回答する</h2>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:12px">
+<div class="col f1" style="gap:20px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list">
+<div class="src-row"><p class="src-key ka">A</p><div><p class="src-t">Prep Course 本体が中心</p><p class="src-d">ヒアリング、引継ぎ、稼働システムを運用できるチームづくり</p></div></div>
+</div>
+<div class="note" style="margin-top:16px"><p class="note-text">この領域は公式記事や技術講座ではほとんど扱われない。Prep Course の該当レッスンを優先して受ける。</p></div>
+</div>
+<div class="col" style="width:760px; flex:none; gap:20px">
+<div class="card tint2">
+<p class="card-tag">どう確かめるか（演習）</p>
+<p class="card-text">自己診断シート4章「3つの場面テスト」に、自分の経験を根拠に文章で答える。</p>
+<ol class="card-list">
+<li>導入判断の説明</li>
+<li>導入後の監視・改善・廃止</li>
+<li>反対への対応</li>
+</ol>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：3つの場面すべてに、経験を根拠にした回答が書けている</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">05 ・ Stakeholder ・ A＝Prep Course</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch06" class="divider dvp3" data-transition="fade">
+<p class="dv-num">06</p>
+<div class="dv-body">
+<p class="dv-part">PART 3 ・ 使いこなす</p>
+<h2 class="dv-title">Claude Models, Prompting &amp; Context</h2>
+<p class="dv-jp">モデルと文脈を設計する ── 配点13%、いちばん厚くカバー済み</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>プロンプトキャッシュ・extended thinking・Skills を、APIで動かして説明できる</li>
+<li>コンテキストを「限りある資源」として設計できる</li>
+</ul>
+<p class="dv-meta">主な教材：Academy「Building with the Claude API」＋記事「Effective context engineering」＋Docs ・ 自己診断の未習得部分だけ</p>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step">02</p><p class="dv-step">03</p><p class="dv-step">04</p><p class="dv-step">05</p><p class="dv-step on">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="c6-obj" class="pt3">
+<p class="eyebrow">06 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">5つの目標。プロンプト技法とテンプレートを足した</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">6.1</p><p class="obj-t">トレードオフに基づいて、Claudeのモデルを選ぶ</p><p class="obj-w">論点（モデル選択）</p></div><div class="obj-row"><p class="obj-n">6.2</p><p class="obj-t">システムプロンプト・テンプレート・ガードレールを設計する</p><p class="obj-w obj-new">★ プロンプトの設計</p></div><div class="obj-row"><p class="obj-n">6.3</p><p class="obj-t">プロンプト技法を使う（zero-shot、few-shot、chain-of-thought）</p><p class="obj-w obj-new">★ プロンプトの設計</p></div><div class="obj-row"><p class="obj-n">6.4</p><p class="obj-t">コンテキストウィンドウを最適化し、トークン使用量を管理する</p><p class="obj-w">論点（コンテキスト）</p></div><div class="obj-row"><p class="obj-n">6.5</p><p class="obj-t">プロンプトを再利用する（キャッシュ、部品化したプロンプト、Skills）</p><p class="obj-w">論点／★ プロンプトの設計（部品化）</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-M"><b>この章の問題を解く（26問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">06 ・ Models・Prompting ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+
+</section>
+
+<section id="c6-points" class="pt3">
+<p class="eyebrow">06 ・ 押さえる論点</p>
+<h2 class="title">文脈は限りある資源。入れ方と使い回し方を決める</h2>
+<div class="grid3" style="margin-top:12px; gap:24px">
+<div class="card top3 rise" style="--i:0"><p class="card-tag">コンテキストエンジニアリング</p><h3 class="card-title">必要な情報を、必要なときに</h3><p class="card-text">長い作業では要約（圧縮）、メモへの書き出し、サブエージェントへの分担で文脈を保つ。</p></div>
+<div class="card top3 rise" style="--i:1"><p class="card-tag">プロンプトキャッシュ</p><h3 class="card-title">変わらない前半を再利用</h3><p class="card-text">ツール定義・システムプロンプト・資料を先頭に置き、コストと待ち時間を下げる。</p></div>
+<div class="card top3 rise" style="--i:2"><p class="card-tag">extended thinking</p><h3 class="card-title">考える量を増やす</h3><p class="card-text">難しい問題で精度が上がりうるが、トークンと時間が増える。使う場面を選ぶ。</p></div>
+<div class="card top3 rise" style="--i:3"><p class="card-tag">Skills</p><h3 class="card-title">手順と資料を必要なときだけ</h3><p class="card-text">まとめておいた手順・資料を、関係する作業のときに読み込ませる。</p></div>
+<div class="card top3 rise" style="--i:4"><p class="card-tag">モデル選択</p><h3 class="card-title">成果物1件あたりで比べる</h3><p class="card-text">Associate第4講座の通り。02章の評価セットで実測する。</p></div>
+<div class="card topk rise" style="--i:5"><p class="card-tag" style="color:#1B2A3A">この章の方針</p><h3 class="card-title">読むより、動かす</h3><p class="card-text">いちばん厚い領域なので、未習得の部分だけAPIで1回ずつ確かめる。</p></div>
+</div>
+<div class="foot"><p class="foot-label">06 ・ Models・Prompting ・ 論点は公開記事・Docsの要約（原典で確認）</p><p class="pageno"></p></div>
+</section>
+
+<section id="c6-prompt" class="pt3">
+<p class="eyebrow">06 ・ プロンプトの設計</p>
+<h2 class="title">システムプロンプト・技法・部品化</h2>
+<div class="grid3" style="margin-top:4px">
+<div class="card top3">
+<p class="card-tag">システムプロンプトとテンプレート</p>
+<p class="card-text">「ちょうどよい高さ」で書く：細かすぎる if-else でも、曖昧すぎる指示でもない。XMLタグや見出しで区切る。変わる部分は変数にしてテンプレート化する。</p>
+</div>
+<div class="card top3">
+<p class="card-tag">3つの技法</p>
+<p class="card-text"><b>zero-shot</b>：指示だけ。<b>few-shot</b>：例を示す。例外ルールを並べるより、多様で典型的な例を厳選。<b>chain-of-thought</b>：考えてから答えさせる（extended thinking も）。</p>
+</div>
+<div class="card top3">
+<p class="card-tag">ガードレール（ハルシネーション）</p>
+<p class="card-text">「分からない」と言ってよいと伝える。長い資料は原文を引用させてから答えさせる。引用で裏づけられない主張は取り消させる。それでもゼロにはならない。</p>
+</div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="card">
+<p class="card-tag">再利用：キャッシュ・部品化・Skills</p>
+<p class="card-text">固定部分（ツール定義・システムプロンプト・資料）を先頭、変わる部分を後ろに置いてキャッシュ（公式サンプル2）。共通の指示は部品にして使い回し、手順の束は Skills にする。</p>
+</div>
+<div class="card">
+<p class="card-tag">コンテキストの管理</p>
+<p class="card-text">目標は「信号の強いトークンを最小限」。上限が近づいたら要約（圧縮）、古いツール結果を消す、メモをファイルに書き出す、探索はサブエージェントに任せて1〜2千トークンの要約だけ受け取る。</p>
+</div>
+</div>
+<div class="foot"><p class="foot-label">06 ・ Models・Prompting ・ 出典：Effective context engineering、Reduce hallucinations（Docs）、Exam Guide サンプル2</p><p class="pageno"></p></div>
+</section>
+
+<section id="c6-learn" class="pt3">
+<p class="eyebrow">06 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">キャッシュ・thinking・Skills をAPIで1回ずつ動かす</h2>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:12px">
+<div class="col f1" style="gap:20px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list">
+<div class="src-row"><p class="src-key kb">B</p><div><p class="src-t">Building with the Claude API</p><p class="src-d">Prep Course の前提講座。APIの基本から</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Effective context engineering for AI agents</p><p class="src-d">文脈の入れ方・保ち方</p></div></div>
+<div class="src-row"><p class="src-key kc">C</p><div><p class="src-t">Docs：プロンプトキャッシュ／extended thinking／Skills</p><p class="src-d">仕様とパラメーターの確認</p></div></div>
+</div>
+</div>
+<div class="col" style="width:720px; flex:none; gap:20px">
+<div class="card tint3">
+<p class="card-tag">どう確かめるか（演習）</p>
+<ol class="card-list">
+<li>キャッシュ：同じ前半で2回呼び、ヒット時のトークン数を記録</li>
+<li>thinking：同じ問題でオン／オフを比べる</li>
+<li>Skills：手順を1つまとめ、読み込まれる様子を見る</li>
+</ol>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：3つの機能を、動かした結果をもとに説明できる</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">06 ・ Models・Prompting ・ B＝Anthropic Academy、C＝公式記事・Docs</p><p class="pageno"></p></div>
+</section>
+
+<section id="ch07" class="divider dvp3" data-transition="fade">
+<p class="dv-num">07</p>
+<div class="dv-body">
+<p class="dv-part">PART 3 ・ 使いこなす</p>
+<h2 class="dv-title">Developer Productivity &amp; Enablement</h2>
+<p class="dv-jp">開発チームに広げる ── 配点7%、ほぼ未着手</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>Claude Code の設定（CLAUDE.md・hooks・権限）を使い分けられる</li>
+<li>チームに展開する手順を設計できる</li>
+</ul>
+<p class="dv-meta">主な教材：Academy「Claude Code in Action」「Introduction to agent skills」「Introduction to subagents」 ・ 自己診断の未習得部分だけ</p>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step">02</p><p class="dv-step">03</p><p class="dv-step">04</p><p class="dv-step">05</p><p class="dv-step">06</p><p class="dv-step on">07</p></div>
+</section>
+
+<section id="c7-obj" class="pt3">
+<p class="eyebrow">07 ・ 試験の学習目標（Exam Guide 第6章）</p>
+<h2 class="title">3つの目標。デバッグと運用の支援を足した</h2>
+<div class="obj-list">
+<div class="obj-row obj-head"><p class="card-tag">#</p><p class="card-tag">学習目標（日本語訳）</p><p class="card-tag">この資料で扱う場所</p></div>
+<div class="obj-row"><p class="obj-n">7.1</p><p class="obj-t">チーム向けにClaudeのツールと環境を設定する（例：Claude Code）</p><p class="obj-w">5つの仕組み</p></div><div class="obj-row"><p class="obj-n">7.2</p><p class="obj-t">AIを使ったツールで開発の流れを改善する</p><p class="obj-w">5つの仕組み／演習</p></div><div class="obj-row"><p class="obj-n">7.3</p><p class="obj-t">デバッグと運用上の問題解決を支援する</p><p class="obj-w obj-new">★ 5つの仕組み（デバッグと運用）</p></div>
+</div>
+<div class="row linkrow" style="gap:40px; margin-top:16px"><p class="small"><a href="../drill/#d-P"><b>この章の問題を解く（14問）→</b></a></p><p class="small"><a href="../">学習ポータルへ戻る</a></p></div>
+<div class="foot"><p class="foot-label">07 ・ Dev Productivity ・ Exam Guide の目標番号は領域内の順番。★は今回の確認で追加した内容</p><p class="pageno"></p></div>
+
+</section>
+
+<section id="c7-points" class="pt3">
+<p class="eyebrow">07 ・ 押さえる論点</p>
+<h2 class="title">Claude Code をチームで使う5つの仕組み</h2>
+<div class="grid5" style="margin-top:12px">
+<div class="card top3 rise" style="--i:0"><x-icon name="Book" class="icon"></x-icon><h3 class="card-title">CLAUDE.md</h3><p class="card-text">プロジェクトの前提・規約を毎回渡す</p></div>
+<div class="card top3 rise" style="--i:1"><x-icon name="Lightning" class="icon"></x-icon><h3 class="card-title">hooks</h3><p class="card-text">決まったタイミングで必ず実行する処理（整形・検査・通知）</p></div>
+<div class="card top3 rise" style="--i:2"><x-icon name="Lock" class="icon"></x-icon><h3 class="card-title">権限・サンドボックス</h3><p class="card-text">許可する操作の範囲。ファイルとネットワークの隔離</p></div>
+<div class="card top3 rise" style="--i:3"><x-icon name="Users" class="icon"></x-icon><h3 class="card-title">Skills・サブエージェント</h3><p class="card-text">手順の再利用と、仕事の分担</p></div>
+<div class="card top3 rise" style="--i:4"><x-icon name="Clock" class="icon"></x-icon><h3 class="card-title">長時間セッション</h3><p class="card-text">軌道修正と検証を挟みながら進める</p></div>
+</div>
+<div class="grid3" style="margin-top:16px">
+<div class="card">
+<p class="card-tag">使い分けの目安</p>
+<p class="card-text">「お願い」で足りるなら CLAUDE.md、<b>必ず</b>守らせたいなら hooks と権限。</p>
+</div>
+<div class="card">
+<p class="card-tag">チーム展開</p>
+<p class="card-text">共有する設定と個人の設定を分ける。許可する操作を決め、新しく入った人の最初の手順を用意する。</p>
+</div>
+<div class="card">
+<p class="card-tag">デバッグと運用の支援</p>
+<p class="card-text">ログやエラーを渡して原因の仮説と再現手順を出させ、修正とテストまで回す。障害時は手順書に沿って調べさせ、本番への操作は人が承認する。</p>
+</div>
+</div>
+<div class="foot"><p class="foot-label">07 ・ Dev Productivity ・ サンドボックスは Beyond permission prompts、その他は一般的な使い方の整理</p><p class="pageno"></p></div>
+</section>
+
+<section id="c7-learn" class="pt3">
+<p class="eyebrow">07 ・ どこで学び、どう確かめるか</p>
+<h2 class="title">自分のリポジトリで設定し、展開手順を残す</h2>
+<div class="row" style="gap:48px; align-items:flex-start; margin-top:12px">
+<div class="col f1" style="gap:20px">
+<p class="card-tag">どこで学ぶか</p>
+<div class="src-list">
+<div class="src-row"><p class="src-key kb">B</p><div><p class="src-t">Claude Code in Action</p><p class="src-d">長時間セッションの軌道修正・設定・自動化・検証</p></div></div>
+<div class="src-row"><p class="src-key kb">B</p><div><p class="src-t">Introduction to agent skills</p><p class="src-d">Skills の作り方と使いどころ</p></div></div>
+<div class="src-row"><p class="src-key kb">B</p><div><p class="src-t">Introduction to subagents</p><p class="src-d">仕事の分担と文脈の分け方</p></div></div>
+</div>
+</div>
+<div class="col" style="width:720px; flex:none; gap:20px">
+<div class="card tint3">
+<p class="card-tag">どう確かめるか（演習）</p>
+<ol class="card-list">
+<li>自分のリポジトリで CLAUDE.md・hooks・権限を設定する</li>
+<li>チーム展開を想定した手順をメモに残す</li>
+</ol>
+</div>
+<div class="callout">
+<x-icon name="CheckCircle" class="callout-icon"></x-icon>
+<p class="callout-text"><b>完了の判定</b>：設定一式と、展開手順のメモがある</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-label">07 ・ Dev Productivity ・ B＝Anthropic Academy</p><p class="pageno"></p></div>
+</section>
+
+<section id="wrap" class="divider dvp4" data-transition="fade">
+<p class="dv-word">PLAN</p>
+<div class="dv-body">
+<p class="dv-part">進め方</p>
+<h2 class="dv-title">順番・受験日・ルール</h2>
+<p class="dv-jp">7つの章を、どの順で、いつまでに、どう判断しながら進めるか</p>
+<p class="dv-label">この章のゴール</p>
+<ul class="dv-goals">
+<li>11/30までに受験日を決め、予約するか延期を記録する</li>
+<li>自己診断の結果から、学ぶ順番と時間を更新できる</li>
+<li>合否の判断を、公式の材料だけで行う</li>
+</ul>
+</div>
+<div class="dv-bar"><p class="dv-step">01</p><p class="dv-step">02</p><p class="dv-step">03</p><p class="dv-step">04</p><p class="dv-step">05</p><p class="dv-step">06</p><p class="dv-step">07</p></div>
+</section>
+
+<section id="road-steps" class="pt4">
+<p class="eyebrow">PLAN ・ 進める順番</p>
+<h2 class="title">予約 → 診断 → 薄い領域 → Prep Course → 補強 → 再診断</h2>
+<div class="col" style="gap:10px; margin-top:4px">
+<div class="ag-row rise" style="--i:0"><p class="ag-num tk">0</p><div class="f1"><p class="ag-title">【11/30まで】受験日を決めて予約</p><p class="ag-en">決済画面で無料適用・予約変更条件・試験版（12/7改訂の有無）を確認</p></div><p class="crit">予約完了、または延期を決めて記録</p></div>
+<div class="ag-row rise" style="--i:1"><p class="ag-num t4">1</p><div class="f1"><p class="ag-title">Prep Course のレッスン一覧と所要時間を確認</p><p class="ag-en">30分</p></div><p class="crit">各章の「どこで学ぶか」をレッスンに対応づけ</p></div>
+<div class="ag-row rise" style="--i:2"><p class="ag-num t4">2</p><div class="f1"><p class="ag-title">Exam Guide 第6章で自己診断</p><p class="ag-en">2〜3時間 ・ 説明できる／経験あり／未習得</p></div><p class="crit">未習得の一覧ができる</p></div>
+<div class="ag-row rise" style="--i:3"><p class="ag-num t1">3</p><div class="f1"><p class="ag-title">E2Eの仕組みを1つ作る（MCP＋RAG＋評価＋ログ）</p><p class="ag-en">01 Integration ・ 02 Evaluation ・ Exam Guide 第7章の推奨</p></div><p class="crit">評価セットで精度・速さ・費用を測れた</p></div>
+<div class="ag-row rise" style="--i:4"><p class="ag-num t2">4</p><div class="f1"><p class="ag-title">Prep Course を通しで受講</p><p class="ag-en">03 Solution Design ・ 04 Governance ・ 05 Stakeholder</p></div><p class="crit">各レッスンの判断理由を自分の言葉で説明できる</p></div>
+<div class="ag-row rise" style="--i:5"><p class="ag-num t3">5</p><div class="f1"><p class="ag-title">API講座・Claude Code講座は未習得部分だけ</p><p class="ag-en">06 Models・Prompting ・ 07 Dev Productivity</p></div><p class="crit">該当項目が「説明できる」以上になる</p></div>
+<div class="ag-row rise" style="--i:6"><p class="ag-num tk">6</p><div class="f1"><p class="ag-title">公式サンプル3問で形式確認 → 再診断</p><p class="ag-en">Exam Guide 第8章 → 第6章</p></div><p class="crit">未習得が残れば受験日を見直す</p></div>
+</div>
+<div class="foot"><p class="foot-label">PLAN</p><p class="pageno"></p></div>
+</section>
+
+<section id="exam-date" class="pt4">
+<p class="eyebrow">PLAN ・ 時間と受験日</p>
+<h2 class="title">必要な工数から、受験日を逆算する</h2>
+<p class="card-tag" style="margin-top:8px">学習時間の仮置き：15〜23時間（01_現行学習計画より。手順1・2の結果で更新）</p>
+<div class="time-row" style="margin-top:12px">
+<div class="time-blk b1 rise" style="--i:0; flex:2.5"><p class="time-h">2〜3h</p><p class="time-t">自己診断</p></div>
+<div class="time-blk b2 rise" style="--i:1; flex:10"><p class="time-h">8〜12h</p><p class="time-t">重点学習（01・02 を手を動かして、03〜05 を Prep Course で）</p></div>
+<div class="time-blk b3 rise" style="--i:2; flex:6.5"><p class="time-h">5〜8h</p><p class="time-t">確認・補強・再診断</p></div>
+</div>
+<div class="grid2" style="margin-top:36px">
+<div class="card top4">
+<h3 class="card-title">12月に受ける</h3>
+<p class="card-tag" style="color:#8A6D1E">選ぶ条件</p>
+<p class="card-text">自己診断で必要な水準に近く、補強の時間を確保できる。</p>
+<p class="card-tag" style="color:#8A6D1E">特徴</p>
+<p class="card-text">学習期間は短いが、既存の経験を活かせる可能性。</p>
+</div>
+<div class="card top4">
+<h3 class="card-title">1月に受ける</h3>
+<p class="card-tag" style="color:#8A6D1E">選ぶ条件</p>
+<p class="card-text">不足領域の補強が必要で、追加学習の効果が見込める。</p>
+<p class="card-tag" style="color:#8A6D1E">特徴</p>
+<p class="card-text">年末年始の学習時間を使える。2月以降は対象外。</p>
+</div>
+</div>
+<div class="note" style="margin-top:24px; background:#F1E9D3; border-left:8px solid #8A6D1E"><p class="note-text">合格可能性は断定しない。予約後に変更できることを前提にしない。無料適用は本人の決済画面で確認するまで確定扱いしない。</p></div>
+<div class="foot"><p class="foot-label">PLAN ・ 04_受験日判断・予約計画より</p><p class="pageno"></p></div>
+</section>
+
+<section id="rules" class="pt4">
+<p class="eyebrow">PLAN ・ 使い方のルール</p>
+<h2 class="title">判断は公式の材料で、記録は自分の言葉で</h2>
+<div class="grid2" style="margin-top:16px">
+<div class="card top4 rise" style="--i:0"><x-icon name="Verified" class="icon" style="color:#8A6D1E"></x-icon><h3 class="card-title">合否の判断材料を絞る</h3><p class="card-text">使うのは Exam Guide 第6章の自己診断と公式サンプルだけ。Udemy 等の非公式模試・AI作成問題は練習の補助。720は換算スコアで、正答率72%ではない。</p></div>
+<div class="card top4 rise" style="--i:1"><x-icon name="Book" class="icon" style="color:#8A6D1E"></x-icon><h3 class="card-title">学習ノートに自分の言葉で</h3><p class="card-text">学んだことは「学習ノート｜AIエージェント本番設計」に記録する。教材の体系的な複製や実試験問題は残さない。</p></div>
+<div class="card top4 rise" style="--i:2"><x-icon name="Link" class="icon" style="color:#8A6D1E"></x-icon><h3 class="card-title">案件への転用は分けて書く</h3><p class="card-text">Copilot Studio × Snowflake × MCP の案件に使うときは、Claude 固有の仕様と、汎用の設計原理を分けて書く。</p></div>
+<div class="card top4 rise" style="--i:3"><x-icon name="Lock" class="icon" style="color:#8A6D1E"></x-icon><h3 class="card-title">試験の規約を守る</h3><p class="card-text">本番中のAI使用・資料参照・問題の持ち出しは禁止。受験後も実試験問題は記録・共有しない。</p></div>
+</div>
+<div class="foot"><p class="foot-label">PLAN</p><p class="pageno"></p></div>
+</section>
+
+<section id="next" class="pt4">
+<p class="eyebrow">PLAN ・ 次のアクション</p>
+<h2 class="title">今日から明日にやる4つのこと</h2>
+<div class="flow" style="margin-top:16px">
+<div class="step hl rise" style="--i:0"><p class="step-n">1</p><p class="step-t">受験日を決めて予約</p><p class="step-d">11/30まで。無料適用・変更条件・試験版を決済画面で確認</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-t">Prep Course の一覧確認</p><p class="step-d">レッスンを本資料の各章に対応づける</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:2"><p class="step-n">3</p><p class="step-t">第6章で自己診断</p><p class="step-d">未習得の一覧をつくる</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rise" style="--i:3"><p class="step-n">4</p><p class="step-t">Intro to MCP に着手</p><p class="step-d">E2Eの仕組みづくりの最初の一歩</p></div>
+</div>
+<div class="spacer"></div>
+<div class="callout">
+<x-icon name="Lightbulb" class="callout-icon"></x-icon>
+<p class="callout-text">手順1・2が終わったら、この資料の「どこで学ぶか」と時間の見積もりを更新する。Prep Course のレッスン構成は、まだ確認できていない。</p>
+</div>
+<div class="foot"><p class="foot-label">PLAN</p><p class="pageno"></p></div>
+</section>
+
+<section id="end" class="divider dvp1" style="flex-direction:column; align-items:flex-start; justify-content:center; gap:28px; padding:128px">
+<p class="dv-part">CLAUDE CERTIFIED ARCHITECT ・ PROFESSIONAL</p>
+<h2 class="dv-title" style="font-size:72px; font-family:'Zen Kaku Gothic New', 'Noto Sans JP', Arial, sans-serif">配点の大きい穴から、作って確かめる。</h2>
+<p class="dv-jp">つなぐ・測るは手を動かし、設計・統制・合意は Prep Course で理由を言葉にする。</p>
+<div class="col" style="gap:10px; margin-top:24px">
+<p class="dv-meta">学習ポータル：<a href="../" style="color:#F0A47F">目的・領域・学習目標から、スライドと問題演習へ</a> ・ 問題演習：<a href="../drill/" style="color:#F0A47F">模擬試験と領域別の練習</a></p>
+<p class="dv-meta">CCAR-P Prep Course：<a href="https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional" style="color:#F0A47F">anthropic-partners.skilljar.com/path/claude-certified-architect-professional</a></p>
+<p class="dv-meta">Anthropic Academy：<a href="https://anthropic.skilljar.com/" style="color:#F0A47F">anthropic.skilljar.com</a> ・ Engineering at Anthropic：<a href="https://www.anthropic.com/engineering" style="color:#F0A47F">anthropic.com/engineering</a></p>
+</div>
+</section>
+
+</div></div></div></div>
+<nav class="bar-nav" aria-label="スライドの操作">
+  <a href="../">← ポータル</a>
+  <button id="prev" aria-label="前のスライド">‹</button>
+  <span class="count" id="count">1 / 1</span>
+  <button id="next" aria-label="次のスライド">›</button>
+  <select id="toc" aria-label="目次から移動"></select>
+  <span class="sp"></span>
+  <a class="hide-s" href="../drill/">問題演習</a>
+</nav>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+(() => {
+  const ICON = { Lightning: "zap", Book: "book-open", Database: "database", Settings: "settings", GraduationCap: "graduation-cap", CheckCircle: "circle-check", Lightbulb: "lightbulb", Users: "users", Link: "link", Key: "key", Tool: "wrench", Code: "code", Search: "search", Activity: "activity", Lock: "lock", Clock: "clock", Verified: "badge-check", Star: "star", Warning: "triangle-alert", Chart: "chart-column", Globe: "globe", Trust: "shield-check" };
+  document.querySelectorAll("x-icon").forEach(x => {
+    const i = document.createElement("i");
+    i.setAttribute("data-lucide", ICON[x.getAttribute("name")] || "circle");
+    i.className = x.className; if (x.getAttribute("style")) i.setAttribute("style", x.getAttribute("style"));
+    i.style.display = "block";
+    x.replaceWith(i);
+  });
+  try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+
+  const secs = [...document.querySelectorAll("#deck > section")];
+  const toc = document.getElementById("toc"), count = document.getElementById("count");
+  secs.forEach((s, k) => {
+    const h = s.querySelector("h1, h2");
+    const o = document.createElement("option"); o.value = k;
+    o.textContent = `${k + 1}. ${(h ? h.textContent : s.id).replace(/\s+/g, " ").trim().slice(0, 40)}`;
+    toc.appendChild(o);
+  });
+  let cur = 0;
+  function show(n, push) {
+    cur = Math.max(0, Math.min(secs.length - 1, n));
+    secs.forEach((s, k) => s.classList.toggle("active", k === cur));
+    count.textContent = `${cur + 1} / ${secs.length}`; toc.value = cur;
+    const h = `#slide-${cur + 1}`;
+    if (location.hash !== h) { try { history.replaceState(null, "", h); } catch (e) { location.hash = h; } }
+  }
+  function fromHash() { const m = (location.hash || "").match(/slide-(\d+)/); show(m ? +m[1] - 1 : 0); }
+  function fit() {
+    const v = document.getElementById("viewer"), box = document.getElementById("box"), st = document.getElementById("stage");
+    const s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080) * 0.98;
+    st.style.transform = `scale(${s})`; box.style.width = 1920 * s + "px"; box.style.height = 1080 * s + "px";
+  }
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  toc.onchange = () => show(+toc.value);
+  document.addEventListener("keydown", e => {
+    if (e.target === toc) return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    if (e.key === "Home") show(0);
+    if (e.key === "End") show(secs.length - 1);
+  });
+  let sx = null;
+  document.getElementById("viewer").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  document.getElementById("viewer").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", fromHash);
+  fit(); fromHash();
+})();
+</script>
+</body>
+</html>

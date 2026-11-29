@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>CCAR-P 学習ポータル</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a study hub — three tools on top, "by goal" grid, then a per-domain map whose rows open to the 38 learning objectives */
+:root {
+  --bg: #F7F5F0; --surface: #FDFCF9; --surface2: #EDE8DE; --ink: #1B2A3A; --muted: #4A5563; --line: #D8D1C4;
+  --accent: #B8502A; --accent-soft: #F5E2D8; --band: #1B2A3A; --band-ink: #F7F5F0; --band-muted: #C9D3DC; --band-accent: #F0A47F;
+  --p1: #B8502A; --p2: #2A6F75; --p3: #3D5A80; --p4: #8A6D1E;
+  --font-body: 'Noto Sans JP', system-ui, sans-serif; --font-head: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; --font-num: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F;
+  --accent: #F0A47F; --accent-soft: #3A2A22; --band: #0E151C; --band-ink: #E8E4DC; --band-muted: #A9B4C0;
+  --p1: #F0A47F; --p2: #7CC3C8; --p3: #9DB6D8; --p4: #D9BE6E; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F;
+  --accent: #F0A47F; --accent-soft: #3A2A22; --band: #0E151C; --band-ink: #E8E4DC; --band-muted: #A9B4C0;
+  --p1: #F0A47F; --p2: #7CC3C8; --p3: #9DB6D8; --p4: #D9BE6E; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+p { margin: 0; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); padding-bottom: 40px; }
+.inner { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero .inner { display: flex; flex-direction: column; gap: 24px; }
+.eyebrow { font-family: var(--font-num); font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--p1); }
+.hero h1 { font-family: var(--font-head); font-size: clamp(30px, 5vw, 44px); font-weight: 900; }
+.hero .lead { color: var(--band-muted); max-width: 46em; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tool { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); text-decoration: none; color: var(--band-ink); }
+.tool:hover { border-color: var(--band-accent); }
+.hero .eyebrow { color: var(--band-accent); }
+.tool .k { font-family: var(--font-num); font-size: 12px; letter-spacing: .1em; color: var(--band-muted); }
+.tool b { font-size: 18px; }
+.tool span { font-size: 13px; color: var(--band-muted); }
+.tool .go { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--band-accent); }
+
+main .inner { display: flex; flex-direction: column; gap: 40px; padding-block: 40px 72px; }
+.sec { display: flex; flex-direction: column; gap: 16px; }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-h h2 { font-family: var(--font-head); font-size: 24px; }
+.sec-h p { font-size: 13px; color: var(--muted); }
+
+.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.goal .when { font-size: 12px; color: var(--muted); }
+.goal h3 { font-size: 17px; }
+.goal .primary { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 10px; }
+.goal .primary:hover { background: var(--accent); }
+.goal ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+.goal li a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.goal li a:hover { border-color: var(--accent); color: var(--accent); }
+.badge { font-family: var(--font-num); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 1px 7px; border-radius: 5px; background: var(--surface2); color: var(--muted); margin-right: 6px; }
+
+.parts { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.parts span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--pc); }
+.doms { display: flex; flex-direction: column; gap: 10px; }
+.dom { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--pc); border-radius: 12px; }
+.dom summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; }
+.dom summary::-webkit-details-marker { display: none; }
+.dom .ch { font-family: var(--font-num); font-size: 26px; font-weight: 700; color: var(--pc); }
+.dom .nm { display: flex; flex-direction: column; min-width: 0; }
+.dom .nm b { font-size: 16px; }
+.dom .nm span { font-size: 12.5px; color: var(--muted); }
+.dom .wt { font-family: var(--font-num); font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+.dom .wt::after { content: "  ▾"; }
+.dom[open] .wt::after { content: "  ▴"; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px 88px; }
+.lk { font-size: 13px; text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
+.lk:hover { border-color: var(--pc); }
+.lk.solve { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+.lk.solve:hover { background: var(--pc); border-color: var(--pc); }
+.objs { border-top: 1px solid var(--line); padding: 8px 18px 14px 88px; display: flex; flex-direction: column; }
+.obj { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.obj:last-child { border-bottom: none; }
+.obj .n { font-family: var(--font-num); font-weight: 700; color: var(--muted); }
+.obj a { font-size: 12.5px; text-decoration: none; white-space: nowrap; color: var(--muted); border-bottom: 1px solid var(--line); }
+.obj a:hover { color: var(--pc); border-color: var(--pc); }
+.obj a.q { color: var(--ink); font-weight: 700; }
+
+.foot { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
+.foot .row { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.foot a { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .tools, .goals { grid-template-columns: 1fr; }
+  .dom summary { grid-template-columns: 44px 1fr; }
+  .dom .wt { grid-column: 2; text-align: left; }
+  .links, .objs { padding-left: 18px; }
+  .obj { grid-template-columns: 36px 1fr; }
+  .obj a { grid-column: 2; justify-self: start; }
+}
+</style>
+
+<header class="hero">
+  <div class="inner">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <p class="eyebrow">CLAUDE CERTIFIED ARCHITECT ・ PROFESSIONAL</p>
+      <h1>CCAR-P 学習ポータル</h1>
+      <p class="lead">学習ガイドのスライドと問題演習を、やりたいことから開けます。スライドの該当ページや問題のセットが直接開きます。</p>
+    </div>
+    <div class="tools" id="tools"></div>
+  </div>
+</header>
+
+<main>
+  <div class="inner">
+    <section class="sec">
+      <div class="sec-h"><h2>目的から選ぶ</h2><p>迷ったら左上から順に</p></div>
+      <div class="goals" id="goals"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>領域から選ぶ</h2><p>行を開くと、学習目標ごとにスライドと問題へ飛べます</p></div>
+      <div class="parts">
+        <span style="--pc:var(--p1)">PART 1 つなぐ・測る（手を動かす）</span>
+        <span style="--pc:var(--p2)">PART 2 設計する・守る・合意する（Prep Course）</span>
+        <span style="--pc:var(--p3)">PART 3 使いこなす（未習得部分だけ）</span>
+      </div>
+      <div class="doms" id="doms"></div>
+    </section>
+
+    <footer class="foot">
+      <div class="row" id="drive"></div>
+      <p>問題はAIが作成した練習用で、実試験の問題ではありません。合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行います。問題演習の成績は、それぞれのブラウザにだけ保存されます。個人の学習用にまとめたもので、Anthropic の公式教材ではありません。</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+const D = {"deck": "slides/", "app": "drill/", "drive": "docs/", "guideMd": "docs/view.html?d=guide", "drillMd": "docs/view.html?d=drill", "domains": [{"code": "I", "name": "Integration", "jp": "連携・統合", "ch": "01", "w": 19, "part": 1, "cover": 9, "objSlide": 10, "learn": 15, "slides": [[11, "6つの論点"], [12, "接続方式の選び分け"], [13, "段階的な読み込み vs 一括"], [14, "RAGと検索"]]}, {"code": "E", "name": "Evaluation", "jp": "評価・テスト・最適化", "ch": "02", "w": 16, "part": 1, "cover": 16, "objSlide": 17, "learn": 21, "slides": [[18, "論点"], [19, "評価設計の流れ"], [20, "症状から原因を探す"]]}, {"code": "S", "name": "Solution Design", "jp": "ソリューション設計", "ch": "03", "w": 17, "part": 2, "cover": 22, "objSlide": 23, "learn": 26, "slides": [[24, "構成の段階"], [25, "E2E構成と価値"]]}, {"code": "G", "name": "Governance", "jp": "ガバナンス・安全・リスク", "ch": "04", "w": 14, "part": 2, "cover": 27, "objSlide": 28, "learn": 31, "slides": [[29, "多層の安全対策"], [30, "規制・倫理・故障モード"]]}, {"code": "C", "name": "Stakeholder", "jp": "関係者対応・ライフサイクル", "ch": "05", "w": 14, "part": 2, "cover": 32, "objSlide": 33, "learn": 36, "slides": [[34, "ライフサイクル"], [35, "合意と文書化"]]}, {"code": "M", "name": "Models・Prompting", "jp": "モデル・プロンプト・コンテキスト", "ch": "06", "w": 13, "part": 3, "cover": 37, "objSlide": 38, "learn": 41, "slides": [[39, "論点"], [40, "プロンプトの設計"]]}, {"code": "P", "name": "Dev Productivity", "jp": "開発生産性・運用支援", "ch": "07", "w": 7, "part": 3, "cover": 42, "objSlide": 43, "learn": 45, "slides": [[44, "5つの仕組み"]]}], "total": 200, "objs": [{"id": "1.1", "d": "S", "t": "業務の課題をClaudeを使ったソリューションに落とし込む", "n": 6, "s": 25}, {"id": "1.2", "d": "S", "t": "入力→処理→出力→フィードバックの一連の構成を設計する", "n": 6, "s": 25}, {"id": "1.3", "d": "S", "t": "構成の型を選ぶ（ワークフロー、エージェント、拡張されたLLM）", "n": 6, "s": 24}, {"id": "1.4", "d": "S", "t": "マルチエージェントとオーケストレーションを設計する", "n": 6, "s": 24}, {"id": "1.5", "d": "S", "t": "複雑な問題を分解する手法を使う", "n": 5, "s": 25}, {"id": "1.6", "d": "S", "t": "価値の柱（効率・変革・生産性・コスト・性能SLA）に合わせる", "n": 5, "s": 25}, {"id": "2.1", "d": "M", "t": "トレードオフに基づいてモデルを選ぶ", "n": 5, "s": 39}, {"id": "2.2", "d": "M", "t": "システムプロンプト・テンプレート・ガードレールを設計する", "n": 5, "s": 40}, {"id": "2.3", "d": "M", "t": "プロンプト技法（zero-shot、few-shot、chain-of-thought）", "n": 5, "s": 40}, {"id": "2.4", "d": "M", "t": "コンテキストウィンドウを最適化し、トークンを管理する", "n": 6, "s": 40}, {"id": "2.5", "d": "M", "t": "再利用（キャッシュ、部品化したプロンプト、Skills）", "n": 5, "s": 40}, {"id": "3.1", "d": "I", "t": "ツール・エージェント構成の機能の肥大化を評価する", "n": 5, "s": 11}, {"id": "3.2", "d": "I", "t": "認証・認可の要件から、セキュリティの穴を見つける", "n": 5, "s": 11}, {"id": "3.3", "d": "I", "t": "精度とレイテンシのトレードオフを評価し、設定の理由を説明する", "n": 5, "s": 14}, {"id": "3.4", "d": "I", "t": "大規模な可観測性の課題を分析し、監視の方法を選ぶ", "n": 5, "s": 11}, {"id": "3.5", "d": "I", "t": "RAGパイプラインをチャンク分割・インデックスの方針とともに設計する", "n": 5, "s": 14}, {"id": "3.6", "d": "I", "t": "データの形と問い合わせの型に合った検索方法を選ぶ", "n": 5, "s": 14}, {"id": "3.7", "d": "I", "t": "接続方式（MCP／API・CLI／agent-to-agent）を評価して選ぶ", "n": 4, "s": 12}, {"id": "3.8", "d": "I", "t": "段階的に読み込む方式と、最初に全部載せる方式を比べる", "n": 4, "s": 13}, {"id": "4.1", "d": "E", "t": "評価指標を決める（精度・レイテンシ・コスト・安全性・セキュリティ）", "n": 5, "s": 18}, {"id": "4.2", "d": "E", "t": "複数の手法を組み合わせて評価データとテストの仕組みを設計する", "n": 6, "s": 19}, {"id": "4.3", "d": "E", "t": "A/Bテストを行い、反復的に改善する", "n": 5, "s": 19}, {"id": "4.4", "d": "E", "t": "問題を診断する（プロンプトの失敗、ハルシネーション、モデルの不適合）", "n": 6, "s": 20}, {"id": "4.5", "d": "E", "t": "トークン・レイテンシ・コストと性能のトレードオフを最適化する", "n": 5, "s": 18}, {"id": "4.6", "d": "E", "t": "ログと可観測性ツールで性能を監視する", "n": 5, "s": 20}, {"id": "5.1", "d": "G", "t": "ガードレールと安全の統制を実装する", "n": 6, "s": 29}, {"id": "5.2", "d": "G", "t": "LLMシステムのリスク・限界・故障モードを見つける", "n": 6, "s": 30}, {"id": "5.3", "d": "G", "t": "人が確認する（HITL）検証の方針を適用する", "n": 5, "s": 29}, {"id": "5.4", "d": "G", "t": "規制への準拠（GDPR、HIPAA、FedRAMP など）", "n": 6, "s": 30}, {"id": "5.5", "d": "G", "t": "倫理的な配慮（バイアス、公平性、透明性）", "n": 5, "s": 30}, {"id": "6.1", "d": "C", "t": "構造化されたヒアリングで要件を集める", "n": 6, "s": 35}, {"id": "6.2", "d": "C", "t": "構成の判断とトレードオフを説明する", "n": 5, "s": 35}, {"id": "6.3", "d": "C", "t": "フィードバックと期待値をそろえる（SLAを含む）", "n": 6, "s": 35}, {"id": "6.4", "d": "C", "t": "構成を文書化し、実装の手引きを渡す", "n": 5, "s": 35}, {"id": "6.5", "d": "C", "t": "各段階を支える（発見・設計・引継ぎ・監視・改善）", "n": 6, "s": 34}, {"id": "7.1", "d": "P", "t": "チーム向けにClaudeのツールと環境を設定する", "n": 5, "s": 44}, {"id": "7.2", "d": "P", "t": "AIを使ったツールで開発の流れを改善する", "n": 5, "s": 44}, {"id": "7.3", "d": "P", "t": "デバッグと運用上の問題解決を支援する", "n": 4, "s": 44}]};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const slide = n => `${D.deck}#slide-${n}`;
+const app = h => h ? `${D.app}#${h}` : D.app;
+const A = (href, text, cls) => `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ""}>${text}</a>`;
+const PC = { 1: "var(--p1)", 2: "var(--p2)", 3: "var(--p3)" };
+
+document.getElementById("tools").innerHTML = [
+  [D.deck, "SLIDES", "学習ガイド", "51枚。7領域の論点・学ぶ場所・演習", "スライドを開く →"],
+  [D.app, "PRACTICE", "問題演習", `${D.total}問。模擬試験・領域別の練習・成績表`, "問題演習を開く →"],
+  [D.drive, "DOCS", "資料", "学習ガイドと問題200問（Markdown）", "資料を開く →"]
+].map(([h, k, b, s, g]) => `<a class="tool" href="${esc(h)}"><span class="k">${k}</span><b>${b}</b><span>${s}</span><span class="go">${g}</span></a>`).join("");
+
+const goals = [
+  { when: "はじめに", t: "試験の全体像をつかむ", p: [slide(4), "試験の形式を見る"], l: [[slide(5), "SLIDE", "7領域の配点とカバー状況"], [slide(6), "SLIDE", "どこから埋めるか（優先度）"], [slide(7), "SLIDE", "学ぶ場所は3つ"]] },
+  { when: "毎日", t: "今日やることを決める", p: [slide(50), "次のアクションを見る"], l: [[slide(47), "SLIDE", "進める順番と完了の判定"], [slide(48), "SLIDE", "学習時間と受験日の判断"], [slide(8), "SLIDE", "目次"]] },
+  { when: "領域を学ぶ", t: "論点をスライドで学ぶ", p: [slide(10), "Integration から始める"], l: [[slide(17), "SLIDE", "Evaluation"], [slide(23), "SLIDE", "Solution Design"], [slide(28), "SLIDE", "Governance"]] },
+  { when: "週に1回", t: "本番形式で力試し", p: [app("exam"), "模擬試験 63問・120分"], l: [[slide(4), "SLIDE", "公式サンプルから見える出題の型"], [slide(49), "SLIDE", "合否の判断に使う材料"]] },
+  { when: "解いたあと", t: "苦手をつぶす", p: [app("weak"), "間違えた問題を解き直す"], l: [[app(""), "APP", "学習目標ごとの成績表"], [slide(20), "SLIDE", "症状から原因を探す"]] },
+  { when: "すきま時間", t: "まだ解いていない問題から", p: [app("random"), "ランダムに20問"], l: [[app("d-I"), "APP", "配点最大の Integration だけ"], [app("d-E"), "APP", "Evaluation だけ"]] }
+];
+document.getElementById("goals").innerHTML = goals.map(g => `<div class="goal"><p class="when">${g.when}</p><h3>${g.t}</h3>${A(g.p[0], g.p[1] + " →", "primary")}<ul>${g.l.map(([h, b, t]) => `<li><span class="badge">${b}</span>${A(h, t)}</li>`).join("")}</ul></div>`).join("");
+
+document.getElementById("doms").innerHTML = D.domains.map(d => {
+  const objs = D.objs.filter(o => o.d === d.code);
+  const nq = objs.reduce((s, o) => s + o.n, 0);
+  return `<details class="dom" style="--pc:${PC[d.part]}">
+    <summary><span class="ch">${d.ch}</span><span class="nm"><b>${esc(d.name)}</b><span>${esc(d.jp)} ・ 学習目標${objs.length}項目</span></span><span class="wt">配点 ${d.w}% ・ ${nq}問</span></summary>
+    <div class="links">${A(app("d-" + d.code), `この領域の問題を解く（${nq}問）`, "lk solve")}${A(slide(d.objSlide), "学習目標の一覧", "lk")}${d.slides.map(([n, t]) => A(slide(n), esc(t), "lk")).join("")}${A(slide(d.learn), "学び方と演習", "lk")}</div>
+    <div class="objs">${objs.map(o => `<div class="obj"><span class="n">${o.id}</span><span>${esc(o.t)}</span>${A(slide(o.s), `スライド p.${o.s}`)}${A(app("o-" + o.id.replace(".", "-")), `問題 ${o.n}問`, "q")}</div>`).join("")}</div>
+  </details>`;
+}).join("");
+
+document.getElementById("drive").innerHTML = [A(D.drive, "資料一覧"), A(D.guideMd, "学習ガイドMD（v2）"), A(D.drillMd, "問題演習200問MD")].join("");
+</script>

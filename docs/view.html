@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P 資料</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root { --bg: #F7F5F0; --surface: #FDFCF9; --surface2: #EDE8DE; --ink: #1B2A3A; --muted: #4A5563; --line: #D8D1C4; --accent: #B8502A; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F; --accent: #F0A47F; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans JP', system-ui, sans-serif; font-size: 15.5px; line-height: 1.85; }
+.top { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 2; }
+.top .in, main { max-width: 900px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top .in { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding-block: 10px; font-size: 14px; }
+.top a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--surface); }
+.top a:hover { border-color: var(--accent); }
+.top .sp { flex: 1; }
+main { padding-block: 24px 80px; }
+main h1 { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 30px; line-height: 1.35; }
+main h2 { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 22px; margin-top: 2.2em; padding-top: .6em; border-top: 2px solid var(--line); }
+main h3 { font-size: 18px; margin-top: 1.8em; }
+main h4 { font-size: 16px; margin-top: 1.6em; color: var(--accent); font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif; }
+main a { color: var(--accent); }
+main blockquote { margin: 0; padding: 10px 16px; background: var(--surface2); border-left: 4px solid var(--accent); border-radius: 8px; font-size: 14px; color: var(--muted); }
+main blockquote p { margin: .3em 0; }
+main code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--surface2); padding: 1px 5px; border-radius: 4px; }
+.tw { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+main table { border-collapse: collapse; width: 100%; font-size: 14px; }
+main th, main td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+main th { background: var(--surface2); font-weight: 700; font-size: 13px; }
+main hr { border: none; border-top: 1px dashed var(--line); margin: 2em 0; }
+main li { margin: .2em 0; }
+.err { color: var(--muted); padding: 40px 0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../">← ポータル</a><a href="./">資料一覧</a><span class="sp"></span><a href="../slides/">スライド</a><a href="../drill/">問題演習</a></div></header>
+<main id="doc"><p class="err">読み込んでいます…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(() => {
+  const DOCS = { guide: "01_study-guide.md", drill: "03_practice-200.md" };
+  const d = new URLSearchParams(location.search).get("d");
+  const el = document.getElementById("doc");
+  if (!DOCS[d]) { el.innerHTML = '<p class="err">資料が見つかりません。<a href="./">資料一覧</a>から選んでください。</p>'; return; }
+  fetch(DOCS[d]).then(r => { if (!r.ok) throw 0; return r.text(); }).then(md => {
+    el.innerHTML = marked.parse(md);
+    el.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tw"; t.replaceWith(w); w.appendChild(t); });
+    const h1 = el.querySelector("h1"); if (h1) document.title = h1.textContent;
+    el.querySelectorAll("h2, h3, h4").forEach(h => { if (!h.id) h.id = h.textContent.trim().split(/\s/)[0]; });
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }).catch(() => { el.innerHTML = '<p class="err">資料を読み込めませんでした。再読み込みしてください。</p>'; });
+})();
+</script>
+</body>
+</html>
