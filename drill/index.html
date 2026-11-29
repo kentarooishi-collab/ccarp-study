@@ -231,7 +231,7 @@ function home() {
   <header class="top">
     <div><p class="eyebrow">CLAUDE CERTIFIED ARCHITECT ・ PROFESSIONAL</p><h1>CCAR-P 問題演習</h1>
     <p class="sub">Exam Guide 第6章の学習目標38項目に沿った練習問題 ${Q.length}問</p></div>
-    <nav class="toplinks"><a href="${PORTAL}" target="_blank" rel="noopener">学習ポータル</a><a href="${DECK}" target="_blank" rel="noopener">学習ガイド（スライド）</a><a class="adv" href="${CASES_URL}" target="_blank" rel="noopener">実践編 14問</a></nav>
+    <nav class="toplinks"><a href="${PORTAL}" target="_blank" rel="noopener">学習ポータル</a><a href="${DECK}" target="_blank" rel="noopener">学習ガイド（スライド）</a><a class="adv" href="${CASES_URL}" target="_blank" rel="noopener">実践編</a></nav>
   </header>
   <p class="note">AIが作成した練習用の問題です。実試験の問題ではありません。合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行ってください。進み具合はこのブラウザにだけ保存されます。</p>
   <section class="strip" aria-label="全体の進み具合">
@@ -245,7 +245,7 @@ function home() {
     <button class="mode" data-act="weak"><b>苦手を復習（${wrong + flagged > 0 ? Q.filter(q => (store.hist[q.id] && !store.hist[q.id].last) || store.flags[q.id]).length : 0}問）</b><span>間違えた問題と、印をつけた問題</span></button>
     <button class="mode" data-act="random"><b>ランダムに20問</b><span>まだ解いていない問題を優先して出題</span></button>
   </section>
-  <a class="next-track" href="${CASES_URL}" target="_blank" rel="noopener"><span><b>次のステップ：実践編（上級ケース演習 14問）</b><br>200問で正答率7〜8割に届いたら、制約とデータから判断する記述式の演習へ</span><span class="go">実践編へ →</span></a>
+  <a class="next-track" href="${CASES_URL}" target="_blank" rel="noopener"><span><b>次のステップ：実践編（上級ケース演習 網羅版・超上級）</b><br>200問で正答率7〜8割に届いたら、制約とデータから判断する記述式の演習へ</span><span class="go">実践編へ →</span></a>
   <section style="display:flex;flex-direction:column;gap:12px">
     <div class="sec-h"><h2>領域ごとに練習</h2><span class="hint">1問ずつ答え合わせと解説が出ます</span></div>
     <div class="domains">`;
