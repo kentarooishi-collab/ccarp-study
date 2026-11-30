@@ -161,8 +161,8 @@ main .inner { display: flex; flex-direction: column; gap: 40px; padding-block: 4
 <main>
   <div class="inner">
     <section class="plan-sec" id="plan">
-      <div class="sec-h"><h2>学習計画：受験まで6週間</h2><p>チェックはこのブラウザにだけ保存されます</p></div>
-      <p class="notice"><b>12/7 から試験が v1.1 に変わります。</b>70問（採点60問）・全問シナリオ形式になり、配点は Integration 21%・Governance 16% に上がり、Stakeholder は 7% に半減します。この計画は v1.1 に合わせています。今の教材（v1.0 準拠）は領域単位で使い、v1.1 の新しい論点は問題バンクで補います。</p>
+      <div class="sec-h"><h2>学習計画：12/27 の受験まで4週間</h2><p>チェックはこのブラウザにだけ保存されます</p></div>
+      <p class="notice"><b>12/27 の受験は v1.1（12/7 から適用）です。</b>70問（採点60問）・全問シナリオ形式になり、配点は Integration 21%・Governance 16% に上がり、Stakeholder は 7% に半減します。この計画は v1.1 に合わせています。今の教材（v1.0 準拠）は領域単位で使い、v1.1 の新しい論点は問題バンクで補います。</p>
       <div class="plan-bar"><span id="planPct" class="num">0%</span><div class="track"><div class="fill" id="planFill"></div></div><a id="planDoc">計画の全文（調べた根拠・v1.1 との対応表）→</a></div>
       <div class="weeks" id="weeks"></div>
     </section>
@@ -221,48 +221,45 @@ document.getElementById("advGrid").innerHTML = `<div class="lv"><h3>網羅版<sp
 
 const BK = s => `${D.bank}#set-${s}`;
 const PLAN = [
-  { w: "0", d: "11/30", t: "予約", c: "var(--p4)", s: "2026-11-30", e: "2026-11-30", items: [
-    ["受験日を決めて予約する（無料の適用・受験言語・試験の版を決済画面で確認）", "https://anthropic-partners.skilljar.com/page/partner-certifications", "Partner Academy"],
-    ["v1.1 の試験ガイドを入手して、第4・5章を読む", "", ""]], done: "予約が完了した" },
-  { w: "1", d: "12/1〜12/7", t: "診断", c: "var(--p4)", s: "2026-12-01", e: "2026-12-07", items: [
+  { w: "1", d: "12/1〜12/6", t: "診断と Integration（21%）", c: "var(--p1)", s: "2026-12-01", e: "2026-12-06", items: [
     ["v1.1 の39目標に「説明できる／経験あり／未習得」を付ける", "", ""],
     ["公式例題（v1.0 の3問と v1.1 の3問）を、理由まで言えるか確かめる", "", ""],
     ["模擬試験（63問・120分）でベースラインを取る", "APP:exam", "模擬試験"],
-    ["Foundations の試験ガイドにざっと目を通す（v1.1 の前提知識）", "", ""]], done: "未習得の一覧と、領域別の正答率を記録した" },
-  { w: "2", d: "12/8〜12/14", t: "Integration・Solution Design（39%）", c: "var(--p1)", s: "2026-12-08", e: "2026-12-14", items: [
-    ["Prep Course と Academy（API・MCP）の該当部分", "", ""],
-    ["スライドで論点をつかむ", "SL:10", "Integration"], ["", "SL:23", "Solution Design"],
-    ["領域別の問題", "APP:d-I", "I"], ["", "APP:d-S", "S"],
+    ["Integration をスライドで学ぶ", "SL:10", "Integration"],
+    ["領域別の問題を解く", "APP:d-I", "I"],
     ["補強問題：連携・運用・ガバナンス", "BK:2026-11-30_gap-integration-gov", "問題バンク"],
-    ["手を動かす：MCP サーバーと、冪等キー付きのツールを作る", "", ""]], done: "配置先4つと実行基盤4つの違いを表にして説明できる／正答率80%" },
-  { w: "3", d: "12/15〜12/21", t: "Evaluation・Governance（33%）", c: "var(--p1)", s: "2026-12-15", e: "2026-12-21", items: [
-    ["スライドで論点をつかむ", "SL:17", "Evaluation"], ["", "SL:28", "Governance"],
-    ["領域別の問題", "APP:d-E", "E"], ["", "APP:d-G", "G"],
-    ["v1.1 の新しい論点（評価者のバイアス・比較実験・移行・インジェクションなど）", "BK:2026-11-30_v11-new-topics", "問題バンク"],
-    ["手を動かす：評価セット（LLM評価者を含む）とガードレールを付け、2つの設定を比べる", "", ""]], done: "評価者のバイアス4種とインジェクションの経路4つを、対策と合わせて言える" },
-  { w: "4", d: "12/22〜12/28", t: "Models・Dev Productivity・Stakeholder（28%）", c: "var(--p3)", s: "2026-12-22", e: "2026-12-28", items: [
-    ["スライドで論点をつかむ", "SL:38", "Models"], ["", "SL:43", "Dev Productivity"],
+    ["手を動かす：MCP サーバーと、冪等キー付きのツールを作る", "", ""]], done: "未習得の一覧と領域別の正答率を記録した／Integration 80%" },
+  { w: "2", d: "12/7〜12/13", t: "Solution Design・Evaluation（35%）", c: "var(--p1)", s: "2026-12-07", e: "2026-12-13", items: [
+    ["スライドで学ぶ", "SL:23", "Solution Design"], ["", "SL:17", "Evaluation"],
+    ["領域別の問題を解く", "APP:d-S", "S"], ["", "APP:d-E", "E"],
+    ["v1.1 の新しい論点（D1 配置先・分担、D4 評価者のバイアス・比較実験・移行）", "BK:2026-11-30_v11-new-topics", "問題バンク"],
+    ["Foundations の試験ガイドにざっと目を通す（v1.1 の前提知識）", "", ""],
+    ["手を動かす：評価セット（LLM評価者を含む）を付けて、2つの設定を比べる", "", ""]], done: "配置先4つと実行基盤4つの違いを表で説明できる／評価者のバイアス4種を言える" },
+  { w: "3", d: "12/14〜12/20", t: "Governance・Models・Dev Productivity・Stakeholder（44%）", c: "var(--p3)", s: "2026-12-14", e: "2026-12-20", items: [
+    ["スライドで学ぶ", "SL:28", "Governance"], ["", "SL:38", "Models"], ["", "SL:43", "Dev Productivity"], ["", "SL:33", "Stakeholder"],
+    ["領域別の問題を解く", "APP:d-G", "G"], ["", "APP:d-M", "M"], ["", "APP:d-P", "P"], ["", "APP:d-C", "C"],
     ["補強問題：モデル選択・コスト・出力制御", "BK:2026-11-30_gap-models-cost", "問題バンク"],
     ["手を動かす：Claude Code の hooks・権限モード・managed settings をプラグインにまとめ、CI で動かす", "", ""],
-    ["ADR（設計判断の記録）を1本書く", "SL:33", "Stakeholder"]], done: "キャッシュの区切り・effort・compaction の使い分けと、権限モード6つを説明できる" },
-  { w: "5", d: "12/29〜1/4", t: "判断力・通し練習", c: "var(--p2)", s: "2026-12-29", e: "2027-01-04", items: [
-    ["実践編：各領域2問以上と、超上級を2問", "CASES", "実践編"],
+    ["ADR（設計判断の記録）を1本書く", "", ""]], done: "インジェクションの経路4つ、キャッシュの区切り・effort・compaction、権限モード6つを説明できる" },
+  { w: "4", d: "12/21〜12/26", t: "通し練習・仕上げ", c: "var(--p2)", s: "2026-12-21", e: "2026-12-26", items: [
+    ["実践編：各領域1〜2問と、超上級を1問", "CASES", "実践編"],
     ["第三者の模試を1本、本番と同じ時間で解く", "", ""],
-    ["間違えた問題だけを解き直す", "APP:weak", "苦手"]], done: "模試で80%以上／間違いの理由を1行で書ける" },
-  { w: "6", d: "1/5〜受験日", t: "仕上げ", c: "var(--p2)", s: "2027-01-05", e: "2027-01-16", items: [
-    ["模擬試験をもう1回（1問1分43秒のペース、見直しに20分）", "APP:exam", "模擬試験"],
-    ["公式例題6問を見直し、用語を日英で確認する", "", ""],
-    ["前日は新しいことをしない", "", ""]], done: "模試2回とも80%以上／39目標がすべて「説明できる」以上" }
+    ["間違えた問題だけを解き直す", "APP:weak", "苦手"],
+    ["模擬試験をもう1回（1問1分43秒、見直しに20分残す）", "APP:exam", "模擬試験"],
+    ["公式例題6問の見直しと、用語の日英確認", "", ""],
+    ["前日は新しいことをしない", "", ""]], done: "模擬試験2回とも80%以上／39目標がすべて「説明できる」以上" },
+  { w: "★", d: "12/27", t: "受験（v1.1・日本語）", c: "var(--p4)", s: "2026-12-27", e: "2026-12-27", items: [
+    ["早めに会場に着く。身分証と水を持っていく", "", ""]], done: "落ち着いて、制約を読み、2択では要件を満たさない方を外す" }
 ];
 const planHref = h => !h ? "" : h.startsWith("APP:") ? app(h.slice(4)) : h.startsWith("SL:") ? slide(+h.slice(3)) : h.startsWith("BK:") ? BK(h.slice(3)) : h === "CASES" ? D.cases : h;
-const PKEY = "ccarp-plan-v1";
+const PKEY = "ccarp-plan-v2";
 let pdone = {};
 try { pdone = JSON.parse(localStorage.getItem(PKEY) || "{}") || {}; } catch (e) { pdone = {}; }
 const pToday = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; })();
 document.getElementById("planDoc").href = D.plan;
 document.getElementById("weeks").innerHTML = PLAN.map(w => {
   const now = pToday >= w.s && pToday <= w.e;
-  return `<div class="wk${now ? " now" : ""}" style="--pc:${w.c}"><h3>第${w.w}週 ${esc(w.t)}<span class="d">${w.d}</span>${now ? '<span class="n">今週</span>' : ""}</h3>
+  return `<div class="wk${now ? " now" : ""}" style="--pc:${w.c}"><h3>${w.w === "★" ? "" : "第" + w.w + "週 "}${esc(w.t)}<span class="d">${w.d}</span>${now ? '<span class="n">今週</span>' : ""}</h3>
   <ul>${w.items.map((it, i) => { const id = `w${w.w}-${i}`, h = planHref(it[1]); const lk = h ? ` ${A(h, esc(it[2]) + " →")}` : "";
     return it[0] ? `<li><label><input type="checkbox" data-id="${id}"${pdone[id] ? " checked" : ""}><span>${esc(it[0])}${lk}</span></label></li>` : `<li style="padding-left:24px">${lk}</li>`; }).join("")}</ul>
   <p class="done-when">完了の判定：${esc(w.done)}</p></div>`;
