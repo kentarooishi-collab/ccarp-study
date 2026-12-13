@@ -1,11 +1,30 @@
 # CCAR-P 学習ポータル（総合ハブ ＋ v1.1 / v1.0）
 
 Claude Certified Architect – Professional（CCAR-P）の学習用サイト。GitHub Pages で公開している。
-2026年12月7日適用の Exam Guide v1.1 改訂に合わせて、上位ハブから **新版（v1.1）** と **旧版（v1.0）** を呼び分けられる構成に刷新した。
+2026年12月7日適用の Exam Guide v1.1 改訂に合わせて、親ポータル（総合ハブ）から **新版（v1.1）** と **旧版（v1.0）** を呼び分けられる構成に刷新した。
+
+## 公開ポータル URL（直リンク）
+
+| 区分 | ポータル / ページ | 公開 URL |
+| --- | --- | --- |
+| **親ポータル（総合ハブ）** | バージョン選択・改訂比較表 | https://kentarooishi-collab.github.io/ccarp-study/ |
+| **新バージョン（v1.1・現行）** | **v1.1 学習ポータル（2026-12-07〜・70問・39スキル）** | https://kentarooishi-collab.github.io/ccarp-study/v1.1/ |
+| ↳ v1.1 教材 | スライド（58枚） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/slides/ |
+| ↳ v1.1 演習 | 問題演習（309問・70問模試・シャッフル） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/drill/ |
+| ↳ v1.1 実践 | 実践編（上級ケース演習 74問） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/cases/ |
+| ↳ v1.1 資料 | 資料一覧（39スキル診断・4大クラウド比較表） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/docs/ |
+| **旧バージョン（v1.0・アーカイブ）** | **v1.0 学習ポータル（〜2026-12-06・63問・38目標）** | https://kentarooishi-collab.github.io/ccarp-study/v1.0/ |
+| ↳ v1.0 教材 | スライド（51枚） | https://kentarooishi-collab.github.io/ccarp-study/v1.0/slides/ |
+| ↳ v1.0 演習 | 問題演習（基礎200問・63問模試） | https://kentarooishi-collab.github.io/ccarp-study/v1.0/drill/ |
+| ↳ v1.0 実践 | 実践編（上級ケース演習 54問） | https://kentarooishi-collab.github.io/ccarp-study/v1.0/cases/ |
+| ↳ v1.0 資料 | 資料一覧 | https://kentarooishi-collab.github.io/ccarp-study/v1.0/docs/ |
+| **共通リソース** | 問題バンク（v1.0 / v1.1 両対応・129問） | https://kentarooishi-collab.github.io/ccarp-study/bank/ |
+
+## リポジトリ構成
 
 | パス | 中身 |
 | --- | --- |
-| `index.html` | **上位総合ハブ**：新版 v1.1 / 旧版 v1.0 の呼び分け、改訂差分・配点比較表、共通リソース入口 |
+| `index.html` | **親ポータル（総合ハブ）**：新版 v1.1 / 旧版 v1.0 の呼び分け、改訂差分・配点比較表、共通リソース入口 |
 | `v1.1/` | **新版ポータル（Exam Guide v1.1：2026-12-07〜現行）**：39スキル自己診断、58枚スライド、309問（70問/120分模試・シャッフル・旧版履歴自動引継）、実践74問、クラウド比較表・39スキルチェックシート |
 | `v1.0/` | **旧版アーカイブ（Exam Guide v1.0：〜2026-12-06）**：38目標ポータル、51枚スライド、基礎200問（63問模試）、実践54問、資料 |
 | `bank/` | **共通問題バンク**：`bank/inbox/` に置いたMDを GitHub Actions が自動チェックして取り込む追加問題（v1.0/v1.1両対応。書式は `bank/FORMAT.md`） |
