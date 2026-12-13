@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P v1.1 資料一覧</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root { --bg: #F7F5F0; --surface: #FDFCF9; --surface2: #EDE8DE; --ink: #1B2A3A; --muted: #4A5563; --line: #D8D1C4; --accent: #B8502A; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F; --accent: #F0A47F; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans JP', system-ui, sans-serif; font-size: 15px; line-height: 1.75; }
+main { max-width: 920px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 26px; }
+.navrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--surface); font-size: 13.5px; }
+.back:hover { border-color: var(--accent); }
+.eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--accent); margin: 0; }
+h1 { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 32px; margin: 4px 0 0; }
+h2 { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 20px; margin: 0; }
+p { margin: 0; }
+.docs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.doc { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.doc.hi { border-top: 4px solid var(--accent); }
+.doc:hover { border-color: var(--accent); }
+.doc .k { font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.doc b { font-size: 17px; }
+.doc span { font-size: 13.5px; color: var(--muted); }
+.doc .raw { margin-top: auto; font-size: 12.5px; color: var(--accent); }
+ul { margin: 0; padding-left: 1.2em; }
+li { margin: .25em 0; }
+a { color: var(--accent); }
+.note { font-size: 13px; color: var(--muted); background: var(--surface2); border-radius: 10px; padding: 10px 14px; }
+@media (max-width: 640px) { .docs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="navrow">
+    <a class="back" href="../../">上位ハブ</a>
+    <a class="back" href="../">← v1.1 ポータル</a>
+    <a class="back" href="../../v1.0/docs/">旧版 v1.0 資料</a>
+  </div>
+  <div><p class="eyebrow">DOCUMENTS ・ EXAM GUIDE v1.1 (2026-12-07〜)</p><h1>CCAR-P v1.1 資料一覧</h1></div>
+  <div class="docs">
+    <a class="doc hi" href="view.html?d=checksheet"><span class="k">CHECKLIST ・ v1.1 39 SKILLS</span><b>全39スキル 自己診断・3行即答チェックシート</b><span>Exam Guide v1.1 第5章の全39スキルについて、v1.0 との変更点・問われる内容・決定的判断軸・典型的な罠を整理。</span><span class="raw">読む →</span></a>
+    <a class="doc hi" href="view.html?d=cloud"><span class="k">MATRIX ・ v1.1 NEW TOPIC</span><b>4大クラウド配置先・実行基盤・機能パリティ比較表</b><span>Anthropic API / Bedrock / Vertex AI / Microsoft Foundry × 実行基盤3種の制約、ZDR/Data Residency、機能差を比較。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=plan"><span class="k">PLAN ・ v1.1 対応</span><b>学習計画（v1.1 4週間プラン）</b><span>12/7 からの試験 v1.1 に合わせた学習計画。合格者体験記の傾向、v1.0 からの移行方針、本番の時間配分。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=v11hard"><span class="k">PRACTICE ・ v1.1 HARD 35</span><b>v1.1 難関・メタ解法排除 厳選35問</b><span>v1.1 重点論点（配置先・冪等性・Judgeバイアス・6権限モード等）の難関30択＋記述ケース5問の Markdown 全文。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=samples"><span class="k">RESEARCH ・ OFFICIAL</span><b>公式例題・模試・過去問の調査</b><span>正規の過去問が無い理由（秘密保持契約）、v1.0/v1.1 公式例題の位置づけ、第三者模試の注意点。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=roadmap"><span class="k">ROADMAP ・ CAPABILITY</span><b>発展ロードマップ（Knowledge to Capability）</b><span>選択式の正答率だけでなく、設計・説明・レビュー・実装へ能力転移させる学習設計メモ。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=guide"><span class="k">REFERENCE ・ BASE GUIDE</span><b>学習ガイド v2（基礎リファレンス）</b><span>7領域の主要論点と公式ドキュメント出典一覧（v1.0 第6章ベースのため、スキル番号は v1.1 チェックシートを併用）。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=drill"><span class="k">REFERENCE ・ BASE 200</span><b>基礎問題演習 200問（Markdown）</b><span>領域別の基礎200問と解答・解説（Webアプリ版では v1.1 39スキルへ再マッピング＆品質補正済み）。</span><span class="raw">読む →</span></a>
+    <a class="doc" href="view.html?d=cases"><span class="k">REFERENCE ・ CASES</span><b>実践編 上級ケース演習（Markdown）</b><span>制約とデータから判断する記述式ケース、解答例、10点満点の採点基準。</span><span class="raw">読む →</span></a>
+  </div>
+  <p style="font-size:13.5px">Markdown原本：<a href="01_v11-checksheet.md">01_v11-checksheet.md</a> ・ <a href="02_v11-cloud-matrix.md">02_v11-cloud-matrix.md</a> ・ <a href="07_study-plan.md">07_study-plan.md</a> ・ <a href="03_v11-hard-35.md">03_v11-hard-35.md</a> ・ <a href="06_official-samples.md">06_official-samples.md</a> ・ <a href="08_roadmap.md">08_roadmap.md</a></p>
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>公式の情報源</h2>
+    <ul>
+      <li><a href="https://anthropic-partners.skilljar.com/page/partner-certifications" target="_blank" rel="noopener">Anthropic Partner Academy：認定資格（Exam Guide の入手・予約）</a></li>
+      <li><a href="https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional" target="_blank" rel="noopener">CCAR-P Prep Course（Partner Academy）</a></li>
+      <li><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy（無料講座）</a></li>
+      <li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Engineering at Anthropic（公式記事）</a></li>
+      <li><a href="https://platform.claude.com/docs/" target="_blank" rel="noopener">Claude Docs</a> ・ <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a></li>
+    </ul>
+  </section>
+  <p class="note">個人の学習用にまとめた非公式資料（Anthropic 非提携）です。問題は AI が作成した練習用であり、実試験の問題ではありません。合否判断は公式 Exam Guide および公式サンプルで行ってください。</p>
+</main>
+</body>
+</html>

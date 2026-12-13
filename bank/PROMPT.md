@@ -97,6 +97,6 @@ date: 【YYYY-MM-DD】
 【根拠の目安】
 ```
 
-学習目標の番号：Solution Design＝1.1〜1.6、Models＝2.1〜2.5、Integration＝3.1〜3.8、Evaluation＝4.1〜4.6、Governance＝5.1〜5.5、Stakeholder＝6.1〜6.5、Dev Productivity＝7.1〜7.3（Exam Guide 第6章）。2つ選ぶ問題は `type: multi`、選択肢は5つにする。
+スキル/目標番号（Exam Guide v1.1 第5章）：Solution Design＝1.1〜1.6、Models＝2.1〜2.6、Integration＝3.1〜3.8、Evaluation＝4.1〜4.7、Governance＝5.1〜5.6、Stakeholder＝6.1〜6.3、Dev Productivity＝7.1〜7.3（旧v1.0の6.4・6.5も取り込み可）。2つ選ぶ問題は `type: multi`、選択肢は5つにする。
 
 ---ここまで---

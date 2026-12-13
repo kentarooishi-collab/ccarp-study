@@ -20,13 +20,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 INBOX = ROOT / "bank" / "inbox"
 OUT = ROOT / "bank" / "data" / "bank.json"
 
-# code: (表示名, 学習目標の章, その章の目標数)
+# code: (表示名, 学習目標の章, その章の目標数上限: v1.0/v1.1両対応)
 DOMAINS = {
     "S": ("Solution Design", "1", 6),
-    "M": ("Models・Prompting", "2", 5),
+    "M": ("Models・Prompting", "2", 6),
     "I": ("Integration", "3", 8),
-    "E": ("Evaluation", "4", 6),
-    "G": ("Governance", "5", 5),
+    "E": ("Evaluation", "4", 7),
+    "G": ("Governance", "5", 6),
     "C": ("Stakeholder", "6", 5),
     "P": ("Dev Productivity", "7", 3),
 }
@@ -64,8 +64,11 @@ class Report:
 
 
 def strip_comment(v):
-    # " # コメント" を落とす（URL などの # は残す）
-    return re.split(r"\s+#\s", v, maxsplit=1)[0].strip()
+    # " # コメント" を落とす（URL などの # は残す、ReDoS回避）
+    idx = v.find(" # ")
+    if idx != -1:
+        return v[:idx].strip()
+    return re.sub(r"[ \t]+#$", "", v).strip()
 
 
 def parse_front_matter(lines, rel, rep):
@@ -175,17 +178,25 @@ def jaccard(a, b):
 
 
 def load_existing():
-    """既存の問題（基礎編200問・実践編）の本文を、類似チェック用に読む。"""
+    """既存の問題（基礎編・実践編）の本文を、類似チェック用に読む。"""
     corpus = []
-    q = ROOT / "drill" / "questions.json"
-    if q.exists():
-        for x in json.loads(q.read_text(encoding="utf-8")):
-            corpus.append((f"基礎編 {x['id']}", grams(x["stem"])))
-    c = ROOT / "cases" / "cases.json"
-    if c.exists():
-        for x in json.loads(c.read_text(encoding="utf-8")):
-            lab = f"実践編 超上級 {x['id']}" if x.get("level") == "expert" else f"実践編 第{x.get('no', x['id'])}問"
-            corpus.append((lab, grams(x["situation"])))
+    for rel in ("v1.0/drill/questions.json", "v1.1/drill/questions.json", "drill/questions.json"):
+        q = ROOT / rel
+        if q.exists():
+            data = json.loads(q.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                for x in data:
+                    corpus.append((f"基礎編 {x['id']}", grams(x["stem"])))
+            break
+    for rel in ("v1.0/cases/cases.json", "v1.1/cases/cases.json", "cases/cases.json"):
+        c = ROOT / rel
+        if c.exists():
+            data = json.loads(c.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                for x in data:
+                    lab = f"実践編 超上級 {x['id']}" if x.get("level") == "expert" else f"実践編 第{x.get('no', x['id'])}問"
+                    corpus.append((lab, grams(x["situation"])))
+            break
     return corpus
 
 
@@ -216,9 +227,9 @@ def build_question(meta_fm, rel, qline, title, qmeta, sec, rep):
     if not objs:
         e("obj（学習目標の番号）がありません（例：- obj: 3.5）")
     for o in objs:
-        m = re.match(r"^(\d)\.(\d+)$", o)
+        m = re.match(r"^(\d)\.(\d{1,2})$", o)
         if not m or m.group(1) not in CHAPTER_TO_CODE or not 1 <= int(m.group(2)) <= DOMAINS[CHAPTER_TO_CODE[m.group(1)]][2]:
-            e(f"学習目標「{o}」は Exam Guide 第6章の番号ではありません（1.1〜7.3）", obj_line)
+            e(f"学習目標「{o}」は Exam Guide（v1.1第5章／旧第6章の番号ではありません：1.1〜7.3）", obj_line)
     if code and objs and re.match(r"^\d\.\d+$", objs[0]) and objs[0][0] in CHAPTER_TO_CODE and CHAPTER_TO_CODE[objs[0][0]] != code:
         right = DOMAINS[CHAPTER_TO_CODE[objs[0][0]]][0]
         e(f"学習目標 {objs[0]} は {right} の番号です（domain は {DOMAINS[code][0]}）。最初の番号は domain と合わせてください", obj_line)
@@ -303,7 +314,7 @@ def ingest(inbox=INBOX, existing=None, rel_base=ROOT):
     rep = Report()
     sets, questions, seen_sets, seen_ids = [], [], {}, {}
     existing = load_existing() if existing is None else existing
-    files = sorted(p for p in pathlib.Path(inbox).glob("*.md") if not p.name.startswith("_"))
+    files = sorted(p for p in pathlib.Path(inbox).glob("*.md") if p.is_file() and not p.name.startswith("_"))
     for path in files:
         try:
             rel = path.relative_to(rel_base).as_posix()

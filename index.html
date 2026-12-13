@@ -1,302 +1,287 @@
 <!doctype html>
 <html lang="ja">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
 <meta charset="utf-8">
-<title>CCAR-P 学習ポータル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P 学習ポータル｜総合ハブ（新版 v1.1 / 旧版 v1.0）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* Layout: a study hub — three tools on top, "by goal" grid, then a per-domain map whose rows open to the 38 learning objectives */
 :root {
   --bg: #F7F5F0; --surface: #FDFCF9; --surface2: #EDE8DE; --ink: #1B2A3A; --muted: #4A5563; --line: #D8D1C4;
-  --accent: #B8502A; --accent-soft: #F5E2D8; --band: #1B2A3A; --band-ink: #F7F5F0; --band-muted: #C9D3DC; --band-accent: #F0A47F; --band-adv: #7CC3C8;
-  --p1: #B8502A; --p2: #2A6F75; --p3: #3D5A80; --p4: #8A6D1E;
+  --accent: #B8502A; --accent-soft: #F5E2D8; --v11: #B8502A; --v11-soft: #F5E2D8;
+  --v10: #2A6F75; --v10-soft: #DCECEC; --bank: #3D5A80; --bank-soft: #E0E7F0;
+  --band: #14202E; --band-ink: #F7F5F0; --band-muted: #C2CDD8; --band-accent: #F0A47F; --band-v10: #7CC3C8;
   --font-body: 'Noto Sans JP', system-ui, sans-serif; --font-head: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; --font-num: 'Space Grotesk', 'Noto Sans JP', sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F;
-  --accent: #F0A47F; --accent-soft: #3A2A22; --band: #0E151C; --band-ink: #E8E4DC; --band-muted: #A9B4C0;
-  --p1: #F0A47F; --p2: #7CC3C8; --p3: #9DB6D8; --p4: #D9BE6E; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F;
-  --accent: #F0A47F; --accent-soft: #3A2A22; --band: #0E151C; --band-ink: #E8E4DC; --band-muted: #A9B4C0;
-  --p1: #F0A47F; --p2: #7CC3C8; --p3: #9DB6D8; --p4: #D9BE6E; color-scheme: dark }
-
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121A22; --surface: #1A2530; --surface2: #24313E; --ink: #E9E5DD; --muted: #A7B3C0; --line: #33424F;
+  --accent: #F0A47F; --accent-soft: #3B2820; --v11: #F0A47F; --v11-soft: #3B2820;
+  --v10: #7CC3C8; --v10-soft: #1D3436; --bank: #9DB6D8; --bank-soft: #22303F;
+  --band: #0B1117; --band-ink: #E9E5DD; --band-muted: #A7B3C0; color-scheme: dark;
+}}
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
 p { margin: 0; }
-a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.inner { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); padding-bottom: 40px; }
-.inner { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero { background: var(--band); color: var(--band-ink); padding: 40px 0 44px; }
 .hero .inner { display: flex; flex-direction: column; gap: 24px; }
-.eyebrow { font-family: var(--font-num); font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--p1); }
-.hero h1 { font-family: var(--font-head); font-size: clamp(30px, 5vw, 44px); font-weight: 900; }
-.hero .lead { color: var(--band-muted); max-width: 46em; }
-.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-.tool.bank { border-style: dashed; }
-.lk.bank { border-style: dashed; }
-.tool .trk { align-self: flex-start; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 5px; background: rgba(255,255,255,.12); color: var(--band-ink); }
-.tool.adv { border-color: var(--band-adv); background: rgba(124,195,200,.10); }
-.tool.adv .trk { background: var(--band-adv); color: var(--band); }
-.tool.adv .go { color: var(--band-adv); }
-.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--band-muted); }
-.flow b { color: var(--band-ink); }
-.adv-sec { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--p2); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.adv-sec .lead2 { font-size: 14px; color: var(--muted); max-width: 52em; }
-.adv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-.adv-case { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; text-decoration: none; border: 1px solid var(--line); border-left: 4px solid var(--pc); border-radius: 10px; padding: 8px 12px; background: var(--bg); font-size: 13.5px; line-height: 1.5; }
-.adv-case:hover { border-color: var(--pc); }
-.adv-case .no { font-family: var(--font-num); font-weight: 700; color: var(--muted); font-size: 12.5px; }
-.lv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.lv { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.lv h3 { font-size: 17px; display: flex; gap: 10px; align-items: baseline; }
-.lv h3 span { font-family: var(--font-num); font-size: 13px; color: var(--muted); font-weight: 500; }
-.lv p { font-size: 13px; color: var(--muted); }
-.lv .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.lv .chips a { font-size: 12.5px; text-decoration: none; border: 1px solid var(--line); border-left: 4px solid var(--pc); border-radius: 8px; padding: 3px 10px; background: var(--surface); white-space: nowrap; }
-.lv ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-.lv li a { text-decoration: none; border-bottom: 1px solid var(--line); }
-.plan-sec { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--p1); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.plan-sec .notice { font-size: 13.5px; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; }
-.plan-sec .notice b { color: var(--accent); }
-.plan-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
-.plan-bar .track { flex: 1; min-width: 160px; height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
-.plan-bar .fill { height: 100%; width: 0; background: var(--p1); transition: width .3s; }
-.plan-bar a { color: var(--accent); font-weight: 700; }
-.weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
-.wk { border: 1px solid var(--line); border-left: 4px solid var(--pc); border-radius: 12px; padding: 12px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.wk.now { box-shadow: 0 0 0 2px var(--pc); }
-.wk h3 { font-size: 15.5px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-.wk h3 .d { font-family: var(--font-num); font-size: 12.5px; color: var(--muted); font-weight: 500; }
-.wk h3 .n { font-family: var(--font-num); font-size: 12px; color: var(--pc); margin-left: auto; }
-.wk ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.55; }
-.wk label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
-.wk input { margin-top: 3px; accent-color: var(--pc); flex: none; }
-.wk input:checked + span { color: var(--muted); text-decoration: line-through; }
-.wk li a { color: var(--accent); white-space: nowrap; }
-.wk .done-when { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
-@media (max-width: 760px) { .lv-grid { grid-template-columns: 1fr; } }
-.lk.adv { border-color: var(--p2); color: var(--p2); font-weight: 700; }
-.tool { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); text-decoration: none; color: var(--band-ink); }
-.tool:hover { border-color: var(--band-accent); }
-.hero .eyebrow { color: var(--band-accent); }
-.tool .k { font-family: var(--font-num); font-size: 12px; letter-spacing: .1em; color: var(--band-muted); }
-.tool b { font-size: 18px; }
-.tool span { font-size: 13px; color: var(--band-muted); }
-.tool .go { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--band-accent); }
+.eyebrow { font-family: var(--font-num); font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--band-accent); }
+.hero h1 { font-family: var(--font-head); font-size: clamp(28px, 4.5vw, 42px); font-weight: 900; }
+.hero .lead { color: var(--band-muted); max-width: 54em; font-size: 15px; }
 
-main .inner { display: flex; flex-direction: column; gap: 40px; padding-block: 40px 72px; }
-.sec { display: flex; flex-direction: column; gap: 16px; }
+.ver-grid { display: grid; grid-template-columns: 1.18fr 1fr; gap: 16px; }
+.vcard { border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+.vcard.new { border-color: var(--band-accent); background: linear-gradient(145deg, rgba(240,164,127,.14), rgba(255,255,255,.04)); }
+.vcard.old { border-color: rgba(124,195,200,.45); background: rgba(124,195,200,.06); }
+.vhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vbadge { font-family: var(--font-num); font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .04em; }
+.vcard.new .vbadge { background: var(--band-accent); color: #14202E; }
+.vcard.old .vbadge { background: rgba(124,195,200,.22); color: var(--band-v10); border: 1px solid rgba(124,195,200,.4); }
+.vdate { font-family: var(--font-num); font-size: 12px; color: var(--band-muted); }
+.vcard h2 { font-family: var(--font-head); font-size: 23px; }
+.vdesc { font-size: 13.5px; color: var(--band-muted); }
+.vstats { display: flex; flex-wrap: wrap; gap: 6px; }
+.vstats span { font-size: 12px; font-family: var(--font-num); padding: 2px 9px; border-radius: 6px; background: rgba(255,255,255,.09); color: var(--band-ink); }
+.vcta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 10px; }
+.vcard.new .btn-primary { background: var(--band-accent); color: #14202E; }
+.vcard.old .btn-primary { background: var(--band-v10); color: #0B1117; }
+.btn-primary:hover { filter: brightness(1.06); }
+.vlinks { display: flex; flex-wrap: wrap; gap: 6px; }
+.vlinks a { font-size: 12.5px; text-decoration: none; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); color: var(--band-ink); }
+.vlinks a:hover { border-color: var(--band-accent); color: var(--band-accent); }
+.prog-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; border-radius: 12px; padding: 12px 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); font-size: 13.5px; color: var(--band-ink); }
+.prog-banner b { color: var(--band-accent); }
+.prog-banner a { margin-left: auto; text-decoration: none; font-weight: 700; padding: 5px 13px; border-radius: 999px; background: var(--band-accent); color: #14202E; white-space: nowrap; }
+
+main .inner { display: flex; flex-direction: column; gap: 36px; padding-block: 36px 72px; }
+.sec { display: flex; flex-direction: column; gap: 14px; }
 .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.sec-h h2 { font-family: var(--font-head); font-size: 24px; }
+.sec-h h2 { font-family: var(--font-head); font-size: 22px; }
 .sec-h p { font-size: 13px; color: var(--muted); }
 
-.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.goal .when { font-size: 12px; color: var(--muted); }
-.goal h3 { font-size: 17px; }
-.goal .primary { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 10px; }
-.goal .primary:hover { background: var(--accent); }
-.goal ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
-.goal li a { text-decoration: none; border-bottom: 1px solid var(--line); }
-.goal li a:hover { border-color: var(--accent); color: var(--accent); }
-.badge { font-family: var(--font-num); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 1px 7px; border-radius: 5px; background: var(--surface2); color: var(--muted); margin-right: 6px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 600px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface2); font-size: 12.5px; font-weight: 700; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+td.hi { font-weight: 700; color: var(--v11); }
 
-.parts { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--muted); }
-.parts span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--pc); }
-.doms { display: flex; flex-direction: column; gap: 10px; }
-.dom { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--pc); border-radius: 12px; }
-.dom summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; }
-.dom summary::-webkit-details-marker { display: none; }
-.dom .ch { font-family: var(--font-num); font-size: 26px; font-weight: 700; color: var(--pc); }
-.dom .nm { display: flex; flex-direction: column; min-width: 0; }
-.dom .nm b { font-size: 16px; }
-.dom .nm span { font-size: 12.5px; color: var(--muted); }
-.dom .wt { font-family: var(--font-num); font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
-.dom .wt::after { content: "  ▾"; }
-.dom[open] .wt::after { content: "  ▴"; }
-.links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px 88px; }
-.lk { font-size: 13px; text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
-.lk:hover { border-color: var(--pc); }
-.lk.solve { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
-.lk.solve:hover { background: var(--pc); border-color: var(--pc); }
-.objs { border-top: 1px solid var(--line); padding: 8px 18px 14px 88px; display: flex; flex-direction: column; }
-.obj { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
-.obj:last-child { border-bottom: none; }
-.obj .n { font-family: var(--font-num); font-weight: 700; color: var(--muted); }
-.obj a { font-size: 12.5px; text-decoration: none; white-space: nowrap; color: var(--muted); border-bottom: 1px solid var(--line); }
-.obj a:hover { color: var(--pc); border-color: var(--pc); }
-.obj a.q { color: var(--ink); font-weight: 700; }
+.bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.bcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.bcard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; font-weight: 700; }
+.bcard .diff { font-family: var(--font-num); font-size: 12.5px; }
+.diff.up { color: var(--v11); }
+.diff.down { color: var(--v10); }
+.diff.same { color: var(--muted); }
+.track { height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; display: flex; gap: 2px; }
+.fill-new { background: var(--v11); height: 100%; border-radius: 99px; }
+.bcard .sub { font-size: 12px; color: var(--muted); }
+
+.shared { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.scard { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--bank); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+.scard:hover { border-color: var(--accent); }
+.scard .k { font-family: var(--font-num); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; color: var(--bank); }
+.scard b { font-size: 17px; }
+.scard span { font-size: 13px; color: var(--muted); }
+.scard .go { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--accent); padding-top: 4px; }
 
 .foot { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
 .foot .row { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .foot a { color: var(--ink); }
 
-
-@media (max-width: 760px) {
-  .tools, .goals { grid-template-columns: 1fr; }
-  .dom summary { grid-template-columns: 44px 1fr; }
-  .dom .wt { grid-column: 2; text-align: left; }
-  .links, .objs { padding-left: 18px; }
-  .obj { grid-template-columns: 36px 1fr; }
-  .obj a { grid-column: 2; justify-self: start; }
+@media (max-width: 820px) {
+  .ver-grid { grid-template-columns: 1fr; }
 }
 </style>
-
+</head>
+<body>
 <header class="hero">
   <div class="inner">
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <p class="eyebrow">CLAUDE CERTIFIED ARCHITECT ・ PROFESSIONAL</p>
-      <h1>CCAR-P 学習ポータル</h1>
-      <p class="lead">学習ガイドのスライドと問題演習を、やりたいことから開けます。スライドの該当ページや問題のセットが直接開きます。</p>
-      <p class="flow"><b>基礎編</b> スライドと200問で知識を固める <span>→</span> <b>実践編</b> 上級ケース（網羅版・超上級）で、制約とデータから判断する力を鍛える</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="eyebrow">CLAUDE CERTIFIED ARCHITECT – PROFESSIONAL (CCAR-P) ・ STUDY HUB</p>
+      <h1>CCAR-P 学習ポータル 総合ハブ</h1>
+      <p class="lead">2026年12月7日適用の試験改訂（Exam Guide v1.1）に合わせて、<strong>新バージョン（v1.1：70問・39スキル・新配点）</strong>と<strong>旧バージョン（v1.0：63問・38目標）</strong>を分けて呼び出せる上位ポータルです。これから受験する場合は <strong>v1.1</strong> をご利用ください。</p>
     </div>
-    <div class="tools" id="tools"></div>
+
+    <div class="ver-grid">
+      <article class="vcard new">
+        <div class="vhead">
+          <span class="vbadge">CURRENT ・ 現行版（推奨）</span>
+          <span class="vdate">Exam Guide v1.1 ・ 2026-12-07 適用</span>
+        </div>
+        <h2>新バージョン ポータル（v1.1）</h2>
+        <p class="vdesc">70問（採点60＋非採点10）・全問シナリオ形式・39スキル・新配点に対応。配置先4種×実行基盤、冪等性、LLM-as-Judgeバイアス、プラグイン/6権限モード等の新論点と選択肢シャッフル付き演習を統合。</p>
+        <div class="vstats">
+          <span>模擬試験 70問 / 120分</span>
+          <span>全39スキル自己診断</span>
+          <span>選択309問＋記述74問</span>
+          <span>スライド58枚</span>
+        </div>
+        <div class="vcta">
+          <a class="btn-primary" href="v1.1/">v1.1 ポータルを開く →</a>
+        </div>
+        <div class="vlinks">
+          <a href="v1.1/drill/#exam">70問 模擬試験</a>
+          <a href="v1.1/drill/#v11">v1.1 新論点・難関だけ</a>
+          <a href="v1.1/slides/">スライド58枚</a>
+          <a href="v1.1/cases/">実践編 74問</a>
+          <a href="v1.1/docs/">資料・チェックシート</a>
+        </div>
+      </article>
+
+      <article class="vcard old">
+        <div class="vhead">
+          <span class="vbadge">ARCHIVE ・ 旧版</span>
+          <span class="vdate">Exam Guide v1.0 ・ 〜2026-12-06</span>
+        </div>
+        <h2>旧バージョン ポータル（v1.0）</h2>
+        <p class="vdesc">2026年7月版の試験ガイド（63問・38目標・旧配点）に基づいて作成した初期ポータル一式をそのままアーカイブ保存。既存の学習履歴（localStorage）もそのまま維持されます。</p>
+        <div class="vstats">
+          <span>模擬試験 63問 / 120分</span>
+          <span>旧38目標</span>
+          <span>基礎200問＋実践54問</span>
+          <span>スライド51枚</span>
+        </div>
+        <div class="vcta">
+          <a class="btn-primary" href="v1.0/">v1.0 ポータルを開く →</a>
+        </div>
+        <div class="vlinks">
+          <a href="v1.0/drill/#exam">63問 模擬試験</a>
+          <a href="v1.0/slides/">スライド51枚</a>
+          <a href="v1.0/cases/">実践編 54問</a>
+          <a href="v1.0/docs/">資料一覧</a>
+        </div>
+      </article>
+    </div>
+    <div id="progBanner"></div>
   </div>
 </header>
 
 <main>
   <div class="inner">
-    <section class="plan-sec" id="plan">
-      <div class="sec-h"><h2>学習計画：12/27 の受験まで4週間</h2><p>チェックはこのブラウザにだけ保存されます</p></div>
-      <p class="notice"><b>12/27 の受験は v1.1（12/7 から適用）です。</b>70問（採点60問）・全問シナリオ形式になり、配点は Integration 21%・Governance 16% に上がり、Stakeholder は 7% に半減します。この計画は v1.1 に合わせています。今の教材（v1.0 準拠）は領域単位で使い、v1.1 の新しい論点は問題バンクで補います。</p>
-      <div class="plan-bar"><span id="planPct" class="num">0%</span><div class="track"><div class="fill" id="planFill"></div></div><a id="planDoc">計画の全文（調べた根拠・v1.1 との対応表）→</a></div>
-      <div class="weeks" id="weeks"></div>
-    </section>
-
     <section class="sec">
-      <div class="sec-h"><h2>目的から選ぶ</h2><p>迷ったら左上から順に</p></div>
-      <div class="goals" id="goals"></div>
-    </section>
-
-    <section class="adv-sec" id="adv">
-      <div class="sec-h"><h2>実践編：上級ケース演習</h2><p>基礎編で7〜8割取れてから</p></div>
-      <p class="lead2">どれも筋の通った案を、要件とデータを見て比べる記述式の演習です。結論だけでなく、次善の案を退ける理由、判断が逆転する条件、確かめ方まで書き、解答例と採点基準（1問10点）で自己採点します。</p>
-      <div class="lv-grid" id="advGrid"></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-h"><h2>領域から選ぶ</h2><p>行を開くと、学習目標ごとにスライドと問題へ飛べます</p></div>
-      <div class="parts">
-        <span style="--pc:var(--p1)">PART 1 つなぐ・測る（手を動かす）</span>
-        <span style="--pc:var(--p2)">PART 2 設計する・守る・合意する（Prep Course）</span>
-        <span style="--pc:var(--p3)">PART 3 使いこなす（未習得部分だけ）</span>
+      <div class="sec-h"><h2>v1.0 → v1.1 主な変更点</h2><p>公式 Exam Guide v1.1（2026年11月公開・12月7日適用）に基づく</p></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>項目</th><th>旧版 v1.0（〜12/6）</th><th>新版 v1.1（12/7〜現行）</th></tr></thead>
+          <tbody>
+            <tr><td>問題数・採点</td><td>63問</td><td class="hi">70問（採点60問＋非採点10問・識別不可）</td></tr>
+            <tr><td>出題形式</td><td>単一選択・複数選択</td><td class="hi">全問シナリオ形式の選択式（選択数は問題に明記）</td></tr>
+            <tr><td>時間・1問目安</td><td>120分（約1分54秒/問）</td><td class="hi">120分（約1分43秒/問）</td></tr>
+            <tr><td>合格ライン・受験料</td><td>Scaled Score 720（100–1,000） / $175</td><td>変更なし（720 / $175 / 有効期間12か月）</td></tr>
+            <tr><td>評価対象</td><td>第6章 38目標</td><td class="hi">第5章 39スキル（CCAR-F の範囲を前提知識として扱う）</td></tr>
+            <tr><td>公式サンプル</td><td>3問（最小権限・キャッシュ・RAG切分）</td><td class="hi">3問（配置先＆データ所在・冪等性・HITLゲート配置）</td></tr>
+            <tr><td>主な新規・強化論点</td><td>—</td><td class="hi">Anthropic API/Bedrock/Vertex/Foundry × 実行基盤、Cache Breakpoints、Effort/Context Editing/Memory、429/529・冪等性、LLM-as-Judge 4バイアス、試行回数、Model移行、Prompt Injection 4経路、具体統制（ZDR/PII/分離）、ADR、Claude Code プラグイン・6権限モード</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="doms" id="doms"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>7領域の配点変化（v1.0 → v1.1）</h2><p>Integration・Solution Design・Evaluation・Governance の上位4領域で 72% を占める</p></div>
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>共通リソース・リファレンス</h2><p>両バージョンから共通で参照できる問題バンクと資料</p></div>
+      <div class="shared">
+        <a class="scard" href="bank/">
+          <span class="k">QUESTION BANK ・ COMMON</span>
+          <b>共通 問題バンク</b>
+          <span>Markdown追加問題（v1.0 / v1.1両対応）を GitHub Actions で自動検証して取り込む保管庫。<span id="bankStat"></span></span>
+          <span class="go">問題バンクを開く →</span>
+        </a>
+        <a class="scard" href="v1.1/docs/view.html?d=cloud">
+          <span class="k">REFERENCE ・ v1.1 KEY TOPIC</span>
+          <b>4大クラウド配置先・実行基盤 比較表</b>
+          <span>Anthropic API / Bedrock / Vertex AI / Microsoft Foundry と実行基盤3種の制約・ZDR・機能パリティ比較。</span>
+          <span class="go">比較表を読む →</span>
+        </a>
+        <a class="scard" href="v1.1/docs/view.html?d=checksheet">
+          <span class="k">CHECKLIST ・ 39 SKILLS</span>
+          <b>全39スキル 自己診断・3行即答シート</b>
+          <span>Exam Guide v1.1 第5章の全39スキルについて、問われる論点・判断軸・典型的な罠を3行で整理。</span>
+          <span class="go">チェックシートを開く →</span>
+        </a>
+        <a class="scard" href="v1.1/docs/view.html?d=roadmap">
+          <span class="k">ROADMAP ・ CAPABILITY</span>
+          <b>発展ロードマップ（Knowledge to Capability）</b>
+          <span>暗記や正答率にとどまらず、設計・説明・レビュー・実装へ転移させるための学習設計メモ（LEARNING_ROADMAP.md）。</span>
+          <span class="go">ロードマップを読む →</span>
+        </a>
+      </div>
     </section>
 
     <footer class="foot">
-      <div class="row" id="drive"></div>
-      <p>問題はAIが作成した練習用で、実試験の問題ではありません。合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行います。問題演習の成績は、それぞれのブラウザにだけ保存されます。個人の学習用にまとめたもので、Anthropic の公式教材ではありません。</p>
+      <div class="row">
+        <a href="https://anthropic-partners.skilljar.com/page/partner-certifications" target="_blank" rel="noopener">Anthropic Partner Academy（認定資格公式）</a>
+        <a href="https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional" target="_blank" rel="noopener">CCAR-P Prep Course</a>
+        <a href="https://platform.claude.com/docs/" target="_blank" rel="noopener">Claude Docs</a>
+        <a href="https://github.com/kentarooishi-collab/ccarp-study" target="_blank" rel="noopener">GitHub リポジトリ</a>
+      </div>
+      <p>本サイトは個人の学習用にまとめた非公式ポータルであり、Anthropic とは提携していません。掲載問題は AI が作成した練習用問題であり、実試験の再現ではありません。合否の判断は公式 Exam Guide および公式サンプルで行ってください。</p>
     </footer>
   </div>
 </main>
 
 <script>
-const D = {"deck": "slides/", "app": "drill/", "drive": "docs/", "guideMd": "docs/view.html?d=guide", "drillMd": "docs/view.html?d=drill", "domains": [{"code": "I", "name": "Integration", "jp": "連携・統合", "ch": "01", "w": 19, "part": 1, "cover": 9, "objSlide": 10, "learn": 15, "slides": [[11, "6つの論点"], [12, "接続方式の選び分け"], [13, "段階的な読み込み vs 一括"], [14, "RAGと検索"]]}, {"code": "E", "name": "Evaluation", "jp": "評価・テスト・最適化", "ch": "02", "w": 16, "part": 1, "cover": 16, "objSlide": 17, "learn": 21, "slides": [[18, "論点"], [19, "評価設計の流れ"], [20, "症状から原因を探す"]]}, {"code": "S", "name": "Solution Design", "jp": "ソリューション設計", "ch": "03", "w": 17, "part": 2, "cover": 22, "objSlide": 23, "learn": 26, "slides": [[24, "構成の段階"], [25, "E2E構成と価値"]]}, {"code": "G", "name": "Governance", "jp": "ガバナンス・安全・リスク", "ch": "04", "w": 14, "part": 2, "cover": 27, "objSlide": 28, "learn": 31, "slides": [[29, "多層の安全対策"], [30, "規制・倫理・故障モード"]]}, {"code": "C", "name": "Stakeholder", "jp": "関係者対応・ライフサイクル", "ch": "05", "w": 14, "part": 2, "cover": 32, "objSlide": 33, "learn": 36, "slides": [[34, "ライフサイクル"], [35, "合意と文書化"]]}, {"code": "M", "name": "Models・Prompting", "jp": "モデル・プロンプト・コンテキスト", "ch": "06", "w": 13, "part": 3, "cover": 37, "objSlide": 38, "learn": 41, "slides": [[39, "論点"], [40, "プロンプトの設計"]]}, {"code": "P", "name": "Dev Productivity", "jp": "開発生産性・運用支援", "ch": "07", "w": 7, "part": 3, "cover": 42, "objSlide": 43, "learn": 45, "slides": [[44, "5つの仕組み"]]}], "cases": "cases/", "casesMd": "docs/view.html?d=cases", "bank": "bank/", "bankData": "bank/data/bank.json", "plan": "docs/view.html?d=plan", "caseList": [{"id": "1", "no": 1, "d": "I", "level": "standard", "title": "60ツールを、速さと選択精度の両方を守って読み込む"}, {"id": "2", "no": 2, "d": "I", "level": "standard", "title": "部門ごとに権限が違うデータを、共通のMCPサーバーで扱う"}, {"id": "3", "no": 3, "d": "I", "level": "standard", "title": "社内規程RAG：精度と応答時間の両方の要件を満たす構成"}, {"id": "15", "no": 15, "d": "I", "level": "standard", "title": "保険金請求エージェントのトレース：全件保存か、抽出か、短期の全件保存か"}, {"id": "16", "no": 16, "d": "I", "level": "standard", "title": "回答品質の劣化（ドリフト）を、誤報を増やさずに48時間以内に気づく"}, {"id": "17", "no": 17, "d": "I", "level": "standard", "title": "配車を別チームのエージェントに任せる：二重手配をなくす受け渡しの決め方"}, {"id": "18", "no": 18, "d": "I", "level": "standard", "title": "契約書検索ツールの結果が大きすぎる：件数を減らすか、段階的に取るか、要約して返すか"}, {"id": "19", "no": 19, "d": "I", "level": "standard", "title": "不良記録の表と検査報告書の文章：1つの検索方法で両方に答えられるか"}, {"id": "20", "no": 20, "d": "I", "level": "standard", "title": "規程が毎日変わる自治体のRAG：埋め込みをいつ、どこまで作り直すか"}, {"id": "4", "no": 4, "d": "E", "level": "standard", "title": "再試行を含めた期待費用で、モデル構成を選ぶ"}, {"id": "5", "no": 5, "d": "E", "level": "standard", "title": "新旧プロンプトの比較：正答率が上がったらリリースしてよいか"}, {"id": "6", "no": 6, "d": "E", "level": "standard", "title": "更新後に正確率が90%→75%。原因の仮説を検証する"}, {"id": "30", "no": 30, "d": "E", "level": "standard", "title": "満点が続く能力評価：問題を足すか、回帰評価に移して作り直すか"}, {"id": "31", "no": 31, "d": "E", "level": "standard", "title": "pass@3は98%。でも、毎回確実に動くべきエージェントに十分か"}, {"id": "32", "no": 32, "d": "E", "level": "standard", "title": "LLMの採点者を、人のラベルとどこまで合わせれば使えるか"}, {"id": "33", "no": 33, "d": "E", "level": "standard", "title": "オフライン評価は97%のまま、本番は悪化。速さとコストをどう取り戻すか"}, {"id": "7", "no": 7, "d": "S", "level": "standard", "title": "契約書レビュー：独立した条項と、互いに依存する定義をどう分けるか"}, {"id": "8", "no": 8, "d": "S", "level": "standard", "title": "請求処理PoC：費用の安い案と、ミスの少ない案"}, {"id": "34", "no": 34, "d": "S", "level": "standard", "title": "品質不良の一次調査：決まった手順のワークフローか、エージェントか"}, {"id": "35", "no": 35, "d": "S", "level": "standard", "title": "市役所の問い合わせメール：1つの大きなプロンプトか、振り分けてから専用プロンプトか"}, {"id": "36", "no": 36, "d": "S", "level": "standard", "title": "調査業務のマルチエージェント化：トークン約15倍に見合う業務はどれか"}, {"id": "37", "no": 37, "d": "S", "level": "standard", "title": "生成と評価の繰り返し：何回で止め、残りをどうするか"}, {"id": "38", "no": 38, "d": "S", "level": "standard", "title": "輸入通関書類の作成：当日通関の速さと、誤申告の少なさを両立できるか"}, {"id": "9", "no": 9, "d": "G", "level": "standard", "title": "夜間の障害対応：全部自動でも、全部承認でもない設計"}, {"id": "10", "no": 10, "d": "G", "level": "standard", "title": "医療情報の要約：仮名化すれば外部に送ってよいか"}, {"id": "39", "no": 39, "d": "G", "level": "standard", "title": "保険金請求エージェント：添付書類に仕込まれた指示から、メール送信と支払更新をどう守るか"}, {"id": "40", "no": 40, "d": "G", "level": "standard", "title": "開発チームのコーディングエージェント：1人1日24件の確認画面を減らしつつ、外部送信を防ぐ"}, {"id": "41", "no": 41, "d": "G", "level": "standard", "title": "EC問い合わせアシスタント：GDPRの削除請求を、ログ・検索インデックス・評価セットまで届かせる"}, {"id": "42", "no": 42, "d": "G", "level": "standard", "title": "採用の書類選考支援：属性別の通過率に差。自動の不合格判定をどこまで任せるか"}, {"id": "11", "no": 11, "d": "C", "level": "standard", "title": "営業・法務・運用の矛盾する要求を、どう合意に持ち込むか"}, {"id": "12", "no": 12, "d": "C", "level": "standard", "title": "PoCは精度95%。でも資料は担当者のPCの中だけ。10営業日で移管"}, {"id": "43", "no": 43, "d": "C", "level": "standard", "title": "配送ドライバーの問い合わせAI：即答・運転中の操作禁止・位置情報を出さない、の3つがぶつかる"}, {"id": "44", "no": 44, "d": "C", "level": "standard", "title": "通話要約の効果は1件2.1分短縮、ただし幅は1.2〜3.0分。経営会議でどう説明するか"}, {"id": "45", "no": 45, "d": "C", "level": "standard", "title": "自治体FAQの正答率が90%から84.5%へ。SLAを守り直すか、結び直すか"}, {"id": "46", "no": 46, "d": "C", "level": "standard", "title": "工場の保全ナレッジ検索：引継ぎ文書は穴だらけ、利用は減少。整えて渡すか、廃止するか"}, {"id": "13", "no": 13, "d": "M", "level": "standard", "title": "プロンプトキャッシュの境界をどこに置くか"}, {"id": "21", "no": 21, "d": "M", "level": "standard", "title": "保険金請求の分類：few-shotか、考えさせるか、難しい案件だけ考えさせるか"}, {"id": "22", "no": 22, "d": "M", "level": "standard", "title": "few-shotの例の偏りが、そのまま分類の偏りになった"}, {"id": "23", "no": 23, "d": "M", "level": "standard", "title": "長時間動くエージェント：コンテキストを要約するか、メモに書き出すか"}, {"id": "24", "no": 24, "d": "M", "level": "standard", "title": "通関書類の項目抽出：大きいモデル1つか、小さいモデルから段階的に上げるか"}, {"id": "25", "no": 25, "d": "M", "level": "standard", "title": "チームごとにコピーしたシステムプロンプト：ガードレールの修正が届かない"}, {"id": "14", "no": 14, "d": "P", "level": "standard", "title": "Claude Code：秘密情報の読み取り禁止を、迂回されないようにする"}, {"id": "26", "no": 26, "d": "P", "level": "standard", "title": "40人の開発チームにClaude Codeを広げる：何を共有し、何を個人に残すか"}, {"id": "27", "no": 27, "d": "P", "level": "standard", "title": "「AIでPRが45%増えた」は本当の効果か"}, {"id": "28", "no": 28, "d": "P", "level": "standard", "title": "夜間の障害対応にClaude Codeを使う：どこまで任せるか"}, {"id": "29", "no": 29, "d": "P", "level": "standard", "title": "2,800行に育ったCLAUDE.md：規約が守られない"}, {"id": "X1", "no": 101, "d": "I", "level": "expert", "title": "銀行の融資規程アシスタント：精度・応答時間・予算・監査を同時に満たせないときの本番化"}, {"id": "X2", "no": 102, "d": "E", "level": "expert", "title": "3つの変更を同時にリリースしたら正確率が89%→80%。どこから切り分けるか"}, {"id": "X3", "no": 103, "d": "S", "level": "expert", "title": "調査レポートの自動作成：マルチエージェントは網羅率が高いが、トークン予算に収まらない"}, {"id": "X4", "no": 104, "d": "P", "level": "expert", "title": "Claude Codeを300人に展開：8週間の期限と、2人のセキュリティ担当と、例外申請"}, {"id": "X5", "no": 105, "d": "G", "level": "expert", "title": "退院サマリーの下書き：データを減らすほど安全だが、精神科の併存症がある患者で漏れが増える"}, {"id": "X6", "no": 106, "d": "C", "level": "expert", "title": "PoCの「正確率96%」が本番相当では89%。契約前にSLAをどう組み直すか"}, {"id": "X7", "no": 107, "d": "M", "level": "expert", "title": "通話記録の要約：小型モデルは重大な誤りが多く、大型モデルは予算と応答時間を超える"}, {"id": "X8", "no": 108, "d": "I", "level": "expert", "title": "設備保全エージェント：38個のツール、センサーデータ、別チームの調達エージェントをどうつなぐか"}], "total": 200, "objs": [{"id": "1.1", "d": "S", "t": "業務の課題をClaudeを使ったソリューションに落とし込む", "n": 6, "s": 25}, {"id": "1.2", "d": "S", "t": "入力→処理→出力→フィードバックの一連の構成を設計する", "n": 6, "s": 25}, {"id": "1.3", "d": "S", "t": "構成の型を選ぶ（ワークフロー、エージェント、拡張されたLLM）", "n": 6, "s": 24}, {"id": "1.4", "d": "S", "t": "マルチエージェントとオーケストレーションを設計する", "n": 6, "s": 24}, {"id": "1.5", "d": "S", "t": "複雑な問題を分解する手法を使う", "n": 5, "s": 25}, {"id": "1.6", "d": "S", "t": "価値の柱（効率・変革・生産性・コスト・性能SLA）に合わせる", "n": 5, "s": 25}, {"id": "2.1", "d": "M", "t": "トレードオフに基づいてモデルを選ぶ", "n": 5, "s": 39}, {"id": "2.2", "d": "M", "t": "システムプロンプト・テンプレート・ガードレールを設計する", "n": 5, "s": 40}, {"id": "2.3", "d": "M", "t": "プロンプト技法（zero-shot、few-shot、chain-of-thought）", "n": 5, "s": 40}, {"id": "2.4", "d": "M", "t": "コンテキストウィンドウを最適化し、トークンを管理する", "n": 6, "s": 40}, {"id": "2.5", "d": "M", "t": "再利用（キャッシュ、部品化したプロンプト、Skills）", "n": 5, "s": 40}, {"id": "3.1", "d": "I", "t": "ツール・エージェント構成の機能の肥大化を評価する", "n": 5, "s": 11}, {"id": "3.2", "d": "I", "t": "認証・認可の要件から、セキュリティの穴を見つける", "n": 5, "s": 11}, {"id": "3.3", "d": "I", "t": "精度とレイテンシのトレードオフを評価し、設定の理由を説明する", "n": 5, "s": 14}, {"id": "3.4", "d": "I", "t": "大規模な可観測性の課題を分析し、監視の方法を選ぶ", "n": 5, "s": 11}, {"id": "3.5", "d": "I", "t": "RAGパイプラインをチャンク分割・インデックスの方針とともに設計する", "n": 5, "s": 14}, {"id": "3.6", "d": "I", "t": "データの形と問い合わせの型に合った検索方法を選ぶ", "n": 5, "s": 14}, {"id": "3.7", "d": "I", "t": "接続方式（MCP／API・CLI／agent-to-agent）を評価して選ぶ", "n": 4, "s": 12}, {"id": "3.8", "d": "I", "t": "段階的に読み込む方式と、最初に全部載せる方式を比べる", "n": 4, "s": 13}, {"id": "4.1", "d": "E", "t": "評価指標を決める（精度・レイテンシ・コスト・安全性・セキュリティ）", "n": 5, "s": 18}, {"id": "4.2", "d": "E", "t": "複数の手法を組み合わせて評価データとテストの仕組みを設計する", "n": 6, "s": 19}, {"id": "4.3", "d": "E", "t": "A/Bテストを行い、反復的に改善する", "n": 5, "s": 19}, {"id": "4.4", "d": "E", "t": "問題を診断する（プロンプトの失敗、ハルシネーション、モデルの不適合）", "n": 6, "s": 20}, {"id": "4.5", "d": "E", "t": "トークン・レイテンシ・コストと性能のトレードオフを最適化する", "n": 5, "s": 18}, {"id": "4.6", "d": "E", "t": "ログと可観測性ツールで性能を監視する", "n": 5, "s": 20}, {"id": "5.1", "d": "G", "t": "ガードレールと安全の統制を実装する", "n": 6, "s": 29}, {"id": "5.2", "d": "G", "t": "LLMシステムのリスク・限界・故障モードを見つける", "n": 6, "s": 30}, {"id": "5.3", "d": "G", "t": "人が確認する（HITL）検証の方針を適用する", "n": 5, "s": 29}, {"id": "5.4", "d": "G", "t": "規制への準拠（GDPR、HIPAA、FedRAMP など）", "n": 6, "s": 30}, {"id": "5.5", "d": "G", "t": "倫理的な配慮（バイアス、公平性、透明性）", "n": 5, "s": 30}, {"id": "6.1", "d": "C", "t": "構造化されたヒアリングで要件を集める", "n": 6, "s": 35}, {"id": "6.2", "d": "C", "t": "構成の判断とトレードオフを説明する", "n": 5, "s": 35}, {"id": "6.3", "d": "C", "t": "フィードバックと期待値をそろえる（SLAを含む）", "n": 6, "s": 35}, {"id": "6.4", "d": "C", "t": "構成を文書化し、実装の手引きを渡す", "n": 5, "s": 35}, {"id": "6.5", "d": "C", "t": "各段階を支える（発見・設計・引継ぎ・監視・改善）", "n": 6, "s": 34}, {"id": "7.1", "d": "P", "t": "チーム向けにClaudeのツールと環境を設定する", "n": 5, "s": 44}, {"id": "7.2", "d": "P", "t": "AIを使ったツールで開発の流れを改善する", "n": 5, "s": 44}, {"id": "7.3", "d": "P", "t": "デバッグと運用上の問題解決を支援する", "n": 4, "s": 44}]};
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const slide = n => `${D.deck}#slide-${n}`;
-const app = h => h ? `${D.app}#${h}` : D.app;
-const A = (href, text, cls) => `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ""}>${text}</a>`;
-const PC = { 1: "var(--p1)", 2: "var(--p2)", 3: "var(--p3)" };
-
-const caseUrl = n => n ? `${D.cases}#case-${n}` : D.cases;
-document.getElementById("tools").innerHTML = [
-  ["基礎編", D.deck, "SLIDES", "学習ガイド", "51枚。7領域の論点・学ぶ場所・演習", "スライドを開く →", ""],
-  ["基礎編", D.app, "PRACTICE", "問題演習 200問", `${D.total}問。模擬試験・領域別の練習・成績表`, "問題演習を開く →", ""],
-  ["実践編", D.cases, "ADVANCED", `上級ケース演習 ${D.caseList.length}問`, `記述式。網羅版${D.caseList.filter(c => c.level === "standard").length}問＋超上級${D.caseList.filter(c => c.level === "expert").length}問`, "実践編を開く →", "adv"],
-  ["追加", D.bank, "QUESTION BANK", "問題バンク", "AIで追加した問題を自動で取り込む。<span id=\"bankCount\"></span>", "問題バンクを開く →", "bank"],
-  ["資料", D.drive, "DOCS", "資料", "学習ガイド・200問・実践編54問（Markdown）", "資料を開く →", ""]
-].map(([t, h, k, b, s, g, c]) => `<a class="tool ${c}" href="${esc(h)}"><span class="trk">${t}</span><span class="k">${k}</span><b>${b}</b><span>${s}</span><span class="go">${g}</span></a>`).join("");
-const std = D.caseList.filter(c => c.level === "standard"), xp = D.caseList.filter(c => c.level === "expert");
-document.getElementById("advGrid").innerHTML = `<div class="lv"><h3>網羅版<span>${std.length}問</span></h3><p>標準レベル。38の学習目標すべてを、各領域5問以上で。領域を選んで始められます。</p>
-  <div class="chips">${D.domains.map(d => { const n = std.filter(c => c.d === d.code).length; return n ? `<a style="--pc:${PC[d.part]}" href="${esc(D.cases + "#d-" + d.code)}">${d.ch} ${esc(d.name)} ${n}問</a>` : ""; }).join("")}</div>
-  ${A(D.cases, "網羅版を開く →", "primary")}</div>
-  <div class="lv"><h3>超上級<span>${xp.length}問</span></h3><p>複数の領域にまたがる長いケース。前提を自分で置き、優先順位と段階を決める。</p>
-  <ul>${xp.map(c => `<li>${A(caseUrl(c.id.toLowerCase()), esc(c.id + "　" + c.title))}</li>`).join("")}</ul>
-  ${A(D.cases + "#expert", "超上級を開く →", "primary")}</div>`;
-
-const BK = s => `${D.bank}#set-${s}`;
-const PLAN = [
-  { w: "1", d: "12/1〜12/6", t: "診断と Integration（21%）", c: "var(--p1)", s: "2026-12-01", e: "2026-12-06", items: [
-    ["v1.1 の39目標に「説明できる／経験あり／未習得」を付ける", "", ""],
-    ["公式例題（v1.0 の3問と v1.1 の3問）を、理由まで言えるか確かめる", "", ""],
-    ["模擬試験（63問・120分）でベースラインを取る", "APP:exam", "模擬試験"],
-    ["Integration をスライドで学ぶ", "SL:10", "Integration"],
-    ["領域別の問題を解く", "APP:d-I", "I"],
-    ["補強問題：連携・運用・ガバナンス", "BK:2026-11-30_gap-integration-gov", "問題バンク"],
-    ["手を動かす：MCP サーバーと、冪等キー付きのツールを作る", "", ""]], done: "未習得の一覧と領域別の正答率を記録した／Integration 80%" },
-  { w: "2", d: "12/7〜12/13", t: "Solution Design・Evaluation（35%）", c: "var(--p1)", s: "2026-12-07", e: "2026-12-13", items: [
-    ["スライドで学ぶ", "SL:23", "Solution Design"], ["", "SL:17", "Evaluation"],
-    ["領域別の問題を解く", "APP:d-S", "S"], ["", "APP:d-E", "E"],
-    ["v1.1 の新しい論点（D1 配置先・分担、D4 評価者のバイアス・比較実験・移行）", "BK:2026-11-30_v11-new-topics", "問題バンク"],
-    ["Foundations の試験ガイドにざっと目を通す（v1.1 の前提知識）", "", ""],
-    ["手を動かす：評価セット（LLM評価者を含む）を付けて、2つの設定を比べる", "", ""]], done: "配置先4つと実行基盤4つの違いを表で説明できる／評価者のバイアス4種を言える" },
-  { w: "3", d: "12/14〜12/20", t: "Governance・Models・Dev Productivity・Stakeholder（44%）", c: "var(--p3)", s: "2026-12-14", e: "2026-12-20", items: [
-    ["スライドで学ぶ", "SL:28", "Governance"], ["", "SL:38", "Models"], ["", "SL:43", "Dev Productivity"], ["", "SL:33", "Stakeholder"],
-    ["領域別の問題を解く", "APP:d-G", "G"], ["", "APP:d-M", "M"], ["", "APP:d-P", "P"], ["", "APP:d-C", "C"],
-    ["補強問題：モデル選択・コスト・出力制御", "BK:2026-11-30_gap-models-cost", "問題バンク"],
-    ["手を動かす：Claude Code の hooks・権限モード・managed settings をプラグインにまとめ、CI で動かす", "", ""],
-    ["ADR（設計判断の記録）を1本書く", "", ""]], done: "インジェクションの経路4つ、キャッシュの区切り・effort・compaction、権限モード6つを説明できる" },
-  { w: "4", d: "12/21〜12/26", t: "通し練習・仕上げ", c: "var(--p2)", s: "2026-12-21", e: "2026-12-26", items: [
-    ["実践編：各領域1〜2問と、超上級を1問", "CASES", "実践編"],
-    ["第三者の模試を1本、本番と同じ時間で解く", "", ""],
-    ["間違えた問題だけを解き直す", "APP:weak", "苦手"],
-    ["模擬試験をもう1回（1問1分43秒、見直しに20分残す）", "APP:exam", "模擬試験"],
-    ["公式例題6問の見直しと、用語の日英確認", "", ""],
-    ["前日は新しいことをしない", "", ""]], done: "模擬試験2回とも80%以上／39目標がすべて「説明できる」以上" },
-  { w: "★", d: "12/27", t: "受験（v1.1・日本語）", c: "var(--p4)", s: "2026-12-27", e: "2026-12-27", items: [
-    ["早めに会場に着く。身分証と水を持っていく", "", ""]], done: "落ち着いて、制約を読み、2択では要件を満たさない方を外す" }
+const DOMS = [
+  { ch: "Domain 3", name: "Integration", jp: "連携・統合・信頼性", v10: 19, v11: 21, q60: "約13問" },
+  { ch: "Domain 1", name: "Solution Design", jp: "ソリューション設計・配置先", v10: 17, v11: 18, q60: "約11問" },
+  { ch: "Domain 4", name: "Evaluation", jp: "評価・テスト・最適化", v10: 16, v11: 17, q60: "約10問" },
+  { ch: "Domain 5", name: "Governance", jp: "ガバナンス・安全・リスク", v10: 14, v11: 16, q60: "約10問" },
+  { ch: "Domain 2", name: "Models・Prompting", jp: "モデル・プロンプト・文脈", v10: 13, v11: 13, q60: "約8問" },
+  { ch: "Domain 7", name: "Dev Productivity", jp: "開発生産性・Claude Code", v10: 7, v11: 8, q60: "約5問" },
+  { ch: "Domain 6", name: "Stakeholder", jp: "関係者対応・ADR・引継ぎ", v10: 14, v11: 7, q60: "約4問" }
 ];
-const planHref = h => !h ? "" : h.startsWith("APP:") ? app(h.slice(4)) : h.startsWith("SL:") ? slide(+h.slice(3)) : h.startsWith("BK:") ? BK(h.slice(3)) : h === "CASES" ? D.cases : h;
-const PKEY = "ccarp-plan-v2";
-let pdone = {};
-try { pdone = JSON.parse(localStorage.getItem(PKEY) || "{}") || {}; } catch (e) { pdone = {}; }
-const pToday = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; })();
-document.getElementById("planDoc").href = D.plan;
-document.getElementById("weeks").innerHTML = PLAN.map(w => {
-  const now = pToday >= w.s && pToday <= w.e;
-  return `<div class="wk${now ? " now" : ""}" style="--pc:${w.c}"><h3>${w.w === "★" ? "" : "第" + w.w + "週 "}${esc(w.t)}<span class="d">${w.d}</span>${now ? '<span class="n">今週</span>' : ""}</h3>
-  <ul>${w.items.map((it, i) => { const id = `w${w.w}-${i}`, h = planHref(it[1]); const lk = h ? ` ${A(h, esc(it[2]) + " →")}` : "";
-    return it[0] ? `<li><label><input type="checkbox" data-id="${id}"${pdone[id] ? " checked" : ""}><span>${esc(it[0])}${lk}</span></label></li>` : `<li style="padding-left:24px">${lk}</li>`; }).join("")}</ul>
-  <p class="done-when">完了の判定：${esc(w.done)}</p></div>`;
+document.getElementById("bars").innerHTML = DOMS.map(d => {
+  const diff = d.v11 - d.v10;
+  const cls = diff > 0 ? "up" : diff < 0 ? "down" : "same";
+  const sign = diff > 0 ? `+${diff}%` : diff < 0 ? `${diff}%` : "±0%";
+  return `<div class="bcard">
+    <div class="top"><span>${d.ch} ${d.name}</span><span class="diff ${cls}">${d.v10}% → ${d.v11}%（${sign}）</span></div>
+    <div class="track"><div class="fill-new" style="width:${Math.min(100, d.v11 * 4)}%"></div></div>
+    <div class="sub">${d.jp} ・ 採点60問中 ${d.q60}</div>
+  </div>`;
 }).join("");
-const pUpd = () => { const a = [...document.querySelectorAll("#weeks input")], n = a.filter(x => x.checked).length, pc = a.length ? Math.round(n / a.length * 100) : 0;
-  document.getElementById("planPct").textContent = `${pc}%（${n}/${a.length}）`; document.getElementById("planFill").style.width = pc + "%"; };
-document.getElementById("weeks").addEventListener("change", ev => { const x = ev.target; if (!x.dataset || !x.dataset.id) return;
-  if (x.checked) pdone[x.dataset.id] = 1; else delete pdone[x.dataset.id];
-  try { localStorage.setItem(PKEY, JSON.stringify(pdone)); } catch (e) {} pUpd(); });
-pUpd();
+fetch("bank/data/bank.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(b => {
+  if (!b) return;
+  const el = document.getElementById("bankStat");
+  if (el) el.textContent = `現在 ${b.stats.total}問（${b.sets.length}セット）収録中。`;
+}).catch(() => {});
 
-const goals = [
-  { when: "はじめに", t: "試験の全体像をつかむ", p: [slide(4), "試験の形式を見る"], l: [[slide(5), "SLIDE", "7領域の配点とカバー状況"], [slide(6), "SLIDE", "どこから埋めるか（優先度）"], [slide(7), "SLIDE", "学ぶ場所は3つ"]] },
-  { when: "毎日", t: "今日やることを決める", p: [slide(50), "次のアクションを見る"], l: [[slide(47), "SLIDE", "進める順番と完了の判定"], [slide(48), "SLIDE", "学習時間と受験日の判断"], [slide(8), "SLIDE", "目次"]] },
-  { when: "領域を学ぶ", t: "論点をスライドで学ぶ", p: [slide(10), "Integration から始める"], l: [[slide(17), "SLIDE", "Evaluation"], [slide(23), "SLIDE", "Solution Design"], [slide(28), "SLIDE", "Governance"]] },
-  { when: "週に1回", t: "本番形式で力試し", p: [app("exam"), "模擬試験 63問・120分"], l: [[slide(4), "SLIDE", "公式サンプルから見える出題の型"], [slide(49), "SLIDE", "合否の判断に使う材料"]] },
-  { when: "解いたあと", t: "苦手をつぶす", p: [app("weak"), "間違えた問題を解き直す"], l: [[app(""), "APP", "学習目標ごとの成績表"], [slide(20), "SLIDE", "症状から原因を探す"]] },
-  { when: "すきま時間", t: "まだ解いていない問題から", p: [app("random"), "ランダムに20問"], l: [[app("d-I"), "APP", "配点最大の Integration だけ"], [app("d-E"), "APP", "Evaluation だけ"]] }
-];
-document.getElementById("goals").innerHTML = goals.map(g => `<div class="goal"><p class="when">${g.when}</p><h3>${g.t}</h3>${A(g.p[0], g.p[1] + " →", "primary")}<ul>${g.l.map(([h, b, t]) => `<li><span class="badge">${b}</span>${A(h, t)}</li>`).join("")}</ul></div>`).join("");
-
-document.getElementById("doms").innerHTML = D.domains.map(d => {
-  const objs = D.objs.filter(o => o.d === d.code);
-  const nq = objs.reduce((s, o) => s + o.n, 0);
-  return `<details class="dom" style="--pc:${PC[d.part]}">
-    <summary><span class="ch">${d.ch}</span><span class="nm"><b>${esc(d.name)}</b><span>${esc(d.jp)} ・ 学習目標${objs.length}項目</span></span><span class="wt">配点 ${d.w}% ・ ${nq}問</span></summary>
-    <div class="links">${A(app("d-" + d.code), `この領域の問題を解く（${nq}問）`, "lk solve")}${A(D.cases + "#d-" + d.code, `実践編（${D.caseList.filter(c => c.d === d.code && c.level === "standard").length}問）`, "lk adv")}${A(D.bank + "#d-" + d.code, `問題バンク<span class="bc" data-d="${d.code}"></span>`, "lk bank")}${A(slide(d.objSlide), "学習目標の一覧", "lk")}${d.slides.map(([n, t]) => A(slide(n), esc(t), "lk")).join("")}${A(slide(d.learn), "学び方と演習", "lk")}</div>
-    <div class="objs">${objs.map(o => `<div class="obj"><span class="n">${o.id}</span><span>${esc(o.t)}</span>${A(slide(o.s), `スライド p.${o.s}`)}${A(app("o-" + o.id.replace(".", "-")), `問題 ${o.n}問`, "q")}</div>`).join("")}</div>
-  </details>`;
-}).join("");
-
-document.getElementById("drive").innerHTML = [A(D.drive, "資料一覧"), A(D.guideMd, "学習ガイドMD（v2）"), A(D.drillMd, "問題演習200問MD"), A(D.casesMd, "実践編54問MD")].join("");
-if (D.bankData) {
-  fetch(D.bankData, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(b => {
-    if (!b) return;
-    const el = document.getElementById("bankCount"); if (el) el.textContent = `いま${b.stats.total}問（${b.sets.length}セット）`;
-    document.querySelectorAll(".bc").forEach(x => { const n = b.stats.byDomain[x.dataset.d] || 0; x.textContent = `（${n}問）`; });
-  }).catch(() => {});
-}
+(() => {
+  const safeParse = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  const d10 = safeParse("ccarp-drill-v1");
+  const d11 = safeParse("ccarp-drill-v11");
+  const c10 = safeParse("ccarp-cases-v1");
+  const c11 = safeParse("ccarp-cases-v11");
+  const statHist = h => {
+    if (!h || typeof h !== "object") return { n: 0, ok: 0, ng: 0 };
+    const vals = Object.values(h);
+    const ok = vals.filter(x => x && x.last).length;
+    return { n: vals.length, ok, ng: vals.length - ok };
+  };
+  const s10 = statHist(d10 && d10.hist);
+  const s11 = statHist(d11 && d11.hist);
+  const c10n = c10 && c10.s ? Object.values(c10.s).filter(a => Array.isArray(a) && a.some(v => v !== null && v !== undefined && v !== "")).length : 0;
+  const c11n = c11 && c11.s ? Object.values(c11.s).filter(a => Array.isArray(a) && a.some(v => v !== null && v !== undefined && v !== "")).length : 0;
+  const box = document.getElementById("progBanner");
+  if (!box) return;
+  if (s11.n > 0) {
+    const pct = Math.round(s11.ok / s11.n * 100);
+    box.innerHTML = `<div class="prog-banner"><span><b>このブラウザの学習履歴：</b>新版 v1.1 ドリル ${s11.n}問解答済み（正答率 ${pct}%・要復習 ${s11.ng}問）${c11n ? `／実践 ${c11n}問` : ""}${s10.n ? ` ｜ 旧版 v1.0 履歴（${s10.n}問）も保持中` : ""}</span><a href="v1.1/drill/">v1.1 で続きから解く →</a></div>`;
+  } else if (s10.n > 0 || c10n > 0) {
+    const pct = s10.n ? Math.round(s10.ok / s10.n * 100) : 0;
+    box.innerHTML = `<div class="prog-banner"><span><b>検出された既存の学習履歴（旧版 v1.0）：</b>ドリル ${s10.n}問解答済み（正答率 ${pct}%・間違えたまま ${s10.ng}問）${c10n ? `／実践 ${c10n}問` : ""} → <b>新版 v1.1 を開くと自動でそのまま引き継がれます</b>（旧版側も消えません）</span><a href="v1.1/drill/">v1.1 へ引き継いで開く →</a></div>`;
+  }
+})();
 </script>
+</body>
+</html>

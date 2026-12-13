@@ -29,11 +29,11 @@ date: 2026-12-01
 | --- | --- | --- |
 | `type` |  | `single`（1つ選ぶ）、`multi`（2つ以上選ぶ）、`case`（記述）。省略すると、選択肢と正解の数から自動で決める |
 | `domain` | ○ | 7領域のどれか：`Integration` `Evaluation` `Solution Design` `Governance` `Stakeholder` `Models` `Dev Productivity`（`I` `E` `S` `G` `C` `M` `P` の1文字でも可） |
-| `obj` | ○ | 学習目標の番号（Exam Guide 第6章、例 `3.5`）。複数は `3.5, 3.6`。領域と合っている必要がある（Integration は 3.x など） |
+| `obj` | ○ | 学習目標・スキルの番号（Exam Guide v1.1第5章／旧v1.0第6章、例 `3.5`）。複数は `3.5, 3.6`。領域と合っている必要がある（Integration は 3.x など） |
 | `level` |  | `standard`（既定）、`advanced`、`expert` |
 | `id` |  | 問題の固定ID（英数字・`-`）。省略すると「セット名＋タイトル」から自動で作る（タイトルを変えなければ変わらない） |
 
-領域と学習目標の番号：Solution Design＝1.1〜1.6、Models＝2.1〜2.5、Integration＝3.1〜3.8、Evaluation＝4.1〜4.6、Governance＝5.1〜5.5、Stakeholder＝6.1〜6.5、Dev Productivity＝7.1〜7.3。
+領域とスキル/目標番号（v1.1 / v1.0両対応）：Solution Design＝1.1〜1.6、Models＝2.1〜2.6（v1.0は〜2.5）、Integration＝3.1〜3.8、Evaluation＝4.1〜4.7（v1.0は〜4.6）、Governance＝5.1〜5.6（v1.0は〜5.5）、Stakeholder＝6.1〜6.3（v1.0は〜6.5）、Dev Productivity＝7.1〜7.3。
 
 ### 選択式（single／multi）
 
