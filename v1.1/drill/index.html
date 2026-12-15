@@ -9,6 +9,7 @@
 :root {
   --bg: #F7F5F0; --surface: #FDFCF9; --surface2: #EDE8DE; --ink: #1B2A3A; --muted: #4A5563; --line: #D8D1C4;
   --accent: #B8502A; --accent-soft: #F5E2D8; --ok: #2E7D4F; --ok-soft: #DDF0E4; --ng: #B23A3A; --ng-soft: #F6DEDC;
+  --warn: #8A6D1E; --warn-soft: #FBF1D6;
   --d-I: #B8502A; --d-S: #2A6F75; --d-E: #C26A3E; --d-G: #2F7E86; --d-M: #3D5A80; --d-P: #56739A; --d-C: #3F8E8A;
   --font-body: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --font-num: 'Space Grotesk', 'Noto Sans JP', sans-serif;
@@ -16,30 +17,32 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #141C25; --surface: #1C2733; --surface2: #253341; --ink: #E8E4DC; --muted: #A9B4C0; --line: #33424F;
   --accent: #F0A47F; --accent-soft: #3A2A22; --ok: #6CC48F; --ok-soft: #1E3A2A; --ng: #EF8A8A; --ng-soft: #432325;
+  --warn: #E8C56E; --warn-soft: #362E18;
   --d-I: #F0A47F; --d-S: #7CC3C8; --d-E: #E8B48F; --d-G: #8ED0D2; --d-M: #9DB6D8; --d-P: #B5C7E0; --d-C: #9FD6CF; color-scheme: dark;
 }}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15.5px; line-height: 1.7; -webkit-text-size-adjust: 100%; }
-button, a { font: inherit; color: inherit; }
+button, a, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-button:focus-visible, a:focus-visible, .opt:focus-within, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, .opt:focus-within, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--surface2); padding: 1px 5px; border-radius: 4px; }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 .verbar { background: #0E151C; color: #E8E4DC; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 12.5px; }
-.verbar .in { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.verbar .in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .verbar a { text-decoration: none; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 2px 10px; color: #E8E4DC; }
 .verbar a:hover { border-color: #F0A47F; color: #F0A47F; }
 .verbar .cur { font-weight: 700; color: #F0A47F; }
 .verbar .sp { flex: 1; }
 
-.wrap { max-width: 960px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 20px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 20px; }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .eyebrow { font-family: var(--font-num); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; color: var(--accent); margin: 0 0 2px; }
 h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
 h1 { font-size: 24px; }
 .sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
 .toplinks { display: flex; gap: 8px; flex-wrap: wrap; }
-.toplinks a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--surface); }
-.toplinks a:hover { border-color: var(--accent); color: var(--accent); }
+.toplinks a, .toplinks button { font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--surface); }
+.toplinks a:hover, .toplinks button:hover { border-color: var(--accent); color: var(--accent); }
 .toplinks a.adv { border-color: var(--d-S); color: var(--d-S); font-weight: 700; }
 
 .ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
@@ -47,13 +50,16 @@ h1 { font-size: 24px; }
 .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
 .mig-banner { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 500; }
 .mig-banner button { border: 1px solid var(--ok); background: transparent; color: var(--ok); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+.inspect-banner { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; background: var(--warn-soft); border: 1px solid var(--warn); color: var(--warn); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; }
+.inspect-banner button { border: 1px solid var(--warn); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
 .note { font-size: 12.5px; color: var(--muted); background: var(--surface2); border-radius: 10px; padding: 10px 14px; margin: 0; }
 
-.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.strip > div { background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
-.strip .k { font-size: 12px; color: var(--muted); }
-.strip .v { font-family: var(--font-num); font-size: 26px; font-weight: 700; line-height: 1.15; }
-.strip .v small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.strip > div { background: var(--surface); padding: 13px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.strip .k { font-size: 11.5px; color: var(--muted); }
+.strip .v { font-family: var(--font-num); font-size: 24px; font-weight: 700; line-height: 1.15; }
+.strip .v small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.strip .s { font-size: 11.5px; color: var(--muted); }
 
 .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .mode { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 4px; }
@@ -63,6 +69,15 @@ h1 { font-size: 24px; }
 .mode.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .mode.primary span { color: var(--bg); opacity: .82; }
 .mode.v11m { border-color: var(--accent); background: var(--accent-soft); }
+
+.ana-bar { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+.ana-cta { text-align: left; border: 1px solid var(--d-S); background: var(--surface); border-left: 6px solid var(--d-S); border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ana-cta:hover { border-color: var(--accent); }
+.ana-cta b { display: block; font-size: 15px; }
+.ana-cta span { font-size: 12.5px; color: var(--muted); }
+.ana-cta .go { font-weight: 700; color: var(--d-S); white-space: nowrap; font-size: 13.5px; }
+.ana-cta.ro { border-color: var(--warn); border-left-color: var(--warn); }
+.ana-cta.ro .go { color: var(--warn); }
 
 .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .sec-h h2 { font-size: 17px; }
@@ -76,12 +91,16 @@ h1 { font-size: 24px; }
 .bar i { display: block; height: 100%; }
 .bar .b-ok { background: var(--ok); }
 .bar .b-ng { background: var(--ng); }
-.dom .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.bar .b-ov { background: #63A375; }
+.bar .b-sh { background: var(--warn); }
+.bar .b-rg { background: #D97736; }
+.dom .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .dom .btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip-btn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; text-decoration: none; }
 .chip-btn:hover { border-color: var(--accent); }
 .chip-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .chip-btn.slide-link { color: var(--muted); }
+.chip-btn.ro { border-color: var(--warn); color: var(--warn); }
 
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
@@ -93,6 +112,7 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 .pill.ok { background: var(--ok-soft); color: var(--ok); }
 .pill.ng { background: var(--ng-soft); color: var(--ng); }
 .pill.mid { background: var(--accent-soft); color: var(--accent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
 .pill.none { background: var(--surface2); color: var(--muted); }
 .pill.newtag { background: var(--accent-soft); color: var(--accent); margin-left: 6px; }
 
@@ -121,27 +141,49 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 .opt.wrong .L { background: var(--ng); color: var(--bg); }
 .opt .why { grid-column: 2; font-size: 13.5px; color: var(--muted); }
 .opt.locked { cursor: default; }
+.opt-badges { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: 8px; vertical-align: middle; }
+
+.conf-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.conf-btn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+.conf-btn.on { border-color: var(--ink); background: var(--ink); color: var(--bg); font-weight: 700; }
+
 .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 .actions .grp { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 18px; font-weight: 700; }
 .btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.flag.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.verdict { border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.verdict { border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
 .verdict.ok { background: var(--ok-soft); }
 .verdict.ng { background: var(--ng-soft); }
+.verdict.ro { background: var(--surface2); }
 .verdict h3 { font-size: 16px; }
 .verdict.ok h3 { color: var(--ok); }
 .verdict.ng h3 { color: var(--ng); }
 .verdict p { margin: 0; }
 .verdict .src { font-size: 12.5px; color: var(--muted); }
+.hist-strip { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12.5px; background: var(--surface2); border-radius: 10px; padding: 8px 12px; color: var(--muted); }
+.hist-strip b { color: var(--ink); }
+
+.note-box { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+.note-box .nh { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.note-box h4 { margin: 0; font-size: 13.5px; }
+.note-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rtag { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; font-size: 12px; }
+.rtag:hover { border-color: var(--accent); }
+.rtag.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.note-ta { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 9px 12px; resize: vertical; min-height: 62px; font-size: 13.5px; line-height: 1.6; }
+
 .slide-cta { align-self: flex-start; text-decoration: none; font-size: 13px; font-weight: 700; color: var(--accent); border-bottom: 1px solid currentColor; padding-top: 2px; }
 .kbd { font-size: 12px; color: var(--muted); margin: 0; }
 .navgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
 .navgrid button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; height: 34px; font-family: var(--font-num); font-size: 13px; }
 .navgrid button.ans { background: var(--surface2); }
-.navgrid button.cur { border: 2px solid var(--ink); }
+.navgrid button.ngc { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); }
+.navgrid button.okc { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.navgrid button.cur { border: 2px solid var(--ink); font-weight: 700; }
 .navgrid button.flg { box-shadow: inset 0 -3px 0 var(--accent); }
+.navgrid button.hasnote { text-decoration: underline; }
 .score { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
 .score .big { font-family: var(--font-num); font-size: 56px; font-weight: 700; line-height: 1; }
 .score .lbl { font-size: 13px; color: var(--muted); }
@@ -155,12 +197,43 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 .confirm { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; border-top: 1px dashed var(--line); padding-top: 12px; }
 .empty { color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
 
-@media (max-width: 720px) {
+/* Analysis dashboard */
+.ana-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.stat-card .k { font-size: 12px; color: var(--muted); }
+.stat-card .v { font-family: var(--font-num); font-size: 24px; font-weight: 700; line-height: 1.2; }
+.stat-card .sub { font-size: 12px; color: var(--muted); margin: 0; }
+.ana-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tbar { display: grid; grid-template-columns: minmax(145px, 195px) 1fr 56px; gap: 10px; align-items: center; font-size: 12.5px; }
+.tbar button.lbl { text-align: left; background: none; border: none; padding: 2px 0; color: var(--ink); }
+.tbar button.lbl:hover { color: var(--accent); text-decoration: underline; }
+.tbar .bar { height: 10px; }
+.tbar .bar i { background: var(--accent); }
+.ana-flt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.ana-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.ana-row select, .ana-row input[type="search"] { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+.ana-item { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--dc); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ana-item .head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.ana-item .stem-p { margin: 0; font-size: 14.5px; line-height: 1.65; white-space: pre-wrap; }
+.cmp-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cmp-col { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; flex-direction: column; gap: 5px; background: var(--bg); }
+.cmp-col.yours { border-color: var(--ng); background: var(--ng-soft); }
+.cmp-col.yours.ok { border-color: var(--ok); background: var(--ok-soft); }
+.cmp-col.right { border-color: var(--ok); background: var(--ok-soft); }
+.cmp-col b.hd { font-size: 12px; letter-spacing: .04em; }
+.cmp-col .why-item { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; margin-top: 2px; }
+.export-box { background: var(--surface); border: 1px solid var(--d-S); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 820px) {
   .strip { grid-template-columns: repeat(2, 1fr); }
-  .modes { grid-template-columns: 1fr; }
+  .modes, .ana-bar, .ana-split, .cmp-box { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
   .card { padding: 16px; }
   .dbar { grid-template-columns: 1fr 56px; }
   .dbar .bar { grid-column: 1 / -1; grid-row: 2; }
+  .tbar { grid-template-columns: 1fr 48px; }
+  .tbar .bar { grid-column: 1 / -1; grid-row: 2; }
 }
 </style>
 </head>
@@ -178,6 +251,8 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 
 <script>
 (() => {
+const PORTAL_ID = "ccarp-v11";
+const PORTAL_TITLE = "CCAR-P v1.1 問題演習";
 const DOM = {
   "Integration":       { code: "I", ch: "D3", w: 21, exam: 15, jp: "連携・統合・信頼性", col: "--d-I" },
   "Solution Design":   { code: "S", ch: "D1", w: 18, exam: 13, jp: "設計・配置先・実行基盤", col: "--d-S" },
@@ -199,15 +274,32 @@ const KEY = "ccarp-drill-v11";
 const LEGACY_KEYS = { drill: "ccarp-drill-v1", bank: "ccarp-bank-v1" };
 const EXAM_MIN = 120;
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
+const REASON_TAGS = [
+  ["constraint", "制約・前提の見落とし", "SLA・予算・件数・権限・禁止条件の読み飛ばし"],
+  ["overeng",    "過剰設計バイアス", "コードや単一構成で足りるのに過剰に複雑な構成を選んだ"],
+  ["bandaid",    "対症療法・プロンプト頼み", "フック・権限・コードで防ぐ箇所を指示文や運用で補おうとした"],
+  ["knowledge",  "仕様・知識の未定着", "機能仕様・上限・API挙動・評価手法などの知識不足"],
+  ["tradeoff",   "トレードオフ軸の誤判断", "精度・遅延・コスト・安全性の優先順位を取り違えた"],
+  ["compare",    "比較不足・複数選択の過不足", "他選択肢を十分に比較せず決定／複数選択の過不足"],
+  ["wording",    "設問条件の読み違え", "「最初に」「最も適切」「避けるべき」等の問いの条件誤読"],
+  ["unsure",     "2択迷い・決め手不足", "2択まで絞れたが最終判断の決め手が曖昧だった"]
+];
+const REASON_MAP = Object.fromEntries(REASON_TAGS.map(r => [r[0], { label: r[1], desc: r[2] }]));
+const CONF_LABEL = { sure: "確信あり", unsure: "2択迷い", guess: "勘・曖昧" };
+
 let Q = [], byId = {};
 let store = load();
 let sess = null;
 let timerId = null;
 let migrationMsg = "";
+let viewMode = "home"; // "home" | "session" | "analysis"
+let anaFlt = { scope: "auto", dom: "", tag: "", q: "" };
+let exportScope = "focus";
 const app = document.getElementById("app");
 
 const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -220,6 +312,7 @@ function load() {
       return {
         hist: (s.hist && typeof s.hist === "object" && !Array.isArray(s.hist)) ? s.hist : {},
         flags: (s.flags && typeof s.flags === "object" && !Array.isArray(s.flags)) ? s.flags : {},
+        notes: (s.notes && typeof s.notes === "object" && !Array.isArray(s.notes)) ? s.notes : {},
         exams: Array.isArray(s.exams) ? s.exams : [],
         flt: ["all", "v11", "base"].includes(s.flt) ? s.flt : "all",
         shuf: typeof s.shuf === "boolean" ? s.shuf : true,
@@ -227,12 +320,80 @@ function load() {
       };
     }
   } catch (e) {}
-  return { hist: {}, flags: {}, exams: [], flt: "all", shuf: true, migratedV10: false };
+  return { hist: {}, flags: {}, notes: {}, exams: [], flt: "all", shuf: true, migratedV10: false };
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
+function firstInfo(h) {
+  if (!h || !h.n) return { val: null, exact: true };
+  if (typeof h.first === "boolean") return { val: h.first, exact: true };
+  if (h.n === 1) return { val: !!h.last, exact: true };
+  if ((h.ok || 0) === 0) return { val: false, exact: true };
+  if ((h.ok || 0) >= h.n) return { val: true, exact: true };
+  return { val: false, exact: false };
+}
+function lifecycleOf(id) {
+  const h = own(store.hist, id) ? store.hist[id] : null;
+  if (!h || !h.n) return "unanswered";
+  const fi = firstInfo(h).val;
+  if (!h.last) return fi ? "regressed" : "wrong";
+  if (!fi) return "overcome";
+  if (h.lastConf === "unsure" || h.lastConf === "guess") return "shaky";
+  return "solid";
+}
+function noteOf(id) {
+  const n = own(store.notes, id) ? store.notes[id] : null;
+  if (!n || typeof n !== "object") return { tags: [], memo: "", t: 0 };
+  return { tags: Array.isArray(n.tags) ? n.tags.filter(k => own(REASON_MAP, k)) : [], memo: String(n.memo || ""), t: n.t || 0 };
+}
+function setNote(id, nextTags, nextMemo) {
+  const cleanTags = [...new Set((nextTags || []).filter(k => own(REASON_MAP, k)))];
+  const cleanMemo = String(nextMemo || "");
+  if (!cleanTags.length && !cleanMemo.trim()) {
+    delete store.notes[id];
+  } else {
+    store.notes[id] = { tags: cleanTags, memo: cleanMemo, t: Date.now() };
+  }
+  save();
+}
+function toggleReasonTag(id, tag) {
+  const cur = noteOf(id);
+  const next = cur.tags.includes(tag) ? cur.tags.filter(x => x !== tag) : cur.tags.concat(tag);
+  setNote(id, next, cur.memo);
+  return next;
+}
+
+function mergeHistRecord(prev, rec) {
+  const base = prev ? Object.assign({}, prev) : null;
+  const recFi = firstInfo(rec).val;
+  if (!base) {
+    const out = { n: rec.n || 1, ok: rec.ok || (rec.last ? 1 : 0), last: !!rec.last, t: rec.t || Date.now(), first: !!recFi };
+    if (Array.isArray(rec.firstAns)) out.firstAns = rec.firstAns.slice();
+    if (Array.isArray(rec.lastAns)) out.lastAns = rec.lastAns.slice();
+    if (rec.lastConf) out.lastConf = rec.lastConf;
+    if (typeof rec.lastMs === "number") out.lastMs = rec.lastMs;
+    if (Array.isArray(rec.logs)) out.logs = rec.logs.slice(-15);
+    return { rec: out, kind: "added" };
+  }
+  let changed = false;
+  if (typeof base.first !== "boolean" && typeof recFi === "boolean") { base.first = recFi; changed = true; }
+  if (!base.firstAns && Array.isArray(rec.firstAns)) { base.firstAns = rec.firstAns.slice(); changed = true; }
+  if ((rec.t || 0) >= (base.t || 0)) {
+    const nn = Math.max(base.n || 0, rec.n || 1);
+    const nok = Math.max(base.ok || 0, rec.ok || 0);
+    if (nn !== base.n || nok !== base.ok || !!rec.last !== !!base.last || (rec.t || 0) > (base.t || 0)) changed = true;
+    base.n = nn; base.ok = nok; base.last = !!rec.last; base.t = rec.t || base.t;
+    if (!base.lastAns && Array.isArray(rec.lastAns)) { base.lastAns = rec.lastAns.slice(); changed = true; }
+    else if ((rec.t || 0) > (prev.t || 0) && Array.isArray(rec.lastAns)) { base.lastAns = rec.lastAns.slice(); changed = true; }
+    if (rec.lastConf && (!base.lastConf || (rec.t || 0) > (prev.t || 0))) base.lastConf = rec.lastConf;
+    if (typeof rec.lastMs === "number" && (base.lastMs === undefined || (rec.t || 0) > (prev.t || 0))) base.lastMs = rec.lastMs;
+    if (Array.isArray(rec.logs) && rec.logs.length > (base.logs ? base.logs.length : 0)) { base.logs = rec.logs.slice(-15); changed = true; }
+  }
+  return { rec: base, kind: changed ? "updated" : "same" };
+}
+
 function mergeLegacyProgress(isAuto = false) {
-  let added = 0, updated = 0, addedFlags = 0;
+  let added = 0, updated = 0, addedFlags = 0, mergedNotes = 0;
   try {
     const d10 = JSON.parse(localStorage.getItem(LEGACY_KEYS.drill) || "null");
     if (d10 && typeof d10 === "object") {
@@ -240,18 +401,29 @@ function mergeLegacyProgress(isAuto = false) {
         Object.entries(d10.hist).forEach(([id, rec]) => {
           if (!own(byId, id) || !rec || typeof rec !== "object") return;
           const prev = own(store.hist, id) ? store.hist[id] : null;
-          if (!prev) {
-            store.hist[id] = { n: rec.n || 1, ok: rec.ok || (rec.last ? 1 : 0), last: !!rec.last, t: rec.t || Date.now() };
-            added++;
-          } else if ((rec.t || 0) > (prev.t || 0)) {
-            store.hist[id] = { n: Math.max(prev.n || 0, rec.n || 1), ok: Math.max(prev.ok || 0, rec.ok || 0), last: !!rec.last, t: rec.t };
-            updated++;
-          }
+          const m = mergeHistRecord(prev, rec);
+          store.hist[id] = m.rec;
+          if (m.kind === "added") added++;
+          else if (m.kind === "updated") updated++;
         });
       }
       if (d10.flags && typeof d10.flags === "object") {
         Object.entries(d10.flags).forEach(([id, v]) => {
           if (v && own(byId, id) && !own(store.flags, id)) { store.flags[id] = true; addedFlags++; }
+        });
+      }
+      if (d10.notes && typeof d10.notes === "object") {
+        Object.entries(d10.notes).forEach(([id, n]) => {
+          if (!own(byId, id) || !n || typeof n !== "object") return;
+          const cur = noteOf(id);
+          const inTags = Array.isArray(n.tags) ? n.tags.filter(k => own(REASON_MAP, k)) : [];
+          const inMemo = String(n.memo || "");
+          const mergedTags = [...new Set(cur.tags.concat(inTags))];
+          const mergedMemo = cur.memo.trim() ? cur.memo : inMemo;
+          if (mergedTags.length !== cur.tags.length || mergedMemo !== cur.memo) {
+            setNote(id, mergedTags, mergedMemo);
+            mergedNotes++;
+          }
         });
       }
       if (Array.isArray(d10.exams) && d10.exams.length) {
@@ -270,14 +442,13 @@ function mergeLegacyProgress(isAuto = false) {
     if (bk && typeof bk === "object" && bk.r && typeof bk.r === "object") {
       Object.entries(bk.r).forEach(([id, rec]) => {
         if (!own(byId, id) || !rec || typeof rec !== "object") return;
+        const ans = Array.isArray(rec.ans) ? rec.ans.slice() : undefined;
+        const synth = { n: 1, ok: rec.ok ? 1 : 0, last: !!rec.ok, t: rec.t || Date.now(), first: !!rec.ok, firstAns: ans, lastAns: ans };
         const prev = own(store.hist, id) ? store.hist[id] : null;
-        if (!prev) {
-          store.hist[id] = { n: 1, ok: rec.ok ? 1 : 0, last: !!rec.ok, t: rec.t || Date.now() };
-          added++;
-        } else if ((rec.t || 0) > (prev.t || 0)) {
-          store.hist[id] = { n: (prev.n || 0) + 1, ok: (prev.ok || 0) + (rec.ok ? 1 : 0), last: !!rec.ok, t: rec.t };
-          updated++;
-        }
+        const m = mergeHistRecord(prev, synth);
+        store.hist[id] = m.rec;
+        if (m.kind === "added") added++;
+        else if (m.kind === "updated") updated++;
       });
     }
   } catch (e) {}
@@ -287,7 +458,7 @@ function mergeLegacyProgress(isAuto = false) {
     const ngCount = Object.values(store.hist).filter(x => x && !x.last).length;
     migrationMsg = `これまでの学習履歴（${added}問の解答・要復習${ngCount}問・印${addedFlags}件）を v1.1（全39スキル体系）へ自動で引き継ぎました。旧版 v1.0 側の記録もそのまま残っています。`;
   } else if (!isAuto) {
-    migrationMsg = `再同期完了：新規 ${added}問・更新 ${updated}問・印 ${addedFlags}件を取り込みました。`;
+    migrationMsg = `再同期完了：新規 ${added}問・更新 ${updated}問・印 ${addedFlags}件・理由メモ ${mergedNotes}件を取り込みました。`;
   }
 }
 
@@ -297,33 +468,73 @@ function pool(flt = store.flt) {
   return Q;
 }
 function statOf(ids) {
-  let done = 0, ok = 0;
-  ids.forEach(id => { const h = own(store.hist, id) ? store.hist[id] : null; if (h) { done++; if (h.last) ok++; } });
-  return { n: ids.length, done, ok, ng: done - ok };
+  let done = 0, ok = 0, firstOk = 0, everNg = 0, overcome = 0, regressed = 0, shaky = 0, solid = 0;
+  ids.forEach(id => {
+    const h = own(store.hist, id) ? store.hist[id] : null;
+    if (!h || !h.n) return;
+    done++;
+    const fi = firstInfo(h).val;
+    if (fi) firstOk++; else everNg++;
+    if (h.last) ok++;
+    const lc = lifecycleOf(id);
+    if (lc === "overcome") overcome++;
+    else if (lc === "regressed") regressed++;
+    else if (lc === "shaky") shaky++;
+    else if (lc === "solid") solid++;
+  });
+  return { n: ids.length, done, ok, ng: done - ok, firstOk, everNg, overcome, regressed, shaky, solid };
 }
+function weightedStats(qs = Q) {
+  let wSum = 0, curNum = 0, firstNum = 0;
+  Object.entries(DOM).forEach(([d, m]) => {
+    const s = statOf(qs.filter(q => q.domain === d).map(q => q.id));
+    if (!s.done) return;
+    wSum += m.w;
+    curNum += m.w * (s.ok / s.done);
+    firstNum += m.w * (s.firstOk / s.done);
+  });
+  return wSum ? { current: Math.round(curNum / wSum * 100), first: Math.round(firstNum / wSum * 100) } : null;
+}
+
 function getPerm(q) {
   const keys = Object.keys(q.options || {});
-  if (!store.shuf || !sess) return keys.map((origL, i) => ({ dispL: LETTERS[i], origL, text: q.options[origL] }));
+  if (!store.shuf || !sess || sess.mode === "inspect") return keys.map((origL, i) => ({ dispL: LETTERS[i], origL, text: q.options[origL] }));
   sess.perms = sess.perms || {};
   if (!own(sess.perms, q.id)) sess.perms[q.id] = shuffle(keys);
   return sess.perms[q.id].map((origL, i) => ({ dispL: LETTERS[i], origL, text: q.options[origL] }));
 }
 
+function inspectIdsWrongFirst(ids = Q.map(q => q.id)) {
+  const wrong = ids.filter(id => own(store.hist, id) && !store.hist[id].last);
+  if (wrong.length) return { ids: wrong, label: `誤答の閲覧専用（${wrong.length}問）` };
+  const ever = ids.filter(id => { const h = own(store.hist, id) ? store.hist[id] : null; return h && h.n && !firstInfo(h).val; });
+  if (ever.length) return { ids: ever, label: `過去誤答の閲覧専用（${ever.length}問）` };
+  const done = ids.filter(id => own(store.hist, id) && store.hist[id].n);
+  return { ids: done, label: `解答済みの閲覧専用（${done.length}問）` };
+}
+
 function home() {
-  stopTimer(); sess = null;
+  stopTimer(); sess = null; viewMode = "home";
   const P = pool();
   const all = statOf(P.map(q => q.id));
   const v11Pool = Q.filter(q => q.isV11);
   const weakIds = Q.filter(q => (own(store.hist, q.id) && !store.hist[q.id].last) || own(store.flags, q.id)).map(q => q.id);
-  const wrongCount = Q.filter(q => own(store.hist, q.id) && !store.hist[q.id].last).length;
+  const wrongIdsAll = Q.filter(q => own(store.hist, q.id) && !store.hist[q.id].last).map(q => q.id);
+  const everNgIdsAll = Q.filter(q => { const h = own(store.hist, q.id) ? store.hist[q.id] : null; return h && h.n && !firstInfo(h).val; }).map(q => q.id);
+  const noteCnt = Q.filter(q => { const n = noteOf(q.id); return n.tags.length || n.memo.trim(); }).length;
   const v11Exams = store.exams.filter(e => e.ver !== "v1.0");
   const lastExam = v11Exams.length ? v11Exams[v11Exams.length - 1] : (store.exams.length ? store.exams[store.exams.length - 1] : null);
+  const wEst = weightedStats(P);
+  const firstPct = all.done ? pct(all.firstOk, all.done) : null;
+  const currPct = all.done ? pct(all.ok, all.done) : null;
+  const deltaPt = all.done ? currPct - firstPct : 0;
+  const roPack = inspectIdsWrongFirst();
 
   let h = `
   <header class="top">
     <div><p class="eyebrow">CLAUDE CERTIFIED ARCHITECT – PROFESSIONAL ・ EXAM GUIDE v1.1</p>
     <h1>CCAR-P v1.1 問題演習</h1>
-    <p class="sub">Exam Guide v1.1 第5章の全39スキルに沿った練習問題 ${Q.length}問（70問模試・シャッフル対応）</p></div>
+    <p class="sub">Exam Guide v1.1 第5章の全39スキルに沿った練習問題 ${Q.length}問（70問模試・誤答分析対応）</p></div>
     <nav class="toplinks"><a href="${PORTAL}">v1.1 ポータル</a><a href="${DECK}">スライド58枚</a><a class="adv" href="${CASES_URL}">実践編 74問</a></nav>
   </header>
   ${migrationMsg ? `<div class="mig-banner" role="status"><span>✓ ${esc(migrationMsg)}</span><button data-act="dismissMig">閉じる</button></div>` : ""}
@@ -336,18 +547,23 @@ function home() {
     </div>
     <label class="toggle"><input type="checkbox" id="shufTgl" ${store.shuf ? "checked" : ""}> 選択肢シャッフル（位置暗記防止）</label>
   </div>
-  <p class="note">個人学習用の非公式練習問題（Anthropic 非提携）です。v1.1では基礎200問の品質補正＋問題バンク79問＋v1.1難関30問の計309問を39スキルへ再配置しています。進捗はこのブラウザにだけ保存されます。</p>
-  <section class="strip" aria-label="全体の進み具合">
-    <div><span class="k">解いた問題（表示内）</span><span class="v">${all.done}<small> / ${all.n}</small></span></div>
-    <div><span class="k">直近の正答率</span><span class="v">${all.done ? pct(all.ok, all.done) + "<small>%</small>" : "—"}</span></div>
-    <div><span class="k">間違えたまま</span><span class="v">${wrongCount}<small> 問</small></span></div>
-    <div><span class="k">直近の模擬試験</span><span class="v">${lastExam ? lastExam.score + "<small>%</small>" : "—"}</span></div>
+  <p class="note">個人学習用の非公式練習問題（Anthropic 非提携）です。進捗・選択履歴・誤答理由メモはこのブラウザにだけ保存されます（既存の履歴も保持されます）。</p>
+  <section class="strip" aria-label="全体の進み具合と初回・復習後の分離">
+    <div><span class="k">解いた問題（表示内）</span><span class="v">${all.done}<small> / ${all.n}</small></span><span class="s">カバー率 ${pct(all.done, all.n)}%</span></div>
+    <div><span class="k">初回正答率（実力値）</span><span class="v">${firstPct !== null ? firstPct + "<small>%</small>" : "—"}</span><span class="s">${all.done ? `初回正解 ${all.firstOk}/${all.done}問` : "未着手"}</span></div>
+    <div><span class="k">復習後の正答率（直近）</span><span class="v">${currPct !== null ? currPct + "<small>%</small>" : "—"}</span><span class="s">${all.done ? `初回比 ${deltaPt >= 0 ? "+" + deltaPt : deltaPt}pt・克服 ${all.overcome}問` : "未着手"}</span></div>
+    <div><span class="k">誤答・要確認</span><span class="v">${wrongIdsAll.length}<small> 問</small></span><span class="s">過去誤答計 ${everNgIdsAll.length}・メモ ${noteCnt}</span></div>
+    <div><span class="k">${lastExam ? "直近の模擬試験" : "配点加重推定"}</span><span class="v">${lastExam ? lastExam.score + "<small>%</small>" : (wEst ? wEst.current + "<small>%</small>" : "—")}</span><span class="s">${wEst ? `初回推定 ${wEst.first}% → 現在 ${wEst.current}%` : "未解答"}</span></div>
   </section>
   <section class="modes">
     <button class="mode primary" data-act="exam"><b>v1.1 模擬試験 70問・120分</b><span>新配点どおりに抽出（1問1分43秒ペース）</span></button>
     <button class="mode v11m" data-act="v11"><b>v1.1 新論点・難関（${v11Pool.length}問）</b><span>配置先・冪等性・Judge・6権限モードを集中演習</span></button>
-    <button class="mode" data-act="weak"><b>苦手を復習（${weakIds.length}問）</b><span>間違えた問題と、印をつけた問題</span></button>
+    <button class="mode" data-act="weak"><b>苦手を解き直す（${weakIds.length}問）</b><span>間違えた問題・印つき（履歴更新あり）</span></button>
     <button class="mode" data-act="random"><b>ランダムに20問</b><span>未回答の問題を優先して出題</span></button>
+  </section>
+  <section class="ana-bar">
+    <button class="ana-cta" data-act="analysis"><div><b>📊 誤答・認知傾向の分析ダッシュボード</b><span>選択と正解の対比一覧・初回vs復習後・誤答理由集計・AI分析用JSON出力</span></div><span class="go">分析を開く →</span></button>
+    <button class="ana-cta ro" data-act="inspectWrong"><div><b>👁️ 誤答を履歴変更なしで閲覧（${roPack.ids.length}問）</b><span>正答率や回数を変えずに選択履歴・解説・誤答理由を確認／記録</span></div><span class="go">閲覧のみ →</span></button>
   </section>
   <section style="display:flex;flex-direction:column;gap:12px">
     <div class="sec-h"><h2>領域ごとに練習（v1.1 配点順）</h2><span class="hint">選択中の対象（${P.length}問）から出題</span></div>
@@ -358,28 +574,30 @@ function home() {
       <div class="row1"><span class="name">${m.ch} ${esc(d)}</span><span class="w">配点 ${m.w}%（模試${m.exam}問）</span></div>
       <p style="font-size:12.5px;color:var(--muted);margin:0">${m.jp}</p>
       <div class="bar" role="img" aria-label="正解 ${s.ok}問、不正解 ${s.ng}問、未回答 ${s.n - s.done}問"><i class="b-ok" style="width:${pct(s.ok, s.n)}%"></i><i class="b-ng" style="width:${pct(s.ng, s.n)}%"></i></div>
-      <div class="meta"><span>${s.done}/${s.n}問 解答</span><span>${s.done ? "正答率 " + pct(s.ok, s.done) + "%" : "未着手"}</span></div>
-      <div class="btns"><button class="chip-btn" data-act="dom" data-d="${esc(d)}" data-f="all">全問</button><button class="chip-btn" data-act="dom" data-d="${esc(d)}" data-f="new">未回答</button><button class="chip-btn" data-act="dom" data-d="${esc(d)}" data-f="ng">間違い</button><a class="chip-btn slide-link" href="${slideUrl(DOM_SLIDE[m.code])}">スライド</a></div>
+      <div class="meta"><span>${s.done}/${s.n}問 解答</span><span>${s.done ? `初回 ${pct(s.firstOk, s.done)}% → 直近 ${pct(s.ok, s.done)}%` : "未着手"}</span></div>
+      <div class="btns"><button class="chip-btn" data-act="dom" data-d="${esc(d)}" data-f="all">全問</button><button class="chip-btn" data-act="dom" data-d="${esc(d)}" data-f="new">未回答</button><button class="chip-btn" data-act="dom" data-d="${esc(d)}" data-f="ng">間違い</button>${s.done ? `<button class="chip-btn ro" data-act="inspectDom" data-d="${esc(d)}">👁️閲覧</button>` : ""}<a class="chip-btn slide-link" href="${slideUrl(DOM_SLIDE[m.code])}">スライド</a></div>
     </div>`;
   });
   h += `</div></section>
   <section style="display:flex;flex-direction:column;gap:12px">
-    <div class="sec-h"><h2>全39スキルごとの成績</h2><span class="hint">「説明できる」の目安は正答率80%以上</span></div>
-    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>スキル（Exam Guide v1.1 第5章）</th><th>問題数</th><th>解答</th><th>正答率</th><th></th></tr></thead><tbody>`;
+    <div class="sec-h"><h2>全39スキルごとの成績</h2><span class="hint">「説明できる」の目安は初回80%以上（初回 → 直近）</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>スキル（Exam Guide v1.1 第5章）</th><th>問題数</th><th>解答</th><th>初回 → 直近</th><th>操作</th></tr></thead><tbody>`;
   Object.entries(DOM).forEach(([d]) => {
     const objs = [...new Set(Q.filter(q => q.domain === d).map(q => q.obj))].sort((a, b) => parseFloat(a.split(".")[1]) - parseFloat(b.split(".")[1]));
     objs.forEach(o => {
       const ids = Q.filter(q => q.obj === o).map(q => q.id); const s = statOf(ids);
       const p = s.done ? pct(s.ok, s.done) : null;
+      const fp = s.done ? pct(s.firstOk, s.done) : null;
       const cls = p === null ? "none" : p >= 80 ? "ok" : p >= 60 ? "mid" : "ng";
       const lab = p === null ? "未着手" : p >= 80 ? "到達" : p >= 60 ? "もう少し" : "要復習";
-      h += `<tr><td class="c">${o}</td><td>${esc(OBJ[o] || "")}${NEW_SKILLS.includes(o) ? '<span class="pill newtag">★v1.1</span>' : ''}</td><td class="c">${s.n}</td><td class="c">${s.done}</td><td class="c">${p === null ? "—" : p + "%"} <span class="pill ${cls}">${lab}</span></td><td><button class="chip-btn" data-act="obj" data-o="${o}">解く</button></td></tr>`;
+      h += `<tr><td class="c">${o}</td><td>${esc(OBJ[o] || "")}${NEW_SKILLS.includes(o) ? '<span class="pill newtag">★v1.1</span>' : ''}</td><td class="c">${s.n}</td><td class="c">${s.done}</td><td class="c">${p === null ? "—" : `${fp}% → ${p}%`} <span class="pill ${cls}">${lab}</span></td><td style="white-space:nowrap"><button class="chip-btn" data-act="obj" data-o="${o}">解く</button>${s.done ? ` <button class="chip-btn ro" data-act="inspectObj" data-o="${o}" title="履歴変更なしで閲覧">👁️</button>` : ""}</td></tr>`;
     });
   });
   h += `</tbody></table></div></section>
   <section class="confirm" id="resetBox">
     <button class="link" data-act="syncLegacy">旧版(v1.0)・問題バンクの履歴を再同期</button>
-    <button class="link" data-act="exportJson">進捗をJSONで保存</button>
+    <button class="link" data-act="exportJson">進捗・メモをJSON保存</button>
+    <button class="link" data-act="exportAiJson">AI分析用JSON出力</button>
     <label class="link" style="cursor:pointer">JSONから復元<input type="file" id="importJson" accept="application/json" style="display:none"></label>
     <span style="flex:1"></span>
     <button class="link" data-act="reset">v1.1の進み具合をリセット</button>
@@ -389,10 +607,19 @@ function home() {
 
 function startPractice(ids, label) {
   if (!ids.length) { flash("該当する問題がありません"); return; }
-  sess = { mode: "practice", label, ids, i: 0, sel: {}, revealed: {}, right: 0, perms: {} };
+  viewMode = "session";
+  sess = { mode: "practice", label, ids, i: 0, sel: {}, revealed: {}, conf: {}, spent: {}, qStart: Date.now(), right: 0, perms: {} };
+  renderQ(true);
+}
+function startInspect(ids, label, startIdx = 0, fromAnalysis = false) {
+  if (!ids.length) { flash("閲覧対象の問題がありません（先に1問以上解答すると閲覧できます）"); return; }
+  stopTimer();
+  viewMode = "session";
+  sess = { mode: "inspect", label, ids, i: Math.max(0, Math.min(startIdx, ids.length - 1)), hideAns: false, fromAnalysis };
   renderQ(true);
 }
 function startExam() {
+  viewMode = "session";
   let ids = [];
   Object.entries(DOM).forEach(([d, m]) => {
     const dPool = Q.filter(q => q.domain === d);
@@ -402,59 +629,136 @@ function startExam() {
     ids = ids.concat(v11Fresh.concat(otherFresh, seen).slice(0, m.exam).map(q => q.id));
   });
   ids = shuffle(ids);
-  sess = { mode: "exam", label: "v1.1 模擬試験（70問）", ids, i: 0, sel: {}, flags: {}, perms: {}, deadline: Date.now() + EXAM_MIN * 60000 };
+  sess = { mode: "exam", label: "v1.1 模擬試験（70問）", ids, i: 0, sel: {}, flags: {}, conf: {}, spent: {}, qStart: Date.now(), perms: {}, deadline: Date.now() + EXAM_MIN * 60000 };
   startTimer();
   renderQ(true);
 }
 function startTimer() { stopTimer(); timerId = setInterval(() => { const el = document.getElementById("timer"); if (!sess || sess.mode !== "exam") return stopTimer(); const left = sess.deadline - Date.now(); if (left <= 0) { finishExam(); return; } if (el) { el.textContent = fmt(left); el.classList.toggle("low", left < 600000); } }, 1000); }
 function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
 const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function commitElapsed() {
+  if (!sess || !sess.qStart || sess.mode === "inspect") return;
+  const qid = sess.ids[sess.i];
+  if (sess.mode === "practice" && sess.revealed && sess.revealed[qid]) return;
+  const dt = Math.max(0, Date.now() - sess.qStart);
+  sess.spent = sess.spent || {};
+  sess.spent[qid] = Math.min(600000, (sess.spent[qid] || 0) + dt);
+  sess.qStart = Date.now();
+}
+
+function renderNoteBox(qid) {
+  const n = noteOf(qid);
+  return `<div class="note-box" data-note-box="${esc(qid)}">
+    <div class="nh"><h4>誤答理由・認知パターンの記録</h4><span class="hint" id="noteSaved">タグやメモは自動保存（解答履歴は変更しません）</span></div>
+    <div class="note-tags">${REASON_TAGS.map(([code, label, desc]) => `<button type="button" class="rtag ${n.tags.includes(code) ? "on" : ""}" data-rtag="${code}" data-qid="${esc(qid)}" aria-pressed="${n.tags.includes(code) ? "true" : "false"}" title="${esc(desc)}">${esc(label)}</button>`).join("")}</div>
+    <textarea class="note-ta" data-note-id="${esc(qid)}" rows="2" placeholder="なぜその選択肢を選んだか・正解との決定的な違いをメモ（AI分析JSONにも出力されます）">${esc(n.memo)}</textarea>
+  </div>`;
+}
+
+function formatAttemptStrip(q) {
+  const h = own(store.hist, q.id) ? store.hist[q.id] : null;
+  if (!h || !h.n) return `<div class="hist-strip">まだ解答履歴がありません（閲覧専用）</div>`;
+  const fi = firstInfo(h);
+  const fTxt = fi.val === true ? "正解" : fi.val === false ? "不正解" : "—";
+  const fAns = Array.isArray(h.firstAns) && h.firstAns.length ? ` (${h.firstAns.join("・")})` : "";
+  const lAns = Array.isArray(h.lastAns) && h.lastAns.length ? ` (${h.lastAns.join("・")})` : "";
+  const extra = [
+    h.lastConf ? `感触: ${CONF_LABEL[h.lastConf] || h.lastConf}` : "",
+    typeof h.lastMs === "number" ? `所要: ${Math.round(h.lastMs / 1000)}秒` : "",
+    (!h.lastAns || !h.lastAns.length) ? "※選択記号は機能追加前の記録のため未保存" : ""
+  ].filter(Boolean).join(" ｜ ");
+  return `<div class="hist-strip"><span>解答 <b>${h.n}回</b>（正解 ${h.ok}回）</span><span>初回: <b>${fTxt}${fAns}${!fi.exact ? " 推定" : ""}</b></span><span>直近: <b>${h.last ? "正解" : "不正解"}${lAns}</b></span>${extra ? `<span>${esc(extra)}</span>` : ""}</div>`;
+}
 
 function renderQ(scrollTop = false) {
   const q = byId[sess.ids[sess.i]]; const m = DOM[q.domain] || {};
-  const perm = getPerm(q);
-  const chosenOrig = sess.sel[q.id] || [];
-  const revealed = sess.mode === "practice" && sess.revealed[q.id];
+  const isInspect = sess.mode === "inspect";
   const isExam = sess.mode === "exam";
+  const perm = getPerm(q);
+  const hRec = own(store.hist, q.id) ? store.hist[q.id] : null;
+  const chosenOrig = isInspect ? (sess.hideAns ? [] : (hRec && Array.isArray(hRec.lastAns) ? hRec.lastAns : [])) : (sess.sel[q.id] || []);
+  const firstOrig = isInspect && !sess.hideAns && hRec && Array.isArray(hRec.firstAns) ? hRec.firstAns : [];
+  const revealed = isInspect ? !sess.hideAns : (sess.mode === "practice" && sess.revealed[q.id]);
   const total = sess.ids.length;
   const dispAns = perm.filter(p => q.answer.includes(p.origL)).map(p => p.dispL);
+  if (!isInspect && !revealed) sess.qStart = Date.now();
 
-  let h = `<div class="qbar"><div class="left"><button class="link" data-act="${isExam ? "quitExam" : "home"}">← ${isExam ? "中断する" : "ホームへ"}</button><span class="num" style="font-weight:700">${sess.i + 1} / ${total}</span><span style="font-size:13px;color:var(--muted)">${esc(sess.label)}</span></div>`;
+  let h = `<div class="qbar"><div class="left"><button class="link" data-act="${isExam ? "quitExam" : isInspect ? "exitInspect" : "home"}">← ${isExam ? "中断する" : isInspect ? (sess.fromAnalysis ? "分析へ戻る" : "ホームへ") : "ホームへ"}</button><span class="num" style="font-weight:700">${sess.i + 1} / ${total}</span><span style="font-size:13px;color:var(--muted)">${esc(sess.label)}</span></div>`;
   if (isExam) h += `<span class="timer" id="timer" aria-live="off">${fmt(sess.deadline - Date.now())}</span>`;
+  else if (isInspect) h += `<span class="pill warn">閲覧専用（履歴変更なし）</span>`;
   else h += `<span class="num" style="font-size:13px;color:var(--muted)">このセットの正解 ${sess.right} 問</span>`;
-  h += `</div><div class="progress"><i style="width:${pct(sess.i + 1, total)}%"></i></div>
+  h += `</div>`;
+  if (isInspect) {
+    h += `<div class="inspect-banner"><span>👁️ 解答回数・正答率を一切変更せずに問題・選択履歴・解説を確認しています（誤答理由の記録のみ保存可）</span><button type="button" data-act="togglePeek">${sess.hideAns ? "正解・選択履歴・解説を表示" : "解説を隠して頭で考える"}</button></div>`;
+  }
+  h += `<div class="progress"><i style="width:${pct(sess.i + 1, total)}%"></i></div>
   <div id="qcard" class="card" style="--dc:${dcol(q.domain)}">
     <div class="qmeta"><span class="tag">${m.ch || ""} ${esc(q.domain)}</span><span class="num">スキル ${esc(q.obj)} ${esc(OBJ[q.obj] || "")}</span><span class="num">${esc(q.id)}</span>${q.isV11 ? '<span class="pill newtag">v1.1新論点/難関</span>' : ''}</div>
-    <p class="stem" id="qstem">${esc(q.stem)}</p>
-    <p class="sel" id="qsel">${q.select > 1 ? `${q.select}つ選んでください` : "1つ選んでください"}${store.shuf ? "（選択肢シャッフル中）" : ""}</p>
+    ${isInspect && !sess.hideAns ? formatAttemptStrip(q) : ""}
+    <p class="stem" id="qstem">${rich(q.stem)}</p>
+    <p class="sel" id="qsel">${q.select > 1 ? `${q.select}つ選んでください` : "1つ選んでください"}${!isInspect && store.shuf ? "（選択肢シャッフル中）" : ""}</p>
     <div class="opts" id="optsBox" role="${q.select > 1 ? "group" : "radiogroup"}" aria-labelledby="qstem">`;
   perm.forEach(({ dispL, origL, text }) => {
-    let cls = "opt" + (chosenOrig.includes(origL) ? " on" : "");
-    if (revealed) { cls += " locked"; if (q.answer.includes(origL)) cls += " right"; else if (chosenOrig.includes(origL)) cls += " wrong"; }
-    const why = revealed && q.why_not && own(q.why_not, origL) ? `<span class="why">${esc(q.why_not[origL])}</span>` : "";
-    h += `<label class="${cls}" data-orig="${origL}"><input type="${q.select > 1 ? "checkbox" : "radio"}" name="opt" value="${origL}" ${chosenOrig.includes(origL) ? "checked" : ""} ${revealed ? "disabled" : ""}><span class="L">${dispL}</span><span class="T">${esc(text)}</span>${why}</label>`;
+    const isChosen = chosenOrig.includes(origL);
+    const isFirst = firstOrig.includes(origL);
+    const isRight = q.answer.includes(origL);
+    let cls = "opt" + (isChosen && !revealed ? " on" : "");
+    if (revealed) { cls += " locked"; if (isRight) cls += " right"; else if (isChosen) cls += " wrong"; }
+    let badges = "";
+    if (revealed) {
+      const b = [];
+      if (isRight) b.push(`<span class="pill ok">正解</span>`);
+      if (isChosen) b.push(`<span class="pill ${isRight ? "ok" : "ng"}">${isInspect ? "直近の選択" : "あなたの選択"}</span>`);
+      if (isInspect && isFirst && !same(firstOrig, chosenOrig)) b.push(`<span class="pill mid">初回の選択</span>`);
+      if (b.length) badges = `<span class="opt-badges">${b.join("")}</span>`;
+    }
+    const why = revealed && q.why_not && own(q.why_not, origL) ? `<span class="why">${rich(q.why_not[origL])}</span>` : "";
+    h += `<label class="${cls}" data-orig="${origL}"><input type="${q.select > 1 ? "checkbox" : "radio"}" name="opt" value="${origL}" ${isChosen ? "checked" : ""} ${(revealed || isInspect) ? "disabled" : ""}><span class="L">${dispL}</span><span class="T">${rich(text)}${badges}</span>${why}</label>`;
   });
   h += `</div>`;
+  if (!isInspect) {
+    const curConf = revealed ? (hRec && hRec.lastConf) : (sess.conf && sess.conf[q.id]);
+    h += `<div class="conf-row"><span>感触（任意）：</span>${Object.entries(CONF_LABEL).map(([ck, cl]) => `<button type="button" class="conf-btn ${curConf === ck ? "on" : ""}" data-conf="${ck}">${cl}</button>`).join("")}</div>`;
+  }
   if (revealed) {
-    const ok = same(chosenOrig, q.answer);
-    h += `<div class="verdict ${ok ? "ok" : "ng"}" role="status"><h3>${ok ? "正解" : "不正解"}　正解は ${dispAns.join("・")}${store.shuf ? `（元記号 ${q.answer.join("・")}）` : ""}</h3><p>${esc(q.explanation)}</p>${q.source ? `<p class="src">出典の目安：${esc(q.source)}</p>` : ""}${OBJ_SLIDE[q.obj] ? `<a class="slide-cta" href="${slideUrl(OBJ_SLIDE[q.obj])}">この論点をスライドで復習する（p.${OBJ_SLIDE[q.obj]}）→</a>` : ""}</div>`;
+    const ok = isInspect ? !!(hRec && hRec.last) : same(chosenOrig, q.answer);
+    const title = isInspect
+      ? `正解：${dispAns.join("・")}${hRec && hRec.lastAns && hRec.lastAns.length ? `（直近の選択：${hRec.lastAns.join("・")} → ${ok ? "正解" : "不正解"}）` : ""}`
+      : `${ok ? "正解" : "不正解"}　正解は ${dispAns.join("・")}${store.shuf ? `（元記号 ${q.answer.join("・")}）` : ""}`;
+    h += `<div class="verdict ${isInspect ? "ro" : (ok ? "ok" : "ng")}" role="status"><h3>${title}</h3><p>${rich(q.explanation)}</p>${q.source ? `<p class="src">出典の目安：${esc(q.source)}</p>` : ""}${OBJ_SLIDE[q.obj] ? `<a class="slide-cta" href="${slideUrl(OBJ_SLIDE[q.obj])}">この論点をスライドで復習する（p.${OBJ_SLIDE[q.obj]}）→</a>` : ""}</div>`;
+    h += renderNoteBox(q.id);
   }
   const flagged = isExam ? sess.flags[q.id] : own(store.flags, q.id);
   h += `<div class="actions"><div class="grp">`;
-  if (isExam) h += `<button class="btn" data-act="prev" ${sess.i === 0 ? "disabled" : ""}>前へ</button>`;
+  if (isExam || isInspect) h += `<button class="btn" data-act="prev" ${sess.i === 0 ? "disabled" : ""}>前へ</button>`;
   h += `<button class="btn flag ${flagged ? "on" : ""}" data-act="flag" aria-pressed="${flagged ? "true" : "false"}">${flagged ? "印をつけた" : "あとで見直す"}</button></div><div class="grp">`;
   if (isExam) {
     h += sess.i < total - 1 ? `<button class="btn main" data-act="next">次へ</button>` : `<button class="btn main" data-act="askFinish">採点する</button>`;
+  } else if (isInspect) {
+    h += sess.i < total - 1 ? `<button class="btn main" data-act="next">次の問題 →</button>` : `<button class="btn main" data-act="${sess.fromAnalysis ? "exitInspect" : "home"}">${sess.fromAnalysis ? "分析へ戻る" : "ホームへ戻る"}</button>`;
   } else if (!revealed) {
     h += `<button class="btn main" id="chkBtn" data-act="check" ${chosenOrig.length !== q.select ? "disabled" : ""}>答え合わせ</button>`;
   } else {
     h += sess.i < total - 1 ? `<button class="btn main" data-act="next">次の問題</button>` : `<button class="btn main" data-act="done">結果を見る</button>`;
   }
-  h += `</div></div><p class="kbd">キーボード：A〜F で選択、Enter で${isExam ? "次へ" : "答え合わせ／次へ"}</p></div>`;
-  if (isExam) {
-    h += `<section class="card"><div class="sec-h"><h2 style="font-size:15px">問題一覧</h2><span class="hint">灰色＝解答済み、下線＝印あり</span></div><div class="navgrid">`;
-    sess.ids.forEach((id, k) => { const c = []; if ((sess.sel[id] || []).length) c.push("ans"); if (k === sess.i) c.push("cur"); if (sess.flags[id]) c.push("flg"); h += `<button class="${c.join(" ")}" data-act="go" data-k="${k}" aria-label="${k + 1}問目">${k + 1}</button>`; });
-    h += `</div><div class="confirm" id="finishBox"></div></section>`;
+  h += `</div></div><p class="kbd">${isInspect ? "キーボード：← / → で前後移動（入力欄以外）" : `キーボード：A〜F で選択、Enter で${isExam ? "次へ" : "答え合わせ／次へ"}`}</p></div>`;
+  if (isExam || (isInspect && total > 1)) {
+    h += `<section class="card"><div class="sec-h"><h2 style="font-size:15px">問題一覧</h2><span class="hint">${isInspect ? "赤＝誤答中 / 緑＝正解中 / 下線＝理由メモあり" : "灰色＝解答済み、下線＝印あり"}</span></div><div class="navgrid">`;
+    sess.ids.forEach((id, k) => {
+      const c = [];
+      if (isExam && (sess.sel[id] || []).length) c.push("ans");
+      if (isInspect) {
+        const hh = own(store.hist, id) ? store.hist[id] : null;
+        if (hh && !hh.last) c.push("ngc");
+        else if (hh && hh.last) c.push("okc");
+        const n = noteOf(id); if (n.tags.length || n.memo.trim()) c.push("hasnote");
+      }
+      if (k === sess.i) c.push("cur");
+      if ((isExam ? sess.flags[id] : own(store.flags, id))) c.push("flg");
+      h += `<button class="${c.join(" ")}" data-act="go" data-k="${k}" aria-label="${k + 1}問目">${k + 1}</button>`;
+    });
+    if (isExam) h += `</div><div class="confirm" id="finishBox">`;
+    h += `</div></section>`;
   }
   app.innerHTML = h;
   if (scrollTop) window.scrollTo({ top: 0 });
@@ -479,6 +783,7 @@ function updateChoiceUI(q) {
 
 function choose(origL) {
   const q = byId[sess.ids[sess.i]];
+  if (sess.mode === "inspect") return;
   if (sess.mode === "practice" && sess.revealed[q.id]) return;
   let cur = sess.sel[q.id] || [];
   if (q.select === 1) cur = [origL];
@@ -486,17 +791,40 @@ function choose(origL) {
   sess.sel[q.id] = cur;
   updateChoiceUI(q);
 }
-function record(q, ok) {
-  const h = own(store.hist, q.id) ? store.hist[q.id] : { n: 0, ok: 0 };
-  h.n++; if (ok) h.ok++; h.last = ok; h.t = Date.now();
-  store.hist[q.id] = h; save();
+
+function record(q, ok, chosenOrig = [], meta = {}) {
+  const prev = own(store.hist, q.id) ? store.hist[q.id] : null;
+  const h = prev ? Object.assign({}, prev) : { n: 0, ok: 0 };
+  const hadPrev = (h.n || 0) > 0;
+  if (!hadPrev) {
+    h.first = !!ok;
+    if (chosenOrig.length) h.firstAns = chosenOrig.slice();
+  } else if (typeof h.first !== "boolean") {
+    h.first = !!firstInfo(h).val;
+  }
+  h.n = (h.n || 0) + 1;
+  if (ok) h.ok = (h.ok || 0) + 1;
+  h.last = !!ok;
+  h.t = Date.now();
+  if (chosenOrig.length) h.lastAns = chosenOrig.slice();
+  if (meta.conf) h.lastConf = meta.conf;
+  const ms = typeof meta.ms === "number" && meta.ms >= 0 ? Math.min(600000, Math.round(meta.ms)) : null;
+  if (ms !== null) h.lastMs = ms;
+  const logs = Array.isArray(h.logs) ? h.logs.slice(-14) : [];
+  logs.push({ t: h.t, ans: chosenOrig.slice(), ok: !!ok, mode: meta.mode || "practice", ms, conf: meta.conf || null });
+  h.logs = logs;
+  store.hist[q.id] = h;
+  save();
 }
+
 function check() {
   const q = byId[sess.ids[sess.i]]; const c = sess.sel[q.id] || [];
   if (c.length !== q.select) return;
+  commitElapsed();
   sess.revealed[q.id] = true;
   const ok = same(c, q.answer); if (ok) sess.right++;
-  record(q, ok); renderQ(false);
+  record(q, ok, c, { mode: "practice", conf: (sess.conf && sess.conf[q.id]) || null, ms: (sess.spent && sess.spent[q.id]) ?? null });
+  renderQ(false);
 }
 
 function askFinish() {
@@ -506,14 +834,14 @@ function askFinish() {
   box.scrollIntoView({ block: "nearest" });
 }
 function finishExam() {
-  stopTimer();
+  stopTimer(); commitElapsed();
   const per = {}; let ok = 0;
   sess.ids.forEach(id => {
     const q = byId[id];
     const sel = sess.sel[id] || [];
     const r = sel.length === q.select && same(sel, q.answer);
     if (r) ok++;
-    if (sel.length > 0) record(q, r); // 未解答は苦手を汚染しない
+    if (sel.length > 0) record(q, r, sel, { mode: "exam", conf: (sess.conf && sess.conf[id]) || null, ms: (sess.spent && sess.spent[id]) ?? null });
     per[q.domain] = per[q.domain] || { n: 0, ok: 0 }; per[q.domain].n++; if (r) per[q.domain].ok++;
   });
   const score = pct(ok, sess.ids.length);
@@ -523,13 +851,13 @@ function finishExam() {
 }
 function result() {
   const r = sess.result; const isExam = sess.mode === "exam";
-  let h = `<div class="qbar"><button class="link" data-act="home">← ホームへ</button></div>
+  let h = `<div class="qbar"><button class="link" data-act="home">← ホームへ</button><button class="link" data-act="analysis">📊 誤答・認知分析を見る</button></div>
   <section class="card"><p class="eyebrow">${isExam ? "v1.1 模擬試験の結果" : "練習の結果"}</p>
   <div class="score"><div><p class="big">${r.score}<span style="font-size:24px">%</span></p><p class="lbl">${r.ok} / ${sess.ids.length} 問正解${isExam ? `　所要 ${fmt(r.used)}` : ""}</p></div>
   <p style="flex:1;min-width:220px;font-size:13px;color:var(--muted)">本番の合格ラインは換算スコア720（70問中採点60問・正答率とは別物）です。この正答率は領域ごとの弱点発見に使ってください。</p></div>
   <div class="dbars">`;
   Object.keys(DOM).forEach(d => { const p = r.per[d]; if (!p) return; h += `<div class="dbar" style="--dc:${dcol(d)}"><span>${DOM[d].ch} ${esc(d)}</span><div class="bar"><i style="width:${pct(p.ok, p.n)}%"></i></div><span class="num">${p.ok}/${p.n}</span></div>`; });
-  h += `</div></section><section style="display:flex;flex-direction:column;gap:10px"><div class="sec-h"><h2>問題ごとの見直し</h2><span class="hint">押すと解説つきで開きます</span></div><div class="rlist">`;
+  h += `</div></section><section style="display:flex;flex-direction:column;gap:10px"><div class="sec-h"><h2>問題ごとの見直し</h2><span class="hint">押すと選択履歴・解説・誤答理由メモを開きます（履歴は変わりません）</span></div><div class="rlist">`;
   sess.ids.forEach((id, k) => { const q = byId[id]; const okk = same(sess.sel[id] || [], q.answer); h += `<button class="ritem" data-act="review" data-k="${k}"><span class="num">${k + 1}. ${esc(q.id)}</span><span class="s">${esc(q.stem)}</span><span class="pill ${okk ? "ok" : "ng"}">${okk ? "正解" : "不正解"}</span></button>`; });
   h += `</div></section>`;
   app.innerHTML = h; window.scrollTo({ top: 0 });
@@ -540,10 +868,349 @@ function review(k) {
   sess.right = sess.result.ok; sess.reviewing = true;
   renderQ(true);
 }
-function flash(msg) { const n = document.createElement("p"); n.className = "note"; n.textContent = msg; app.prepend(n); setTimeout(() => n.remove(), 3000); }
+function flash(msg) { const n = document.createElement("p"); n.className = "note"; n.textContent = msg; app.prepend(n); setTimeout(() => n.remove(), 3200); }
+
+/* ---------------- Analytics & AI Export ---------------- */
+function computeAnalytics() {
+  const allIds = Q.map(q => q.id);
+  const all = statOf(allIds);
+  const answered = Q.filter(q => own(store.hist, q.id) && store.hist[q.id].n);
+  const singleQs = answered.filter(q => q.select === 1);
+  const multiQs = answered.filter(q => q.select > 1);
+  const singleStat = statOf(singleQs.map(q => q.id));
+  const multiStat = statOf(multiQs.map(q => q.id));
+  const timedOk = [], timedNg = [];
+  let rushWrong = 0, slowWrong = 0;
+  answered.forEach(q => {
+    const h = store.hist[q.id];
+    if (typeof h.lastMs !== "number") return;
+    const sec = h.lastMs / 1000;
+    if (h.last) timedOk.push(sec);
+    else { timedNg.push(sec); if (sec < 20) rushWrong++; if (sec >= 90) slowWrong++; }
+  });
+  const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+
+  const reasonCounts = Object.fromEntries(REASON_TAGS.map(r => [r[0], 0]));
+  let taggedQ = 0, untaggedNg = 0;
+  answered.forEach(q => {
+    const n = noteOf(q.id);
+    if (n.tags.length) { taggedQ++; n.tags.forEach(t => { if (own(reasonCounts, t)) reasonCounts[t]++; }); }
+    else if (!firstInfo(store.hist[q.id]).val || !store.hist[q.id].last) untaggedNg++;
+  });
+
+  const byDomain = Object.entries(DOM).map(([d, m]) => {
+    const s = statOf(Q.filter(q => q.domain === d).map(q => q.id));
+    return { domain: d, ch: m.ch, weightPct: m.w, total: s.n, answered: s.done, firstCorrect: s.firstOk, currentCorrect: s.ok, firstPct: s.done ? pct(s.firstOk, s.done) : null, currentPct: s.done ? pct(s.ok, s.done) : null, wrong: s.ng, overcome: s.overcome, regressed: s.regressed, shaky: s.shaky };
+  });
+
+  const skillMap = new Map();
+  Q.forEach(q => { if (!skillMap.has(q.obj)) skillMap.set(q.obj, { obj: q.obj, domain: q.domain, ids: [] }); skillMap.get(q.obj).ids.push(q.id); });
+  const weakestSkills = [];
+  skillMap.forEach(({ obj, domain, ids }) => {
+    const s = statOf(ids);
+    if (!s.done) return;
+    const m = DOM[domain] || { w: 10 };
+    const domN = Math.max(1, Q.filter(x => x.domain === domain).length);
+    const loss = s.ng + 0.6 * s.regressed + 0.4 * s.shaky + 0.35 * s.overcome;
+    if (loss <= 0) return;
+    const impact = Math.round((m.w / domN) * loss * 100) / 100;
+    weakestSkills.push({ skillId: obj, skillName: OBJ[obj] || "", domain, ch: m.ch, total: s.n, answered: s.done, firstPct: pct(s.firstOk, s.done), currentPct: pct(s.ok, s.done), wrong: s.ng, everNg: s.everNg, shaky: s.shaky, impact });
+  });
+  weakestSkills.sort((a, b) => b.impact - a.impact || b.wrong - a.wrong);
+
+  return {
+    all, wEst: weightedStats(Q), singleStat, multiStat,
+    okAvgSec: avg(timedOk), ngAvgSec: avg(timedNg), timedCount: timedOk.length + timedNg.length, rushWrong, slowWrong,
+    reasonCounts, taggedQ, untaggedNg, byDomain, weakestSkills
+  };
+}
+
+function filterAnaItems(ana) {
+  const curNg = Q.filter(q => own(store.hist, q.id) && !store.hist[q.id].last);
+  const everNg = Q.filter(q => { const h = own(store.hist, q.id) ? store.hist[q.id] : null; return h && h.n && !firstInfo(h).val; });
+  const focusExtra = Q.filter(q => {
+    const lc = lifecycleOf(q.id), n = noteOf(q.id);
+    return lc === "wrong" || lc === "regressed" || lc === "overcome" || lc === "shaky" || own(store.flags, q.id) || n.tags.length || n.memo.trim();
+  });
+  const doneAll = Q.filter(q => own(store.hist, q.id) && store.hist[q.id].n);
+  let effScope = anaFlt.scope;
+  if (effScope === "auto") effScope = curNg.length ? "ng" : (everNg.length ? "ever_ng" : "done");
+  const base = effScope === "ng" ? curNg : effScope === "ever_ng" ? everNg : effScope === "focus" ? focusExtra : doneAll;
+  const kw = anaFlt.q.trim().toLowerCase();
+  const list = base.filter(q => {
+    if (anaFlt.dom && q.domain !== anaFlt.dom) return false;
+    const n = noteOf(q.id);
+    if (anaFlt.tag === "__none" && n.tags.length) return false;
+    if (anaFlt.tag && anaFlt.tag !== "__none" && !n.tags.includes(anaFlt.tag)) return false;
+    if (kw) {
+      const hay = `${q.id} ${q.obj} ${OBJ[q.obj] || ""} ${q.stem} ${n.memo}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  return { effScope, counts: { ng: curNg.length, ever_ng: everNg.length, focus: focusExtra.length, done: doneAll.length }, list };
+}
+
+const LC_META = {
+  wrong:      ["ng",   "未克服（誤答中）"],
+  regressed:  ["ng",   "逆戻り（初回○→直近×）"],
+  overcome:   ["ok",   "復習で克服（初回×→直近○）"],
+  shaky:      ["warn", "迷い・勘で正解"],
+  solid:      ["ok",   "一発定着"],
+  unanswered: ["none", "未回答"]
+};
+
+function renderAnaListHTML(ana) {
+  const { list } = filterAnaItems(ana);
+  const idsAttr = JSON.stringify(list.map(q => q.id)).replace(/"/g, "&quot;");
+  let h = `<div class="ana-row" style="justify-content:space-between">
+    <span>該当 <b>${list.length}問</b></span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${list.length ? `<button class="chip-btn ro" data-act="inspectList" data-ids="${idsAttr}">👁️ この一覧（${list.length}問）を履歴変更なしで閲覧</button>` : ""}
+      ${list.length ? `<button class="chip-btn" data-act="practiceList" data-ids="${idsAttr}">🔁 この一覧（${list.length}問）を解き直す</button>` : ""}
+    </div>
+  </div>`;
+  if (!list.length) {
+    h += `<p class="empty">条件に一致する問題がありません（先に問題演習で解答すると、選択履歴や初回/復習後の差分が表示されます）。</p>`;
+    return h;
+  }
+  list.forEach((q, idx) => {
+    const hh = own(store.hist, q.id) ? store.hist[q.id] : { n: 0, ok: 0, last: false };
+    const fi = firstInfo(hh);
+    const lc = lifecycleOf(q.id);
+    const [lcCls, lcLab] = LC_META[lc];
+    const n = noteOf(q.id);
+    const m = DOM[q.domain] || {};
+    const lastAns = Array.isArray(hh.lastAns) ? hh.lastAns : [];
+    const firstAns = Array.isArray(hh.firstAns) ? hh.firstAns : [];
+    const hasDiffFirst = firstAns.length && (!lastAns.length || !same(firstAns, lastAns));
+    const wrongChosen = lastAns.filter(L => !q.answer.includes(L));
+    h += `<article class="ana-item" style="--dc:${dcol(q.domain)}">
+      <div class="head">
+        <span class="tag">${m.ch || ""} ${esc(q.domain)}</span>
+        <span class="num">${esc(q.id)} ・ スキル ${esc(q.obj)} ${esc(OBJ[q.obj] || "")}</span>
+        <span class="pill ${lcCls}">${lcLab}</span>
+        <span>解答 ${hh.n}回（正解 ${hh.ok}回）</span>
+        ${hh.lastConf ? `<span class="pill none">${CONF_LABEL[hh.lastConf] || hh.lastConf}</span>` : ""}
+        ${typeof hh.lastMs === "number" ? `<span class="num">${Math.round(hh.lastMs / 1000)}秒</span>` : ""}
+        <span style="flex:1"></span>
+        <button class="chip-btn ro" data-act="inspectAt" data-qid="${esc(q.id)}" data-idx="${idx}" data-ids="${idsAttr}">👁️ 解説・理由編集</button>
+      </div>
+      <p class="stem-p">${rich(q.stem)}</p>
+      <div class="cmp-box">
+        <div class="cmp-col yours ${hh.last ? "ok" : ""}">
+          <b class="hd">あなたの選択${lastAns.length ? `（直近：${lastAns.join("・")}）` : ""}</b>
+          ${lastAns.length ? lastAns.map(L => `<div><b>${L}.</b> ${rich((q.options || {})[L] || "")}</div>`).join("") : `<div class="hint">※機能追加前の解答記録のため選択記号は未保存（初回: ${fi.val ? "正解" : "不正解"}${!fi.exact ? " 推定" : ""} ／ 直近: ${hh.last ? "正解" : "不正解"}）</div>`}
+          ${hasDiffFirst ? `<div class="why-item"><b>初回選択（${firstAns.join("・")}）：</b>${firstAns.map(L => `${L}. ${rich((q.options || {})[L] || "")}`).join(" / ")}</div>` : ""}
+          ${wrongChosen.map(L => q.why_not && own(q.why_not, L) ? `<div class="why-item"><b>誤答 ${L} の罠：</b>${rich(q.why_not[L])}</div>` : "").join("")}
+        </div>
+        <div class="cmp-col right">
+          <b class="hd">正解（${q.answer.join("・")}）</b>
+          ${q.answer.map(L => `<div><b>${L}.</b> ${rich((q.options || {})[L] || "")}</div>`).join("")}
+          <div class="why-item"><b>解説：</b>${rich(q.explanation)}</div>
+        </div>
+      </div>
+      ${(n.tags.length || n.memo.trim()) ? `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${n.tags.map(t => `<span class="pill mid">${esc(REASON_MAP[t].label)}</span>`).join("")}${n.memo.trim() ? `<span style="font-size:12.5px;color:var(--muted)">📝 ${esc(n.memo)}</span>` : ""}</div>` : `<div class="hint">誤答理由：未記録（「👁️ 解説・理由編集」からタグ・メモを追加できます）</div>`}
+    </article>`;
+  });
+  return h;
+}
+
+function analysisView(preserveFocus = false) {
+  stopTimer(); sess = null; viewMode = "analysis";
+  const ana = computeAnalytics();
+  const s = ana.all;
+  const fPct = s.done ? pct(s.firstOk, s.done) : null;
+  const cPct = s.done ? pct(s.ok, s.done) : null;
+  const delta = s.done ? cPct - fPct : 0;
+  const { effScope, counts } = filterAnaItems(ana);
+  const maxTag = Math.max(1, ...Object.values(ana.reasonCounts));
+
+  let h = `<div class="qbar"><div class="left"><button class="link" data-act="home">← ホームへ戻る</button><h1 style="font-size:20px">誤答・認知傾向の分析ダッシュボード</h1></div><div class="toplinks"><button type="button" data-act="exportAiJson">📥 AI分析用JSON</button><button type="button" data-act="copyAiPrompt">📋 AI分析プロンプトコピー</button></div></div>
+  <section class="ana-grid">
+    <div class="stat-card"><span class="k">初回正答率（実力値）</span><span class="v">${fPct !== null ? fPct + "%" : "—"}</span><p class="sub">${s.done ? `${s.firstOk} / ${s.done}問（初見の理解度）` : "未解答"}</p></div>
+    <div class="stat-card"><span class="k">復習後の正答率（現在）</span><span class="v">${cPct !== null ? cPct + "%" : "—"}</span><p class="sub">${s.done ? `${s.ok} / ${s.done}問（初回比 ${delta >= 0 ? "+" + delta : delta}pt・克服 ${s.overcome}問）` : "未解答"}</p></div>
+    <div class="stat-card"><span class="k">配点加重スコア推定</span><span class="v">${ana.wEst ? `${ana.wEst.first}% → ${ana.wEst.current}%` : "—"}</span><p class="sub">7領域の配点重み付け換算（初回 → 現在）</p></div>
+    <div class="stat-card"><span class="k">形式別の正答率（単一 / 複数）</span><span class="v">${ana.singleStat.done ? pct(ana.singleStat.ok, ana.singleStat.done) + "%" : "—"} <small style="font-size:14px;color:var(--muted)">/</small> ${ana.multiStat.done ? pct(ana.multiStat.ok, ana.multiStat.done) + "%" : "—"}</span><p class="sub">単一 ${ana.singleStat.done}問（初回${pct(ana.singleStat.firstOk, ana.singleStat.done)}%）/ 複数 ${ana.multiStat.done}問（初回${pct(ana.multiStat.firstOk, ana.multiStat.done)}%）</p></div>
+    <div class="stat-card"><span class="k">解答ペース・迷いの傾向</span><span class="v">${ana.timedCount ? `${ana.okAvgSec ?? "—"}s / ${ana.ngAvgSec ?? "—"}s` : `${s.shaky}問`}</span><p class="sub">${ana.timedCount ? `正解平均 / 誤答平均（<20秒誤答 ${ana.rushWrong}・迷い正解 ${s.shaky}）` : `今後の解答で所要時間と確信度を自動計測`}</p></div>
+  </section>`;
+
+  if (s.done > 0) {
+    h += `<section class="card" style="gap:10px;padding:16px 18px">
+      <div class="sec-h"><h2 style="font-size:15px">定着ライフサイクル内訳（解答済み ${s.done}問）</h2><span class="hint">一発定着 ${s.solid} ／ 迷い・勘正解 ${s.shaky} ／ 復習で克服 ${s.overcome} ／ 逆戻り ${s.regressed} ／ 未克服 ${s.ng - s.regressed}</span></div>
+      <div class="bar" style="height:12px"><i class="b-ok" style="width:${pct(s.solid, s.done)}%" title="一発定着 ${s.solid}"></i><i class="b-sh" style="width:${pct(s.shaky, s.done)}%" title="迷い正解 ${s.shaky}"></i><i class="b-ov" style="width:${pct(s.overcome, s.done)}%" title="克服 ${s.overcome}"></i><i class="b-rg" style="width:${pct(s.regressed, s.done)}%" title="逆戻り ${s.regressed}"></i><i class="b-ng" style="width:${pct(s.ng - s.regressed, s.done)}%" title="未克服 ${s.ng - s.regressed}"></i></div>
+    </section>`;
+  }
+
+  h += `<div class="ana-split">
+    <section class="card" style="padding:16px 18px;gap:12px">
+      <div class="sec-h"><h2 style="font-size:16px">誤答理由・認知パターンの集計</h2><span class="hint">記録済 ${ana.taggedQ}問 / 理由未記録 ${ana.untaggedNg}問</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${REASON_TAGS.map(([code, label, desc]) => {
+          const cnt = ana.reasonCounts[code] || 0;
+          return `<div class="tbar"><button type="button" class="lbl" data-ana-tag="${code}" title="${esc(desc)}">${esc(label)}</button><div class="bar"><i style="width:${Math.round(cnt / maxTag * 100)}%"></i></div><span class="num">${cnt}件</span></div>`;
+        }).join("")}
+      </div>
+      <p class="hint">項目名を押すと下の一覧でその誤答理由を絞り込めます。</p>
+    </section>
+    <section class="card" style="padding:16px 18px;gap:12px">
+      <div class="sec-h"><h2 style="font-size:16px">優先対策スキル TOP 5</h2><span class="hint">試験配点 × 失点・迷いの影響度順</span></div>
+      ${ana.weakestSkills.length ? `<div style="display:flex;flex-direction:column;gap:8px">${ana.weakestSkills.slice(0, 5).map(w => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px">
+        <div><b>${esc(w.skillId)} ${esc(w.skillName)}</b><br><span class="hint">${esc(w.ch)} ${esc(w.domain)}（${w.answered}問中 初回${w.firstPct}%→現在${w.currentPct}%）</span></div>
+        <div style="display:flex;gap:6px;white-space:nowrap"><button class="chip-btn ro" data-act="inspectObj" data-o="${esc(w.skillId)}">👁️閲覧</button><button class="chip-btn" data-act="obj" data-o="${esc(w.skillId)}">解く</button></div>
+      </div>`).join("")}</div>` : `<p class="empty">失点・要復習スキルはまだありません。</p>`}
+    </section>
+  </div>
+  <section class="export-box">
+    <div class="sec-h"><h2 style="font-size:16px">AI分析用データ出力（ChatGPT / Claude 用）</h2><span class="hint">質問文・全選択肢・選択履歴・誤答の罠・誤答理由メモ・統計を構造化JSONで出力</span></div>
+    <div class="ana-row">
+      <span>出力範囲：</span>
+      <button type="button" class="chip-btn ${exportScope === "focus" ? "on" : ""}" data-exscope="focus">要分析（誤答・過去誤答・迷い・印・メモ付き ${counts.focus}問）</button>
+      <button type="button" class="chip-btn ${exportScope === "all" ? "on" : ""}" data-exscope="all">解答済みすべて（${counts.done}問）</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn" data-act="exportAiJson">📥 JSONダウンロード</button>
+      <button type="button" class="btn main" data-act="copyAiPrompt">📋 分析プロンプト＋データをコピー</button>
+    </div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div class="sec-h"><h2>過去に選択した回答と正解の一覧</h2><span class="hint">「👁️ 閲覧」は履歴や正答率を変更しません</span></div>
+    <div class="ana-flt">
+      <div class="ana-row">
+        <span>表示：</span>
+        <button type="button" class="chip-btn ${effScope === "ng" ? "on" : ""}" data-ana-scope="ng">現在の誤答（${counts.ng}）</button>
+        <button type="button" class="chip-btn ${effScope === "ever_ng" ? "on" : ""}" data-ana-scope="ever_ng">過去誤答すべて（${counts.ever_ng}）</button>
+        <button type="button" class="chip-btn ${effScope === "focus" ? "on" : ""}" data-ana-scope="focus">誤答・迷い・印・メモ（${counts.focus}）</button>
+        <button type="button" class="chip-btn ${effScope === "done" ? "on" : ""}" data-ana-scope="done">解答済みすべて（${counts.done}）</button>
+      </div>
+      <div class="ana-row">
+        <label>領域 <select id="anaDom"><option value="">すべて</option>${Object.entries(DOM).map(([d, m]) => `<option value="${esc(d)}" ${anaFlt.dom === d ? "selected" : ""}>${m.ch} ${esc(d)}</option>`).join("")}</select></label>
+        <label>誤答理由 <select id="anaTag"><option value="">すべて</option><option value="__none" ${anaFlt.tag === "__none" ? "selected" : ""}>理由未記録のみ</option>${REASON_TAGS.map(([c, l]) => `<option value="${c}" ${anaFlt.tag === c ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+        <input id="anaQ" type="search" value="${esc(anaFlt.q)}" placeholder="問題文・スキル・メモを検索..." aria-label="問題文・スキル・メモを検索" style="flex:1;min-width:180px">
+      </div>
+    </div>
+    <div id="anaResults" style="display:flex;flex-direction:column;gap:10px">${renderAnaListHTML(ana)}</div>
+  </section>`;
+  app.innerHTML = h;
+  if (preserveFocus) { const el = document.getElementById("anaQ"); if (el) el.focus(); }
+  else window.scrollTo({ top: 0 });
+}
+
+function buildAiPayload(scope = exportScope) {
+  const ana = computeAnalytics();
+  const targetQs = Q.filter(q => {
+    const h = own(store.hist, q.id) ? store.hist[q.id] : null;
+    if (!h || !h.n) return false;
+    if (scope === "all") return true;
+    const lc = lifecycleOf(q.id), n = noteOf(q.id);
+    return lc === "wrong" || lc === "regressed" || lc === "overcome" || lc === "shaky" || own(store.flags, q.id) || n.tags.length || n.memo.trim();
+  });
+  const records = targetQs.map(q => {
+    const h = store.hist[q.id];
+    const fi = firstInfo(h);
+    const n = noteOf(q.id);
+    const lastAns = Array.isArray(h.lastAns) ? h.lastAns : [];
+    const firstAns = Array.isArray(h.firstAns) ? h.firstAns : [];
+    const whySel = {};
+    lastAns.forEach(L => { if (q.why_not && own(q.why_not, L)) whySel[L] = q.why_not[L]; });
+    return {
+      id: q.id,
+      domain: q.domain,
+      skillId: q.obj,
+      skillName: OBJ[q.obj] || "",
+      selectCount: q.select,
+      isV11Topic: !!q.isV11,
+      stem: q.stem,
+      options: q.options,
+      correctAnswer: q.answer,
+      correctOptionTexts: q.answer.map(L => (q.options || {})[L] || ""),
+      attempts: {
+        count: h.n,
+        correctCount: h.ok,
+        firstCorrect: fi.val,
+        firstExact: fi.exact,
+        currentCorrect: !!h.last,
+        lifecycle: lifecycleOf(q.id),
+        firstSelected: firstAns,
+        firstSelectedTexts: firstAns.map(L => (q.options || {})[L] || ""),
+        lastSelected: lastAns,
+        lastSelectedTexts: lastAns.map(L => (q.options || {})[L] || ""),
+        lastConfidence: h.lastConf || null,
+        lastTimeSec: typeof h.lastMs === "number" ? Math.round(h.lastMs / 1000) : null,
+        logs: Array.isArray(h.logs) ? h.logs : []
+      },
+      selectedDistractorWhyNot: whySel,
+      explanation: q.explanation,
+      errorReasonTags: n.tags.map(t => ({ code: t, label: REASON_MAP[t].label })),
+      reflectionMemo: n.memo,
+      flagged: !!own(store.flags, q.id)
+    };
+  });
+  return {
+    schemaVersion: "study-ai-analysis-v1",
+    portal: PORTAL_ID,
+    portalTitle: PORTAL_TITLE,
+    exportedAt: new Date().toISOString(),
+    exportScope: scope,
+    questionPoolSize: Q.length,
+    answeredCount: ana.all.done,
+    summary: {
+      firstAttemptAccuracyPct: ana.all.done ? pct(ana.all.firstOk, ana.all.done) : null,
+      currentAccuracyPct: ana.all.done ? pct(ana.all.ok, ana.all.done) : null,
+      deltaPct: ana.all.done ? pct(ana.all.ok, ana.all.done) - pct(ana.all.firstOk, ana.all.done) : null,
+      examWeightedFirstPct: ana.wEst ? ana.wEst.first : null,
+      examWeightedCurrentPct: ana.wEst ? ana.wEst.current : null,
+      lifecycle: { solid: ana.all.solid, shaky: ana.all.shaky, overcome: ana.all.overcome, regressed: ana.all.regressed, wrong: ana.all.ng - ana.all.regressed },
+      singleChoiceStats: ana.singleStat,
+      multiChoiceStats: ana.multiStat,
+      pacingStats: { timedCount: ana.timedCount, okAvgSec: ana.okAvgSec, ngAvgSec: ana.ngAvgSec, rushWrongUnder20s: ana.rushWrong, slowWrongOver90s: ana.slowWrong },
+      byDomain: ana.byDomain,
+      weakestSkills: ana.weakestSkills.slice(0, 10),
+      errorReasonCounts: Object.fromEntries(REASON_TAGS.map(([c, l]) => [l, ana.reasonCounts[c] || 0]))
+    },
+    records
+  };
+}
+
+function downloadJson(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = filename;
+  link.click(); URL.revokeObjectURL(url);
+}
+function copyText(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => flash(okMsg), () => fallbackCopy(txt, okMsg));
+  } else fallbackCopy(txt, okMsg);
+}
+function fallbackCopy(txt, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); flash(okMsg); } catch (e) { flash("コピーできませんでした。JSONダウンロードをご利用ください"); }
+  ta.remove();
+}
+
+/* ---------------- Events & Routing ---------------- */
+app.addEventListener("input", e => {
+  if (e.target.matches("textarea[data-note-id]")) {
+    const id = e.target.dataset.noteId;
+    const cur = noteOf(id);
+    setNote(id, cur.tags, e.target.value);
+    const s = document.getElementById("noteSaved"); if (s) s.textContent = "保存しました（履歴には影響しません）";
+    return;
+  }
+  if (e.target.id === "anaQ") {
+    anaFlt.q = e.target.value;
+    const box = document.getElementById("anaResults");
+    if (box) box.innerHTML = renderAnaListHTML(computeAnalytics());
+  }
+});
 
 app.addEventListener("change", e => {
   if (e.target.id === "shufTgl") { store.shuf = e.target.checked; save(); return; }
+  if (e.target.id === "anaDom") { anaFlt.dom = e.target.value; analysisView(false); return; }
+  if (e.target.id === "anaTag") { anaFlt.tag = e.target.value; analysisView(false); return; }
   if (e.target.id === "importJson") {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const reader = new FileReader();
@@ -552,10 +1219,11 @@ app.addEventListener("change", e => {
         const obj = JSON.parse(String(reader.result || "{}"));
         if (!obj || typeof obj !== "object" || !obj.hist) throw 0;
         let cnt = 0;
-        Object.entries(obj.hist).forEach(([id, r]) => { if (own(byId, id) && r && typeof r === "object") { store.hist[id] = r; cnt++; } });
+        Object.entries(obj.hist).forEach(([id, r]) => { if (own(byId, id) && r && typeof r === "object") { store.hist[id] = mergeHistRecord(own(store.hist, id) ? store.hist[id] : null, r).rec; cnt++; } });
         if (obj.flags && typeof obj.flags === "object") Object.entries(obj.flags).forEach(([id, v]) => { if (v && own(byId, id)) store.flags[id] = true; });
+        if (obj.notes && typeof obj.notes === "object") Object.entries(obj.notes).forEach(([id, n]) => { if (own(byId, id) && n && typeof n === "object") setNote(id, n.tags || [], n.memo || ""); });
         if (Array.isArray(obj.exams)) store.exams = obj.exams.slice(-20);
-        save(); migrationMsg = `JSONから ${cnt}問の進捗を復元しました。`; home();
+        save(); migrationMsg = `JSONから ${cnt}問の進捗・メモを復元しました。`; home();
       } catch (err) { flash("JSONの形式が正しくありません"); }
     };
     reader.readAsText(f);
@@ -567,18 +1235,70 @@ app.addEventListener("change", e => {
 app.addEventListener("click", e => {
   const fl = e.target.closest("[data-flt]");
   if (fl) { store.flt = fl.dataset.flt; save(); home(); return; }
+  const sc = e.target.closest("[data-ana-scope]");
+  if (sc) { anaFlt.scope = sc.dataset.anaScope; analysisView(false); return; }
+  const tg = e.target.closest("[data-ana-tag]");
+  if (tg) { anaFlt.tag = anaFlt.tag === tg.dataset.anaTag ? "" : tg.dataset.anaTag; analysisView(false); const el = document.getElementById("anaResults"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const ex = e.target.closest("[data-exscope]");
+  if (ex) { exportScope = ex.dataset.exscope; analysisView(false); return; }
+
+  const rtag = e.target.closest("[data-rtag]");
+  if (rtag) {
+    const qid = rtag.dataset.qid, tag = rtag.dataset.rtag;
+    const next = toggleReasonTag(qid, tag);
+    const box = rtag.closest("[data-note-box]");
+    if (box) box.querySelectorAll("[data-rtag]").forEach(btn => { const on = next.includes(btn.dataset.rtag); btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); });
+    const s = document.getElementById("noteSaved"); if (s) s.textContent = "理由タグを保存しました";
+    return;
+  }
+
+  const cf = e.target.closest("[data-conf]");
+  if (cf && sess && sess.mode !== "inspect") {
+    const q = byId[sess.ids[sess.i]]; const ck = cf.dataset.conf;
+    sess.conf = sess.conf || {};
+    sess.conf[q.id] = sess.conf[q.id] === ck ? null : ck;
+    if (sess.mode === "practice" && sess.revealed[q.id] && own(store.hist, q.id)) {
+      store.hist[q.id].lastConf = sess.conf[q.id];
+      const logs = store.hist[q.id].logs;
+      if (Array.isArray(logs) && logs.length) logs[logs.length - 1].conf = sess.conf[q.id];
+      save();
+    }
+    cf.parentElement.querySelectorAll("[data-conf]").forEach(btn => btn.classList.toggle("on", btn.dataset.conf === sess.conf[q.id]));
+    return;
+  }
+
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act;
   if (a === "dismissMig") { migrationMsg = ""; home(); return; }
   if (a === "syncLegacy") { mergeLegacyProgress(false); home(); return; }
-  if (a === "exportJson") {
-    const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url; link.download = `ccarp-v11-progress-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click(); URL.revokeObjectURL(url);
+  if (a === "exportJson") { downloadJson(store, `${PORTAL_ID}-progress-${new Date().toISOString().slice(0, 10)}.json`); return; }
+  if (a === "exportAiJson") { downloadJson(buildAiPayload(exportScope), `${PORTAL_ID}-ai-analysis-${new Date().toISOString().slice(0, 10)}.json`); flash("AI分析用JSONをダウンロードしました"); return; }
+  if (a === "copyAiPrompt") {
+    const payload = buildAiPayload(exportScope);
+    const prompt = [
+      `以下は「${PORTAL_TITLE}」の解答履歴・選択結果・初回/復習後正答率・誤答理由メモの構造化JSONデータです。`,
+      `単なる領域別の正答率の言い換えではなく、次の4点を具体的に分析してください。`,
+      `1. どのような認知バイアス・判断の癖（例：制約の見落とし、過剰設計、対症療法寄り、複数選択の偏り等）が誤答を生んでいるか（該当問題IDを挙げて根拠とともに）`,
+      `2. 領域・スキル別の構造的弱点と、本人が混同しやすい設計判断の軸`,
+      `3. 初回正答率と復習後正答率のギャップ、および「2択迷い・勘」や再発（逆戻り）リスク`,
+      `4. 試験本番までに最短で実力を底上げする優先アクションTOP3`,
+      ``,
+      "```json",
+      JSON.stringify(payload, null, 2),
+      "```"
+    ].join("\n");
+    copyText(prompt, "AI分析用プロンプト＋JSONをクリップボードにコピーしました");
     return;
   }
+  if (a === "analysis") return analysisView();
+  if (a === "inspectWrong") { const p = inspectIdsWrongFirst(); return startInspect(p.ids, p.label, 0, false); }
+  if (a === "inspectDom") { const d = b.dataset.d; const p = inspectIdsWrongFirst(pool().filter(q => q.domain === d).map(q => q.id)); return startInspect(p.ids, `${DOM[d].ch} ${d}（${p.ids.length}問・閲覧専用）`, 0, false); }
+  if (a === "inspectObj") { const o = b.dataset.o; const ids = Q.filter(q => q.obj === o && own(store.hist, q.id) && store.hist[q.id].n).map(q => q.id); const wrong = ids.filter(id => !store.hist[id].last); const target = wrong.length ? wrong : ids; return startInspect(target, `スキル ${o} 閲覧専用（${target.length}問）`, 0, viewMode === "analysis"); }
+  if (a === "inspectList") { try { const ids = JSON.parse(b.dataset.ids || "[]"); return startInspect(ids, `抽出一覧（${ids.length}問・閲覧専用）`, 0, true); } catch (err) {} return; }
+  if (a === "practiceList") { try { const ids = JSON.parse(b.dataset.ids || "[]"); return startPractice(ids, `抽出一覧を解き直す（${ids.length}問）`); } catch (err) {} return; }
+  if (a === "inspectAt") { try { const ids = JSON.parse(b.dataset.ids || "[]"); const idx = Math.max(0, +b.dataset.idx || 0); return startInspect(ids, `分析一覧から閲覧（${ids.length}問）`, idx, true); } catch (err) {} return; }
+  if (a === "togglePeek" && sess && sess.mode === "inspect") { sess.hideAns = !sess.hideAns; return renderQ(false); }
+  if (a === "exitInspect") { if (sess && sess.fromAnalysis) return analysisView(); return home(); }
   if (a === "home") return home();
   if (a === "exam") return startExam();
   if (a === "v11") return startPractice(shuffle(Q.filter(q => q.isV11)).map(q => q.id), "v1.1 新論点・難関");
@@ -587,9 +1307,9 @@ app.addEventListener("click", e => {
   if (a === "dom") { const d = b.dataset.d, f = b.dataset.f; let qs = pool().filter(q => q.domain === d); if (f === "new") qs = qs.filter(q => !own(store.hist, q.id)); if (f === "ng") qs = qs.filter(q => own(store.hist, q.id) && !store.hist[q.id].last); return startPractice(qs.map(q => q.id), `${DOM[d].ch} ${d}${f === "new" ? "（未回答）" : f === "ng" ? "（間違い）" : ""}`); }
   if (a === "obj") { const o = b.dataset.o; return startPractice(Q.filter(q => q.obj === o).map(q => q.id), `スキル ${o} ${OBJ[o] || ""}`); }
   if (a === "check") return check();
-  if (a === "next") { if (sess.i < sess.ids.length - 1) { sess.i++; renderQ(true); } return; }
-  if (a === "prev") { if (sess.i > 0) { sess.i--; renderQ(true); } return; }
-  if (a === "go") { sess.i = +b.dataset.k; return renderQ(true); }
+  if (a === "next") { commitElapsed(); if (sess.i < sess.ids.length - 1) { sess.i++; renderQ(true); } return; }
+  if (a === "prev") { commitElapsed(); if (sess.i > 0) { sess.i--; renderQ(true); } return; }
+  if (a === "go") { commitElapsed(); sess.i = +b.dataset.k; return renderQ(true); }
   if (a === "done") { if (sess.reviewing) return result(); sess.result = { per: perOf(), ok: sess.right, score: pct(sess.right, sess.ids.length) }; return result(); }
   if (a === "flag") { const id = sess.ids[sess.i]; if (sess.mode === "exam") sess.flags[id] = !sess.flags[id]; else { if (own(store.flags, id)) delete store.flags[id]; else store.flags[id] = true; save(); } const flBtn = document.querySelector('[data-act="flag"]'); const on = sess.mode === "exam" ? !!sess.flags[id] : own(store.flags, id); if (flBtn) { flBtn.classList.toggle("on", on); flBtn.setAttribute("aria-pressed", on ? "true" : "false"); flBtn.textContent = on ? "印をつけた" : "あとで見直す"; } return; }
   if (a === "askFinish") return askFinish();
@@ -597,8 +1317,8 @@ app.addEventListener("click", e => {
   if (a === "finish") return finishExam();
   if (a === "quitExam") { const box = document.getElementById("finishBox"); if (box) { box.innerHTML = `<span>模擬試験を中断します。</span><button class="btn main" data-act="home">中断する</button><button class="btn" data-act="cancelFinish">続ける</button>`; box.scrollIntoView({ block: "nearest" }); } return; }
   if (a === "review") return review(+b.dataset.k);
-  if (a === "reset") { document.getElementById("resetBox").innerHTML = `<span>v1.1の解答記録・印・模擬試験履歴をすべて消します（旧版 v1.0 側の記録は消えません）。</span><button class="btn" data-act="resetYes">消す</button><button class="btn main" data-act="home">やめる</button>`; return; }
-  if (a === "resetYes") { store = { hist: {}, flags: {}, exams: [], flt: store.flt, shuf: store.shuf, migratedV10: true }; save(); migrationMsg = ""; return home(); }
+  if (a === "reset") { document.getElementById("resetBox").innerHTML = `<span>v1.1の解答記録・印・誤答理由メモ・模擬試験履歴をすべて消します（旧版 v1.0 側の記録は消えません）。</span><button class="btn" data-act="resetYes">消す</button><button class="btn main" data-act="home">やめる</button>`; return; }
+  if (a === "resetYes") { store = { hist: {}, flags: {}, notes: {}, exams: [], flt: store.flt, shuf: store.shuf, migratedV10: true }; save(); migrationMsg = ""; return home(); }
 });
 
 function route() {
@@ -607,7 +1327,9 @@ function route() {
   if (!h || !Q.length) return;
   const codeToDom = {}; Object.entries(DOM).forEach(([d, m]) => codeToDom[m.code] = d);
   let hit = true;
-  if (h === "exam") startExam();
+  if (h === "analysis") analysisView();
+  else if (h === "inspect") { const p = inspectIdsWrongFirst(); startInspect(p.ids, p.label, 0, false); }
+  else if (h === "exam") startExam();
   else if (h === "v11") startPractice(shuffle(Q.filter(q => q.isV11)).map(q => q.id), "v1.1 新論点・難関");
   else if (h === "weak") startPractice(shuffle(Q.filter(q => (own(store.hist, q.id) && !store.hist[q.id].last) || own(store.flags, q.id))).map(q => q.id), "苦手の復習");
   else if (h === "random") { const P = pool(); const fresh = shuffle(P.filter(q => !own(store.hist, q.id))); const rest = shuffle(P.filter(q => own(store.hist, q.id))); startPractice(fresh.concat(rest).slice(0, 20).map(q => q.id), "ランダム20問"); }
@@ -622,12 +1344,17 @@ document.addEventListener("keydown", e => {
   if (e.repeat || !sess || (e.target.closest && e.target.closest("select, textarea, input"))) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const q = byId[sess.ids[sess.i]]; if (!q || !document.getElementById("qcard")) return;
+  if (sess.mode === "inspect") {
+    if (e.key === "ArrowRight" && sess.i < sess.ids.length - 1) { e.preventDefault(); sess.i++; renderQ(true); }
+    else if (e.key === "ArrowLeft" && sess.i > 0) { e.preventDefault(); sess.i--; renderQ(true); }
+    return;
+  }
   const k = e.key.toUpperCase();
   const hit = getPerm(q).find(p => p.dispL === k);
   if (hit) { e.preventDefault(); choose(hit.origL); return; }
   if (e.key === "Enter" && !(e.target.closest && e.target.closest("button, a"))) {
     e.preventDefault();
-    if (sess.mode === "exam") { if (sess.i < sess.ids.length - 1) { sess.i++; renderQ(true); } else askFinish(); }
+    if (sess.mode === "exam") { if (sess.i < sess.ids.length - 1) { commitElapsed(); sess.i++; renderQ(true); } else askFinish(); }
     else if (!sess.revealed[q.id]) check();
     else if (sess.i < sess.ids.length - 1) { sess.i++; renderQ(true); }
   }
@@ -639,6 +1366,23 @@ window.addEventListener("beforeunload", e => {
 fetch("questions.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   Q = d; Q.forEach(q => byId[q.id] = q);
   if (!store.migratedV10) mergeLegacyProgress(true);
+  else {
+    // Also enrich any missing first/lastAns/notes if v1.0 had updates
+    try {
+      const d10 = JSON.parse(localStorage.getItem(LEGACY_KEYS.drill) || "null");
+      if (d10 && d10.hist) {
+        let changed = false;
+        Object.entries(d10.hist).forEach(([id, rec]) => {
+          if (!own(byId, id) || !rec || typeof rec !== "object") return;
+          const prev = own(store.hist, id) ? store.hist[id] : null;
+          if (!prev) return;
+          const m = mergeHistRecord(prev, rec);
+          if (m.kind !== "same") { store.hist[id] = m.rec; changed = true; }
+        });
+        if (changed) save();
+      }
+    } catch (e) {}
+  }
   home(); route();
   window.addEventListener("hashchange", route);
 }).catch(() => { app.innerHTML = `<p class="empty">問題ファイルを読み込めませんでした。ページを再読み込みしてください。</p>`; });

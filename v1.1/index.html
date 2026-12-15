@@ -291,7 +291,7 @@ const goals = [
   { when: "はじめに", t: "v1.1 試験の全体像をつかむ", p: [slide(4), "試験形式（70問・120分）"], l: [[slide(5), "SLIDE", "7領域の新配点マップ"], [slide(6), "SLIDE", "優先度と学習ルート"], [`${D.drive}view.html?d=checksheet`, "DOC", "全39スキル自己診断シート"]] },
   { when: "v1.1 最重点", t: "新論点をスライド＆比較表で学ぶ", p: [`${D.drive}view.html?d=cloud`, "4大クラウド配置先・実行基盤比較表"], l: [[slide(28), "SLIDE", "配置先×実行基盤（D1）"], [slide(15), "SLIDE", "本番信頼性・冪等性・MCP（D3）"], [slide(22), "SLIDE", "Judgeバイアス・比較実験・移行（D4）"]] },
   { when: "週に1回", t: "本番形式で力試し（70問）", p: [app("exam"), "v1.1 模擬試験 70問・120分"], l: [[slide(4), "SLIDE", "v1.1 公式サンプル3問の型"], [app("v11"), "APP", "v1.1新論点・難関47問だけ解く"]] },
-  { when: "解いたあと", t: "苦手をつぶす", p: [app("weak"), "間違えた問題を解き直す"], l: [[app(""), "APP", "39スキルごとの成績表"], [slide(21), "SLIDE", "症状から原因を探す"]] },
+  { when: "解いたあと", t: "苦手・誤答原因を分析する", p: [app("analysis"), "誤答・認知傾向の分析ダッシュボード"], l: [[app("inspect"), "APP", "履歴変更なしで誤答を閲覧"], [app("weak"), "APP", "間違えた問題を解き直す"], [slide(21), "SLIDE", "症状から原因を探す"]] },
   { when: "すきま時間", t: "シャッフルONで実力チェック", p: [app("random"), "未回答優先ランダム20問"], l: [[app("d-I"), "APP", "配点最大 Integration（21%）"], [app("d-S"), "APP", "Solution Design（18%）"]] },
   { when: "実践力", t: "記述ケースで制約判断を鍛える", p: [`${D.cases}#v11`, "v1.1 重点ケース20問"], l: [[`${D.cases}#expert`, "CASES", "超上級 8問"], [D.bank, "BANK", "共通 問題バンクへ"]] }
 ];

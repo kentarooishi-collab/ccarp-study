@@ -278,7 +278,7 @@ const goals = [
   { when: "毎日", t: "今日やることを決める", p: [slide(50), "次のアクションを見る"], l: [[slide(47), "SLIDE", "進める順番と完了の判定"], [slide(48), "SLIDE", "学習時間と受験日の判断"], [slide(8), "SLIDE", "目次"]] },
   { when: "領域を学ぶ", t: "論点をスライドで学ぶ", p: [slide(10), "Integration から始める"], l: [[slide(17), "SLIDE", "Evaluation"], [slide(23), "SLIDE", "Solution Design"], [slide(28), "SLIDE", "Governance"]] },
   { when: "週に1回", t: "本番形式で力試し", p: [app("exam"), "模擬試験 63問・120分"], l: [[slide(4), "SLIDE", "公式サンプルから見える出題の型"], [slide(49), "SLIDE", "合否の判断に使う材料"]] },
-  { when: "解いたあと", t: "苦手をつぶす", p: [app("weak"), "間違えた問題を解き直す"], l: [[app(""), "APP", "学習目標ごとの成績表"], [slide(20), "SLIDE", "症状から原因を探す"]] },
+  { when: "解いたあと", t: "苦手・誤答原因を分析する", p: [app("analysis"), "誤答・認知傾向の分析ダッシュボード"], l: [[app("inspect"), "APP", "履歴変更なしで誤答を閲覧"], [app("weak"), "APP", "間違えた問題を解き直す"], [slide(20), "SLIDE", "症状から原因を探す"]] },
   { when: "すきま時間", t: "まだ解いていない問題から", p: [app("random"), "ランダムに20問"], l: [[app("d-I"), "APP", "配点最大の Integration だけ"], [app("d-E"), "APP", "Evaluation だけ"]] }
 ];
 document.getElementById("goals").innerHTML = goals.map(g => `<div class="goal"><p class="when">${g.when}</p><h3>${g.t}</h3>${A(g.p[0], g.p[1] + " →", "primary")}<ul>${g.l.map(([h, b, t]) => `<li><span class="badge">${b}</span>${A(h, t)}</li>`).join("")}</ul></div>`).join("");

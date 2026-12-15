@@ -123,9 +123,14 @@ textarea { font: inherit; font-size: 14.5px; color: var(--ink); background: var(
 .pager { display: flex; justify-content: space-between; gap: 10px; }
 .note { font-size: 12.5px; color: var(--muted); background: var(--surface2); border-radius: 10px; padding: 10px 14px; }
 code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--surface2); padding: 1px 4px; border-radius: 4px; }
+.rub-ana { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+.rub-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rub-cell { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.rub-cell .bar { height: 7px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.rub-cell .bar i { display: block; height: 100%; background: var(--accent); }
 
 @media (max-width: 720px) {
-  .rubric, .score { grid-template-columns: 1fr 1fr; }
+  .rubric, .score, .rub-bars { grid-template-columns: 1fr 1fr; }
   .paper { padding: 16px; }
 }
 </style>
@@ -251,15 +256,25 @@ function board() {
   const done = lvAll.filter(c => status(idOf(c)) === "done");
   const total = done.reduce((t, c) => t + pts(idOf(c)), 0);
   const L = list();
+  const allScored = CASES.filter(c => status(idOf(c)) === "done");
+  const rubAvg = RUB.map(([k2, name, maxP], idx) => {
+    let sum = 0, cnt = 0;
+    allScored.forEach(c => { const arr = st.s[idOf(c)]; if (arr && has(arr[idx])) { sum += +arr[idx]; cnt++; } });
+    return { key: k2, name, maxP, cnt, avg: cnt ? Math.round(sum / cnt * 10) / 10 : null, pct: cnt ? Math.round((sum / (cnt * maxP)) * 100) : null };
+  });
+  const weakestRub = rubAvg.filter(r => r.pct !== null).sort((a, b) => a.pct - b.pct)[0];
   let h = migNote ? `<div class="mig-banner"><span>✓ ${esc(migNote)}</span><button data-act="dismissMig">閉じる</button></div>` : "";
   h += `<section class="sec"><div class="sec-h"><h2>採点基準（10点満点）</h2><p>別案でも条件と根拠を満たせば正解</p></div>
   <div class="rubric">${RUB.map(r => `<div><b>${r[1]} <span class="pt">${r[2]}点</span></b>${r[3]}</div>`).join("")}</div></section>
+  ${allScored.length ? `<section class="rub-ana"><div class="sec-h"><h2 style="font-size:15px">ルーブリック観点別スコア分析（自己採点済 ${allScored.length}問）</h2><span class="hint">${weakestRub ? `最弱観点：<b>${esc(weakestRub.name)}</b>（達成率 ${weakestRub.pct}%）` : ""}</span></div><div class="rub-bars">${rubAvg.map(r => `<div class="rub-cell"><div style="display:flex;justify-content:space-between"><b>${esc(r.name)}</b><span class="num">${r.avg !== null ? `${r.avg}/${r.maxP}` : "—"}</span></div><div class="bar"><i style="width:${r.pct || 0}%"></i></div><span style="font-size:11.5px;color:var(--muted)">${r.pct !== null ? `達成率 ${r.pct}%（${r.cnt}問）` : "未採点"}</span></div>`).join("")}</div></section>` : ""}
   <section class="sec"><div class="sec-h"><h2>ケース一覧</h2><p>書いた答えと点数は、このブラウザに保存されます</p></div>
   <div class="tabs" role="tablist">${Object.entries(LV).map(([k, v]) => { const n = CASES.filter(c => levelOf(c) === k).length; return `<button role="tab" aria-selected="${view.level === k}" class="tab ${view.level === k ? "on" : ""}" data-lv="${k}"><b>${v.name}</b><span>${n}問</span></button>`; }).join("")}</div>
   <p class="lvsub">${LV[view.level].sub}</p>
   <div class="filters"><button class="chip ${view.d ? "" : "on"}" data-d="">すべて</button>${Object.entries(DOM).map(([k, [ch, n]]) => { const c = lvAll.filter(x => x.d === k).length; return c ? `<button class="chip ${view.d === k ? "on" : ""}" style="--dc:${dc(k)}" data-d="${k}">${ch} ${n}（${c}）</button>` : ""; }).join("")}</div>
   <div class="board-top"><div><p class="big">${done.length}<span style="font-size:15px;color:var(--muted)"> / ${lvAll.length} 問</span></p><p class="lbl">自己採点した問題（${LV[view.level].name}）</p></div>
   <div><p class="big">${total}<span style="font-size:15px;color:var(--muted)"> / ${done.length * 10} 点</span></p><p class="lbl">自己採点の合計（満点 ${lvAll.length * 10}点）</p></div><span class="sp"></span>
+  <button type="button" class="btn" data-act="exportCasesAi">📥 記述AI分析JSON</button>
+  <button type="button" class="btn" data-act="copyCasesAi">📋 AI添削プロンプト</button>
   ${L.length ? `<a class="btn main" href="#case-${encodeURIComponent(idOf(L.find(c => status(idOf(c)) !== "done") || L[0]))}">${done.length ? "続きから解く" : "最初の問題から解く"}</a>` : ""}</div>`;
   const groups = view.d ? [view.d] : Object.keys(DOM);
   groups.forEach(k => {
@@ -338,6 +353,29 @@ app.addEventListener("click", e => {
   const act = b.dataset.act;
   if (act === "dismissMig") { migNote = ""; board(); return; }
   if (act === "syncLegacy") { mergeLegacyCases(false); board(); return; }
+  if (act === "exportCasesAi" || act === "copyCasesAi") {
+    const records = CASES.filter(c => status(idOf(c)) !== "none").map(c => {
+      const cid = idOf(c);
+      return {
+        id: cid, level: levelOf(c), domain: (DOM[c.d] || [])[1] || c.d, skills: c.obj, title: c.title,
+        situation: c.situation, req: c.req || [], tasks: c.tasks,
+        userAnswer: st.a[cid] || {}, selfScores: st.s[cid] || [null, null, null, null], totalScore: pts(cid),
+        modelAnswer: c.answer
+      };
+    });
+    const payload = { schemaVersion: "study-cases-ai-analysis-v1", portal: "ccarp-v11-cases", exportedAt: new Date().toISOString(), count: records.length, records };
+    if (act === "exportCasesAi") {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = url; a.download = `ccarp-v11-cases-analysis-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+      return;
+    }
+    const prompt = `以下は CCAR-P v1.1 上級ケース演習（記述式）の回答と自己採点データです。観点別（結論・制約整合・比較と逆転条件・検証方法）の弱点、要件の見落とし傾向、次に鍛えるべき判断軸を分析・添削してください。\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(() => { migNote = "記述AI添削プロンプト＋JSONをコピーしました"; board(); });
+    }
+    return;
+  }
   const id = curId(); if (!id) return;
   if (act === "reveal") { st.open[id] = true; save(); sheet(id, true); }
 });
