@@ -1,6 +1,6 @@
 ---
 set: 2026-11-29_sample-choice-b
-author: Claude
+author: editorial
 status: reviewed
 date: 2026-11-29
 title: 見本セットB：選択式（統制・関係者・開発生産性・横断）

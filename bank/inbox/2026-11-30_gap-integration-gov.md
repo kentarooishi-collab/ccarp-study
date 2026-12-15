@@ -1,6 +1,6 @@
 ---
 set: 2026-11-30_gap-integration-gov
-author: Claude
+author: editorial
 status: reviewed
 date: 2026-11-30
 title: 補強：連携・運用・ガバナンス（手薄な学習目標）

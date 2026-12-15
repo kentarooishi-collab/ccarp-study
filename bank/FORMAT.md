@@ -1,13 +1,13 @@
 # 問題バンク：MDの書式
 
-`bank/inbox/` に置いた `.md` ファイルを、GitHub Actions が自動でチェックして問題バンク（`/bank/`）に取り込みます。1ファイルに何問でも書けます。AIに作らせるときは `bank/PROMPT.md` を渡してください。
+`bank/inbox/` に置いた `.md` ファイルを、GitHub Actions が自動でチェックして問題バンク（`/bank/`）に取り込みます。1ファイルに何問でも書けます。テンプレートは `bank/PROMPT.md` を参照してください。
 
 ## ファイルの頭（必須）
 
 ```markdown
 ---
 set: 2026-12-01_rag-tuning
-author: ChatGPT
+author: editorial
 status: draft
 date: 2026-12-01
 ---
@@ -16,8 +16,8 @@ date: 2026-12-01
 | キー | 必須 | 値 |
 | --- | --- | --- |
 | `set` | ○ | このファイルの問題セット名。英数字・`-`・`_` のみ（例 `2026-12-01_rag-tuning`）。ファイルごとに別の名前 |
-| `author` | ○ | 作った人・AIの名前（例 `ChatGPT`、`Claude`、`大石`） |
-| `status` |  | `draft`（未確認・既定）または `reviewed`（人や別のAIで確認済み） |
+| `author` | ○ | 作成元・担当名（例 `editorial`、担当名） |
+| `status` |  | `draft`（未確認・既定）または `reviewed`（確認済み） |
 | `date` |  | 作成日 `YYYY-MM-DD` |
 | `title` |  | セットの表示名（省略すると `set` を表示） |
 

@@ -192,7 +192,7 @@ main .inner { display: flex; flex-direction: column; gap: 40px; padding-block: 4
 
     <footer class="foot">
       <div class="row" id="drive"></div>
-      <p>問題はAIが作成した練習用で、実試験の問題ではありません。合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行います。問題演習の成績は、それぞれのブラウザにだけ保存されます。個人の学習用にまとめたもので、Anthropic の公式教材ではありません。</p>
+      <p>掲載問題は個人学習用の練習用で、実試験の問題ではありません。合否の判断は Exam Guide 第6章の自己診断と公式サンプルで行います。問題演習の成績は、それぞれのブラウザにだけ保存されます。個人の学習用にまとめたもので、Anthropic の公式教材ではありません。</p>
     </footer>
   </div>
 </main>
@@ -210,7 +210,7 @@ document.getElementById("tools").innerHTML = [
   ["基礎編", D.deck, "SLIDES", "学習ガイド", "51枚。7領域の論点・学ぶ場所・演習", "スライドを開く →", ""],
   ["基礎編", D.app, "PRACTICE", "問題演習 200問", `${D.total}問。模擬試験・領域別の練習・成績表`, "問題演習を開く →", ""],
   ["実践編", D.cases, "ADVANCED", `上級ケース演習 ${D.caseList.length}問`, `記述式。網羅版${D.caseList.filter(c => c.level === "standard").length}問＋超上級${D.caseList.filter(c => c.level === "expert").length}問`, "実践編を開く →", "adv"],
-  ["追加", D.bank, "QUESTION BANK", "問題バンク", "AIで追加した問題を自動で取り込む。<span id=\"bankCount\"></span>", "問題バンクを開く →", "bank"],
+  ["追加", D.bank, "QUESTION BANK", "問題バンク", "追加した問題を自動で取り込む。<span id=\"bankCount\"></span>", "問題バンクを開く →", "bank"],
   ["資料", D.drive, "DOCS", "資料", "学習ガイド・200問・実践編54問（Markdown）", "資料を開く →", ""]
 ].map(([t, h, k, b, s, g, c]) => `<a class="tool ${c}" href="${esc(h)}"><span class="trk">${t}</span><span class="k">${k}</span><b>${b}</b><span>${s}</span><span class="go">${g}</span></a>`).join("");
 const std = D.caseList.filter(c => c.level === "standard"), xp = D.caseList.filter(c => c.level === "expert");

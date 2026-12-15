@@ -1,6 +1,6 @@
 ---
 set: 2026-11-30_gap-models-cost
-author: Claude
+author: editorial
 status: reviewed
 date: 2026-11-30
 title: 補強：モデル選択・コスト・出力制御（手薄な論点）

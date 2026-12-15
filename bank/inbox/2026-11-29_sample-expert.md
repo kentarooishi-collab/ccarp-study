@@ -1,6 +1,6 @@
 ---
 set: 2026-11-29_sample-expert
-author: Claude
+author: editorial
 status: reviewed
 date: 2026-11-29
 title: 見本セットD：超上級ミックス

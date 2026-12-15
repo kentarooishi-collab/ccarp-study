@@ -1,6 +1,6 @@
 ---
 set: 2026-11-29_sample-cases
-author: Claude
+author: editorial
 status: reviewed
 date: 2026-11-29
 title: 見本セットC：記述式ケース

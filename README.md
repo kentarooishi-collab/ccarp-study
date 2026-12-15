@@ -39,7 +39,7 @@ Claude Certified Architect – Professional（CCAR-P）の学習用サイト。G
 
 ## 問題バンクへの追加
 
-1. `bank/PROMPT.md` の指示文をAIに渡してMDを作る
+1. `bank/FORMAT.md` の書式に沿って問題MDを作成する
 2. そのMDを `bank/inbox/` に置く（GitHub の画面からアップロード可）
 3. push されると Actions が `tools/test_ingest.py` と `tools/ingest.py` を実行し、サイトを公開し直す
 4. エラーのある問題は取り込まれず、`/bank/` の「取り込めなかった問題」と Actions のサマリーに理由が出る

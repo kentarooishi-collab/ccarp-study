@@ -153,7 +153,7 @@ textarea { font: inherit; font-size: 14.5px; color: var(--ink); background: var(
   <div style="display:flex;flex-direction:column;gap:8px">
     <p class="eyebrow">QUESTION BANK ・ 共通問題バンク（v1.0 / v1.1 両対応）</p>
     <h1>問題バンク</h1>
-    <p class="lead">AIなどで作った問題を、決まった形のMarkdown（<code>bank/inbox/*.md</code>）で置くと自動でチェックして取り込む共通バンクです。Exam Guide v1.1 の新スキル（2.6 / 4.7 / 5.6 等）にも両対応しています。</p>
+    <p class="lead">決まった形のMarkdown（<code>bank/inbox/*.md</code>）で問題を追加すると、自動でチェックして取り込む共通バンクです。Exam Guide v1.1 の新スキル（2.6 / 4.7 / 5.6 等）にも両対応しています。</p>
   </div>
   <div class="kpis" id="kpis"></div>
 </div></header>
@@ -195,7 +195,7 @@ const dc = d => `var(--d-${d})`;
 const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let D = null, Q = [], st = load(), perms = {};
-let f = { d: "", type: "", level: "", status: "", set: "", author: "" };
+let f = { d: "", type: "", level: "", status: "", set: "" };
 const app = document.getElementById("app"), hero = document.getElementById("hero");
 function load() {
   try {
@@ -216,7 +216,7 @@ const res = q => {
   const r = own(st.r, q.id) ? st.r[q.id] : null;
   return r ? (r.ok ? { k: "ok", t: "正解" } : { k: "ng", t: "不正解" }) : null;
 };
-const filtered = () => Q.filter(q => (!f.d || q.domain === f.d) && (!f.type || (f.type === "choice" ? q.type !== "case" : q.type === "case")) && (!f.level || q.level === f.level) && (!f.status || q.status === f.status) && (!f.set || q.set === f.set) && (!f.author || q.author === f.author));
+const filtered = () => Q.filter(q => (!f.d || q.domain === f.d) && (!f.type || (f.type === "choice" ? q.type !== "case" : q.type === "case")) && (!f.level || q.level === f.level) && (!f.status || q.status === f.status) && (!f.set || q.set === f.set));
 function getPerm(q) {
   const keys = Object.keys(q.options || {});
   if (!st.shuf) return keys.map((origL, i) => ({ dispL: LETTERS[i], origL, text: q.options[origL] }));
@@ -232,7 +232,6 @@ function kpis() {
 function board() {
   hero.hidden = false; kpis();
   const L = filtered();
-  const authors = [...new Set(Q.map(q => q.author))];
   let h = "";
   if (D.errors.length) h += `<details class="alert"><summary>取り込めなかった問題・ファイルが ${D.errors.length} 件あります</summary><div class="tw"><table><thead><tr><th>ファイル</th><th>行</th><th>問題</th><th>理由</th></tr></thead><tbody>${D.errors.map(e => `<tr><td><a href="${REPO}/blob/main/${esc(e.file)}#L${e.line}">${esc(e.file.replace("bank/inbox/", ""))}</a></td><td class="num">${e.line}</td><td>${esc(e.title)}</td><td>${esc(e.msg)}</td></tr>`).join("")}</tbody></table></div></details>`;
   if (D.warnings.length) h += `<details class="alert warn"><summary>警告が ${D.warnings.length} 件あります（取り込みは済み）</summary><div class="tw"><table><thead><tr><th>ファイル</th><th>行</th><th>問題</th><th>内容</th></tr></thead><tbody>${D.warnings.map(e => `<tr><td>${esc(e.file.replace("bank/inbox/", ""))}</td><td class="num">${e.line}</td><td>${esc(e.title)}</td><td>${esc(e.msg)}</td></tr>`).join("")}</tbody></table></div></details>`;
@@ -242,22 +241,21 @@ function board() {
     <div class="frow"><span class="lb">形式</span>${[["", "すべて"], ["choice", "選択式"], ["case", "記述式"]].map(([v, t]) => `<button class="chip ${f.type === v ? "on" : ""}" data-f="type" data-v="${v}">${t}</button>`).join("")}
       <span class="lb" style="margin-left:12px">レベル</span>${[["", "すべて"], ...Object.entries(LEVEL)].map(([v, t]) => `<button class="chip ${f.level === v ? "on" : ""}" data-f="level" data-v="${v}">${t}</button>`).join("")}</div>
     <div class="frow"><span class="lb">確認</span>${[["", "すべて"], ["reviewed", "確認済みだけ"], ["draft", "未確認だけ"]].map(([v, t]) => `<button class="chip ${f.status === v ? "on" : ""}" data-f="status" data-v="${v}">${t}</button>`).join("")}
-      <span class="lb" style="margin-left:12px">作成</span><select id="fa" aria-label="作成者で絞り込む"><option value="">すべて</option>${authors.map(a => `<option ${f.author === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
       <span class="lb" style="margin-left:12px">セット</span><select id="fs" aria-label="セットで絞り込む"><option value="">すべて</option>${D.sets.map(s => `<option value="${esc(s.set)}" ${f.set === s.set ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select>
       <label style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="shufTgl" ${st.shuf ? "checked" : ""}> 選択肢シャッフル</label></div>
   </div>
   <div class="bar"><span class="num" style="font-weight:700">${L.length}問</span><span class="src">うち解いた問題 ${L.filter(q => res(q)).length}問</span><span class="sp"></span>${L.length ? `<a class="btn main" href="#q-${encodeURIComponent((L.find(q => !res(q)) || L[0]).id)}">${L.some(q => res(q)) ? "続きから解く" : "この条件で解き始める"}</a>` : ""}</div>
-  <div class="list">${L.length ? L.map(q => { const r = res(q); return `<a class="item" style="--dc:${dc(q.domain)}" href="#q-${encodeURIComponent(q.id)}"><span class="t">${esc(q.title)}</span>${r ? `<span class="pill ${r.k}">${r.t}</span>` : `<span class="pill">未回答</span>`}<span class="m"><span>${DN[q.domain][0]} ${DN[q.domain][1]}</span><span class="pill ${q.type === "case" ? "case" : ""}">${TYPE[q.type]}</span><span class="pill">${LEVEL[q.level]}</span><span class="pill ${q.status}">${q.status === "reviewed" ? "確認済み" : "未確認"}</span><span class="num">目標/スキル ${q.obj.join("・")}</span><span>${esc(q.author)}</span></span></a>`; }).join("") : `<p class="empty">条件に合う問題がありません</p>`}</div></section>
-  <section class="sec"><div class="sec-h"><h2>問題セット</h2><p>MDファイル1つが1セット</p></div><div class="sets">${D.sets.map(s => `<button class="set" data-set="${esc(s.set)}"><b>${esc(s.title)}</b><span>${esc(s.author)} ・ ${s.date ? esc(s.date) + " ・ " : ""}${s.count}問${s.rejected ? `（取り込めなかった ${s.rejected}問）` : ""} ・ ${s.status === "reviewed" ? "確認済み" : "未確認"}</span></button>`).join("") || `<p class="empty">まだセットがありません</p>`}</div></section>
+  <div class="list">${L.length ? L.map(q => { const r = res(q); return `<a class="item" style="--dc:${dc(q.domain)}" href="#q-${encodeURIComponent(q.id)}"><span class="t">${esc(q.title)}</span>${r ? `<span class="pill ${r.k}">${r.t}</span>` : `<span class="pill">未回答</span>`}<span class="m"><span>${DN[q.domain][0]} ${DN[q.domain][1]}</span><span class="pill ${q.type === "case" ? "case" : ""}">${TYPE[q.type]}</span><span class="pill">${LEVEL[q.level]}</span><span class="pill ${q.status}">${q.status === "reviewed" ? "確認済み" : "未確認"}</span><span class="num">目標/スキル ${q.obj.join("・")}</span></span></a>`; }).join("") : `<p class="empty">条件に合う問題がありません</p>`}</div></section>
+  <section class="sec"><div class="sec-h"><h2>問題セット</h2><p>MDファイル1つが1セット</p></div><div class="sets">${D.sets.map(s => `<button class="set" data-set="${esc(s.set)}"><b>${esc(s.title)}</b><span>${s.date ? esc(s.date) + " ・ " : ""}${s.count}問${s.rejected ? `（取り込めなかった ${s.rejected}問）` : ""} ・ ${s.status === "reviewed" ? "確認済み" : "未確認"}</span></button>`).join("") || `<p class="empty">まだセットがありません</p>`}</div></section>
   <section class="sec"><div class="sec-h"><h2>問題の追加のしかた</h2><p>置くだけで、数分後にこのページに反映されます</p></div>
   <div class="how">
-    <div><span class="n">STEP 1</span><b>AIに作らせる</b><span><a href="${REPO}/blob/main/bank/PROMPT.md">指示文（PROMPT.md）</a>をAIに貼り、テーマと問題数を書き換える</span></div>
-    <div><span class="n">STEP 2</span><b>MDを置く</b><span>出てきたMDを <a href="${REPO}/upload/main/bank/inbox">bank/inbox にアップロード</a>（ブラウザでドラッグ＆ドロップ）</span></div>
+    <div><span class="n">STEP 1</span><b>問題MDを用意する</b><span><a href="${REPO}/blob/main/bank/FORMAT.md">書式（FORMAT.md）</a>に沿ってMarkdownを作成する</span></div>
+    <div><span class="n">STEP 2</span><b>MDを置く</b><span>作成したMDを <a href="${REPO}/upload/main/bank/inbox">bank/inbox にアップロード</a>（ブラウザでドラッグ＆ドロップ）</span></div>
     <div><span class="n">STEP 3</span><b>自動でチェック</b><span>書式・答え・領域とスキル番号・重複を確かめ、<a href="${REPO}/actions">Actions</a>に結果が出る</span></div>
     <div><span class="n">STEP 4</span><b>ここに反映</b><span>エラーの問題は上の「取り込めなかった問題」に理由と行番号が出る。直して置き直す</span></div>
   </div>
   <p class="src">書式の詳細：<a href="${REPO}/blob/main/bank/FORMAT.md">FORMAT.md</a>。確認が済んだセットは、MDの先頭の <code>status: draft</code> を <code>reviewed</code> に変える。</p></section>
-  <p class="note">個人学習用の非公式問題集（Anthropic 非提携）です。「未確認」の問題は、計算や解答を人や別のAIでまだ確かめていません。実試験の問題ではなく、合否の判断は Exam Guide の自己診断と公式サンプルで行ってください。回答はこのブラウザにだけ保存されます。</p>`;
+  <p class="note">個人学習用の非公式問題集（Anthropic 非提携）です。「未確認」の問題は、計算や解答の最終確認がまだ済んでいません。実試験の問題ではなく、合否の判断は Exam Guide の自己診断と公式サンプルで行ってください。回答はこのブラウザにだけ保存されます。</p>`;
   app.innerHTML = h;
 }
 
@@ -268,7 +266,7 @@ function sheet(id, keepScroll = false) {
   const L = filtered(); const seq = L.includes(q) ? L : Q; const k = seq.indexOf(q), prev = seq[k - 1], next = seq[k + 1];
   let h = `<div class="sec"><div class="crumbs"><a class="link" href="#">← 一覧へ</a><span class="num">${k + 1} / ${seq.length}</span></div>
   <article class="paper" style="--dc:${dc(q.domain)}">
-    <div class="meta"><span class="tag">${DN[q.domain][0]} ${DN[q.domain][1]}</span><span class="pill ${q.type === "case" ? "case" : ""}">${TYPE[q.type]}</span><span class="pill">${LEVEL[q.level]}</span><span class="pill ${q.status}">${q.status === "reviewed" ? "確認済み" : "未確認"}</span><span class="num">目標/スキル ${q.obj.join("・")}</span><span>${esc(q.author)} ・ ${esc(q.set)}</span></div>
+    <div class="meta"><span class="tag">${DN[q.domain][0]} ${DN[q.domain][1]}</span><span class="pill ${q.type === "case" ? "case" : ""}">${TYPE[q.type]}</span><span class="pill">${LEVEL[q.level]}</span><span class="pill ${q.status}">${q.status === "reviewed" ? "確認済み" : "未確認"}</span><span class="num">目標/スキル ${q.obj.join("・")}</span><span>${esc(q.set)}</span></div>
     <h2>${esc(q.title)}</h2>`;
   if (q.type === "case") h += caseBody(q); else h += choiceBody(q);
   h += `</article>`;
@@ -322,14 +320,13 @@ const cur = () => {
 };
 app.addEventListener("click", e => {
   const ch = e.target.closest("[data-f]"); if (ch) { f[ch.dataset.f] = ch.dataset.v; board(); return; }
-  const s = e.target.closest("[data-set]"); if (s) { f = { d: "", type: "", level: "", status: "", set: s.dataset.set, author: "" }; board(); window.scrollTo({ top: 0 }); return; }
+  const s = e.target.closest("[data-set]"); if (s) { f = { d: "", type: "", level: "", status: "", set: s.dataset.set }; board(); window.scrollTo({ top: 0 }); return; }
   const b = e.target.closest("[data-act]"); if (!b) return; const q = cur(); if (!q) return;
   if (b.dataset.act === "check") check(q);
   if (b.dataset.act === "retry") { delete st.r[q.id]; delete perms[q.id]; window._sel = null; save(); sheet(q.id, true); }
   if (b.dataset.act === "reveal") { st.c[q.id] = own(st.c, q.id) ? st.c[q.id] : { a: {}, s: [null, null, null, null] }; st.c[q.id].open = true; save(); sheet(q.id, true); }
 });
 app.addEventListener("change", e => {
-  if (e.target.id === "fa") { f.author = e.target.value; return board(); }
   if (e.target.id === "fs") { f.set = e.target.value; return board(); }
   if (e.target.id === "shufTgl") { st.shuf = e.target.checked; perms = {}; save(); return; }
   const q = cur(); if (!q) return;
@@ -365,8 +362,8 @@ function route() {
   try { h = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { h = ""; }
   let m;
   if ((m = h.match(/^q-(.+)$/))) return sheet(m[1]);
-  if ((m = h.match(/^d-([IESGCMP])$/))) f = { d: m[1], type: "", level: "", status: "", set: "", author: "" };
-  if ((m = h.match(/^set-(.+)$/))) f = { d: "", type: "", level: "", status: "", set: m[1], author: "" };
+  if ((m = h.match(/^d-([IESGCMP])$/))) f = { d: m[1], type: "", level: "", status: "", set: "" };
+  if ((m = h.match(/^set-(.+)$/))) f = { d: "", type: "", level: "", status: "", set: m[1] };
   board();
 }
 fetch("data/bank.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {

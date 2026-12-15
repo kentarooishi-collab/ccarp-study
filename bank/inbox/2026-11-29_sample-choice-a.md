@@ -1,6 +1,6 @@
 ---
 set: 2026-11-29_sample-choice-a
-author: Claude
+author: editorial
 status: reviewed
 date: 2026-11-29
 title: 見本セットA：選択式（連携・評価・設計・モデル）
