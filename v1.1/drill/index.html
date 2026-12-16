@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCAR-P v1.1 問題演習（336問・70問模試）</title>
+<title>CCAR-P v1.1 問題演習（379問・本番形式70問模試）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root {
@@ -61,7 +61,7 @@ h1 { font-size: 24px; }
 .strip .v small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .strip .s { font-size: 11.5px; color: var(--muted); }
 
-.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .mode { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 4px; }
 .mode:hover { border-color: var(--accent); }
 .mode b { font-size: 15px; }
@@ -243,7 +243,20 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 .tw tr:last-child td { border-bottom: none; }
 .sc-strip { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
 .mode.sc { border-color: var(--d-S); background: var(--surface); border-left: 5px solid var(--d-S); }
+.wrap.wide { max-width: 1320px; }
+.exam-split { display: grid; grid-template-columns: minmax(380px, 1.02fr) minmax(420px, 1.15fr); gap: 18px; align-items: start; }
+.split-left { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+.split-right { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.hud { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12.5px; }
+.nav-grp { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface2); align-items: center; }
+.nav-grp-lbl { font-family: var(--font-num); font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+.range-box { border: 1px solid var(--line); background: var(--surface2); border-radius: 12px; padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.alert-box { border: 1px solid var(--warn); background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
 
+@media (max-width: 960px) {
+  .exam-split { grid-template-columns: 1fr; }
+  .split-left { position: static; max-height: none; overflow: visible; padding-right: 0; }
+}
 @media (max-width: 820px) {
   .strip { grid-template-columns: repeat(2, 1fr); }
   .modes, .ana-bar, .ana-split, .cmp-box { grid-template-columns: 1fr; }
@@ -336,11 +349,12 @@ function load() {
         exams: Array.isArray(s.exams) ? s.exams : [],
         flt: ["all", "scenario", "v11", "base"].includes(s.flt) ? s.flt : "all",
         shuf: typeof s.shuf === "boolean" ? s.shuf : true,
+        split: typeof s.split === "boolean" ? s.split : true,
         migratedV10: !!s.migratedV10
       };
     }
   } catch (e) {}
-  return { hist: {}, flags: {}, notes: {}, exams: [], flt: "all", shuf: true, migratedV10: false };
+  return { hist: {}, flags: {}, notes: {}, exams: [], flt: "all", shuf: true, split: true, migratedV10: false };
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
@@ -543,6 +557,7 @@ function inspectIdsWrongFirst(ids = Q.map(q => q.id)) {
 
 function home() {
   stopTimer(); sess = null; viewMode = "home";
+  app.classList.remove("wide");
   const P = pool();
   const all = statOf(P.map(q => q.id));
   const v11Pool = Q.filter(q => q.isV11);
@@ -566,7 +581,7 @@ function home() {
   <header class="top">
     <div><p class="eyebrow">CLAUDE CERTIFIED ARCHITECT – PROFESSIONAL ・ EXAM GUIDE v1.1</p>
     <h1>CCAR-P v1.1 問題演習</h1>
-    <p class="sub">Exam Guide v1.1 第5章の全39スキルに沿った練習問題 ${Q.length}問（70問模試・誤答分析対応）</p></div>
+    <p class="sub">Exam Guide v1.1 第5章の全39スキルに沿った練習問題 ${Q.length}問（本番形式シナリオ70問模試・誤答分析対応）</p></div>
     <nav class="toplinks"><a href="${PORTAL}">v1.1 ポータル</a><a href="${DECK}">スライド58枚</a><a class="adv" href="${CASES_URL}">実践編 74問</a></nav>
   </header>
   ${migrationMsg ? `<div class="mig-banner" role="status"><span>✓ ${esc(migrationMsg)}</span><button data-act="dismissMig">閉じる</button></div>` : ""}
@@ -580,7 +595,7 @@ function home() {
     </div>
     <label class="toggle"><input type="checkbox" id="shufTgl" ${store.shuf ? "checked" : ""}> 選択肢シャッフル（位置暗記防止）</label>
   </div>
-  <p class="note">個人学習用の非公式練習問題（Anthropic 非提携）です。v1.1では基礎200問の品質補正＋問題バンク109問＋長文共通シナリオ・成果物読解${scPool.length}問（9シナリオ）の計${Q.length}問を39スキルへ収録しています。進捗・選択履歴・誤答理由メモはこのブラウザにだけ保存されます。</p>
+  <p class="note">個人学習用の非公式練習問題（Anthropic 非提携）です。v1.1では基礎200問の品質補正＋問題バンク109問＋長文共通シナリオ・成果物読解${scPool.length}問（${scGroups.length}シナリオ）の計${Q.length}問を39スキルへ収録しています。進捗・選択履歴・誤答理由メモはこのブラウザにだけ保存されます。</p>
   <section class="strip" aria-label="全体の進み具合と初回・復習後の分離">
     <div><span class="k">解いた問題（表示内）</span><span class="v">${all.done}<small> / ${all.n}</small></span><span class="s">カバー率 ${pct(all.done, all.n)}%</span></div>
     <div><span class="k">初回正答率（実力値）</span><span class="v">${firstPct !== null ? firstPct + "<small>%</small>" : "—"}</span><span class="s">${all.done ? `初回正解 ${all.firstOk}/${all.done}問` : "未着手"}</span></div>
@@ -589,8 +604,10 @@ function home() {
     <div><span class="k">${lastExam ? "直近の模擬試験" : "配点加重推定"}</span><span class="v">${lastExam ? lastExam.score + "<small>%</small>" : (wEst ? wEst.current + "<small>%</small>" : "—")}</span><span class="s">${wEst ? `初回推定 ${wEst.first}% → 現在 ${wEst.current}%` : "未解答"}</span></div>
   </section>
   <section class="modes">
-    <button class="mode primary" data-act="exam"><b>v1.1 模擬試験 70問・120分</b><span>新配点どおりに抽出（1問1分43秒ペース）</span></button>
-    <button class="mode sc" data-act="scenario"><b>本番シナリオ・成果物（${scPool.length}問）</b><span>9シナリオ×3問連問（設定・ログ・評価表読解）</span></button>
+    <button class="mode primary" data-act="examScenario"><b>🏆 本番形式シナリオ模試 70問・120分</b><span>全${scGroups.length}シナリオ（${scPool.length}問）を本番配点比で完全再現</span></button>
+    <button class="mode sc" data-act="examHalf"><b>⚡ シナリオ ハーフ模試 21問・35分</b><span>未回答優先の7シナリオ×3問で短時間ペース確認</span></button>
+    <button class="mode" data-act="exam"><b>v1.1 全範囲ランダム模試 70問・120分</b><span>全${Q.length}問から配点比率で抽出（1問103秒目安）</span></button>
+    <button class="mode sc" data-act="scenario"><b>本番シナリオ・成果物（${scPool.length}問）</b><span>${scGroups.length}シナリオ連問（設定・ログ・評価表読解）</span></button>
     <button class="mode v11m" data-act="v11"><b>v1.1 新論点・難関（${v11Pool.length}問）</b><span>配置先・冪等性・Judge・6権限モードを集中演習</span></button>
     <button class="mode" data-act="weak"><b>苦手を解き直す（${weakIds.length}問）</b><span>間違えた問題・印つき（履歴更新あり）</span></button>
   </section>
@@ -652,6 +669,19 @@ function startInspect(ids, label, startIdx = 0, fromAnalysis = false) {
   sess = { mode: "inspect", label, ids, i: Math.max(0, Math.min(startIdx, ids.length - 1)), hideAns: false, fromAnalysis };
   renderQ(true);
 }
+function orderScenarioBlocks(picked) {
+  const blocks = [];
+  const scBuckets = new Map();
+  picked.forEach(q => {
+    if (q.scenarioId) {
+      if (!scBuckets.has(q.scenarioId)) { scBuckets.set(q.scenarioId, []); blocks.push(scBuckets.get(q.scenarioId)); }
+      scBuckets.get(q.scenarioId).push(q);
+    } else {
+      blocks.push([q]);
+    }
+  });
+  return shuffle(blocks).flatMap(blk => blk.length > 1 ? blk.slice().sort((a, b) => (a.scenarioOrder || 0) - (b.scenarioOrder || 0)) : blk);
+}
 function startExam() {
   viewMode = "session";
   let picked = [];
@@ -663,24 +693,56 @@ function startExam() {
     const seen = shuffle(dPool.filter(q => own(store.hist, q.id)));
     picked = picked.concat(scFresh.concat(v11Fresh, otherFresh, seen).slice(0, m.exam));
   });
-  // Keep linked scenario questions contiguous in scenarioOrder while shuffling standalone items and blocks
-  const blocks = [];
-  const scBuckets = new Map();
-  picked.forEach(q => {
-    if (q.scenarioId) {
-      if (!scBuckets.has(q.scenarioId)) { scBuckets.set(q.scenarioId, []); blocks.push(scBuckets.get(q.scenarioId)); }
-      scBuckets.get(q.scenarioId).push(q);
-    } else {
-      blocks.push([q]);
-    }
-  });
-  const ordered = shuffle(blocks).flatMap(blk => blk.length > 1 ? blk.slice().sort((a, b) => (a.scenarioOrder || 0) - (b.scenarioOrder || 0)) : blk);
-  const ids = ordered.map(q => q.id);
-  sess = { mode: "exam", label: "v1.1 模擬試験（70問）", ids, i: 0, sel: {}, flags: {}, conf: {}, spent: {}, qStart: Date.now(), perms: {}, deadline: Date.now() + EXAM_MIN * 60000 };
+  const ids = orderScenarioBlocks(picked).map(q => q.id);
+  sess = { mode: "exam", examKind: "standard70", durMin: EXAM_MIN, label: "v1.1 全範囲ランダム模試（70問）", ids, i: 0, sel: {}, flags: {}, conf: {}, spent: {}, qStart: Date.now(), perms: {}, deadline: Date.now() + EXAM_MIN * 60000 };
   startTimer();
   renderQ(true);
 }
-function startTimer() { stopTimer(); timerId = setInterval(() => { const el = document.getElementById("timer"); if (!sess || sess.mode !== "exam") return stopTimer(); const left = sess.deadline - Date.now(); if (left <= 0) { finishExam(); return; } if (el) { el.textContent = fmt(left); el.classList.toggle("low", left < 600000); } }, 1000); }
+function startScenarioExam() {
+  const scPool = Q.filter(q => q.bucket === "scenario");
+  if (!scPool.length) { flash("本番シナリオ問題が見つかりません"); return; }
+  viewMode = "session";
+  const ids = orderScenarioBlocks(scPool).map(q => q.id);
+  sess = { mode: "exam", examKind: "scenario70", durMin: EXAM_MIN, label: `v1.1 本番形式シナリオ模試（${ids.length}問）`, ids, i: 0, sel: {}, flags: {}, conf: {}, spent: {}, qStart: Date.now(), perms: {}, deadline: Date.now() + EXAM_MIN * 60000 };
+  startTimer();
+  renderQ(true);
+}
+function startHalfExam() {
+  const bySc = new Map();
+  Q.filter(q => q.bucket === "scenario" && q.scenarioId).forEach(q => {
+    if (!bySc.has(q.scenarioId)) bySc.set(q.scenarioId, []);
+    bySc.get(q.scenarioId).push(q);
+  });
+  const trios = Array.from(bySc.values()).filter(b => b.length === 3).map(b => b.slice().sort((a, c) => (a.scenarioOrder || 0) - (c.scenarioOrder || 0)));
+  const poolBlocks = trios.length >= 7 ? trios : Array.from(bySc.values()).map(b => b.slice().sort((a, c) => (a.scenarioOrder || 0) - (c.scenarioOrder || 0)));
+  const buckets = { 3: [], 2: [], 1: [], 0: [] };
+  shuffle(poolBlocks).forEach(blk => {
+    const freshCnt = blk.filter(q => !own(store.hist, q.id)).length;
+    const key = Math.min(3, freshCnt);
+    (buckets[key] || buckets[0]).push(blk);
+  });
+  const chosen = buckets[3].concat(buckets[2], buckets[1], buckets[0]).slice(0, 7);
+  const ids = shuffle(chosen).flat().map(q => q.id);
+  if (!ids.length) { flash("ハーフ模試用のシナリオが不足しています"); return; }
+  viewMode = "session";
+  const durMin = 35;
+  sess = { mode: "exam", examKind: "scenarioHalf", durMin, label: `v1.1 シナリオ ハーフ模試（${ids.length}問）`, ids, i: 0, sel: {}, flags: {}, conf: {}, spent: {}, qStart: Date.now(), perms: {}, deadline: Date.now() + durMin * 60000 };
+  startTimer();
+  renderQ(true);
+}
+function updatePacingHud() {
+  if (!sess || sess.mode !== "exam") return;
+  const total = sess.ids.length;
+  const ansCnt = sess.ids.filter(id => (sess.sel[id] || []).length > 0).length;
+  const remQ = Math.max(1, total - ansCnt);
+  const leftMs = Math.max(0, sess.deadline - Date.now());
+  const secPerQ = Math.round(leftMs / 1000 / remQ);
+  const aEl = document.getElementById("ansCntHud");
+  if (aEl) aEl.textContent = `解答済 ${ansCnt} / ${total}`;
+  const pEl = document.getElementById("paceHud");
+  if (pEl) { pEl.textContent = `残り目安 ${secPerQ}秒/問`; pEl.style.color = secPerQ < 70 ? "var(--ng)" : "var(--muted)"; }
+}
+function startTimer() { stopTimer(); timerId = setInterval(() => { const el = document.getElementById("timer"); if (!sess || sess.mode !== "exam") return stopTimer(); const left = sess.deadline - Date.now(); if (left <= 0) { finishExam(); return; } if (el) { el.textContent = fmt(left); el.classList.toggle("low", left < 600000); } updatePacingHud(); }, 1000); }
 function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
 const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 function commitElapsed() {
@@ -751,21 +813,30 @@ function renderQ(scrollTop = false) {
   const revealed = isInspect ? !sess.hideAns : (sess.mode === "practice" && sess.revealed[q.id]);
   const total = sess.ids.length;
   const dispAns = perm.filter(p => q.answer.includes(p.origL)).map(p => p.dispL);
+  const hasSc = !!(q.scenario || (Array.isArray(q.artifacts) && q.artifacts.length));
+  const useSplit = hasSc && !!store.split;
+  app.classList.toggle("wide", useSplit);
   if (!isInspect && !revealed) sess.qStart = Date.now();
 
-  let h = `<div class="qbar"><div class="left"><button class="link" data-act="${isExam ? "quitExam" : isInspect ? "exitInspect" : "home"}">← ${isExam ? "中断する" : isInspect ? (sess.fromAnalysis ? "分析へ戻る" : "ホームへ") : "ホームへ"}</button><span class="num" style="font-weight:700">${sess.i + 1} / ${total}</span><span style="font-size:13px;color:var(--muted)">${esc(sess.label)}</span></div>`;
-  if (isExam) h += `<span class="timer" id="timer" aria-live="off">${fmt(sess.deadline - Date.now())}</span>`;
-  else if (isInspect) h += `<span class="pill warn">閲覧専用（履歴変更なし）</span>`;
-  else h += `<span class="num" style="font-size:13px;color:var(--muted)">このセットの正解 ${sess.right} 問</span>`;
-  h += `</div>`;
+  let topBar = `<div class="qbar"><div class="left"><button class="link" data-act="${isExam ? "quitExam" : isInspect ? "exitInspect" : "home"}">← ${isExam ? "中断する" : isInspect ? (sess.fromAnalysis ? "分析へ戻る" : "ホームへ") : "ホームへ"}</button><span class="num" style="font-weight:700">${sess.i + 1} / ${total}</span><span style="font-size:13px;color:var(--muted)">${esc(sess.label)}</span>${hasSc ? `<button type="button" class="chip-btn ${store.split ? "on" : ""}" data-act="toggleSplit">2画面: ${store.split ? "ON" : "OFF"}</button>` : ""}</div>`;
+  if (isExam) {
+    const ansCnt = sess.ids.filter(id => (sess.sel[id] || []).length > 0).length;
+    const remQ = Math.max(1, total - ansCnt);
+    const leftMs = Math.max(0, sess.deadline - Date.now());
+    const secPerQ = Math.round(leftMs / 1000 / remQ);
+    topBar += `<div class="hud"><span id="ansCntHud" class="num">解答済 ${ansCnt} / ${total}</span><span id="paceHud" class="num" style="color:${secPerQ < 70 ? "var(--ng)" : "var(--muted)"}">残り目安 ${secPerQ}秒/問</span><span class="timer" id="timer" aria-live="off">${fmt(leftMs)}</span></div>`;
+  } else if (isInspect) topBar += `<span class="pill warn">閲覧専用（履歴変更なし）</span>`;
+  else topBar += `<span class="num" style="font-size:13px;color:var(--muted)">このセットの正解 ${sess.right} 問</span>`;
+  topBar += `</div>`;
   if (isInspect) {
-    h += `<div class="inspect-banner"><span>👁️ 解答回数・正答率を一切変更せずに問題・選択履歴・解説を確認しています（誤答理由の記録のみ保存可）</span><button type="button" data-act="togglePeek">${sess.hideAns ? "正解・選択履歴・解説を表示" : "解説を隠して頭で考える"}</button></div>`;
+    topBar += `<div class="inspect-banner"><span>👁️ 解答回数・正答率を一切変更せずに問題・選択履歴・解説を確認しています（誤答理由の記録のみ保存可）</span><button type="button" data-act="togglePeek">${sess.hideAns ? "正解・選択履歴・解説を表示" : "解説を隠して頭で考える"}</button></div>`;
   }
-  h += `<div class="progress"><i style="width:${pct(sess.i + 1, total)}%"></i></div>
-  <div id="qcard" class="card" style="--dc:${dcol(q.domain)}">
+  topBar += `<div class="progress"><i style="width:${pct(sess.i + 1, total)}%"></i></div>`;
+
+  let qCard = `<div id="qcard" class="card" style="--dc:${dcol(q.domain)}">
     <div class="qmeta"><span class="tag">${m.ch || ""} ${esc(q.domain)}</span><span class="num">スキル ${esc(q.obj)} ${esc(OBJ[q.obj] || "")}</span><span class="num">${esc(q.id)}</span>${q.bucket === "scenario" ? `<span class="pill mid">本番シナリオ ${esc(q.scenarioId || "")} (${q.scenarioOrder || 1}/${q.scenarioTotal || 1})</span>` : (q.isV11 ? '<span class="pill newtag">v1.1新論点/難関</span>' : '')}</div>
     ${isInspect && !sess.hideAns ? formatAttemptStrip(q) : ""}
-    ${renderScenarioArtifacts(q)}
+    ${!useSplit ? renderScenarioArtifacts(q) : ""}
     <p class="stem" id="qstem">${rich(q.stem)}</p>
     <p class="sel" id="qsel">${q.select > 1 ? `${q.select}つ選んでください` : "1つ選んでください"}${!isInspect && store.shuf ? "（選択肢シャッフル中）" : ""}</p>
     <div class="opts" id="optsBox" role="${q.select > 1 ? "group" : "radiogroup"}" aria-labelledby="qstem">`;
@@ -784,38 +855,39 @@ function renderQ(scrollTop = false) {
       if (b.length) badges = `<span class="opt-badges">${b.join("")}</span>`;
     }
     const why = revealed && q.why_not && own(q.why_not, origL) ? `<span class="why">${rich(q.why_not[origL])}</span>` : "";
-    h += `<label class="${cls}" data-orig="${origL}"><input type="${q.select > 1 ? "checkbox" : "radio"}" name="opt" value="${origL}" ${isChosen ? "checked" : ""} ${(revealed || isInspect) ? "disabled" : ""}><span class="L">${dispL}</span><span class="T">${rich(text)}${badges}</span>${why}</label>`;
+    qCard += `<label class="${cls}" data-orig="${origL}"><input type="${q.select > 1 ? "checkbox" : "radio"}" name="opt" value="${origL}" ${isChosen ? "checked" : ""} ${(revealed || isInspect) ? "disabled" : ""}><span class="L">${dispL}</span><span class="T">${rich(text)}${badges}</span>${why}</label>`;
   });
-  h += `</div>`;
+  qCard += `</div>`;
   if (!isInspect) {
     const curConf = revealed ? (hRec && hRec.lastConf) : (sess.conf && sess.conf[q.id]);
-    h += `<div class="conf-row"><span>感触（任意）：</span>${Object.entries(CONF_LABEL).map(([ck, cl]) => `<button type="button" class="conf-btn ${curConf === ck ? "on" : ""}" data-conf="${ck}">${cl}</button>`).join("")}</div>`;
+    qCard += `<div class="conf-row"><span>感触（任意）：</span>${Object.entries(CONF_LABEL).map(([ck, cl]) => `<button type="button" class="conf-btn ${curConf === ck ? "on" : ""}" data-conf="${ck}">${cl}</button>`).join("")}</div>`;
   }
   if (revealed) {
     const ok = isInspect ? !!(hRec && hRec.last) : same(chosenOrig, q.answer);
     const title = isInspect
       ? `正解：${dispAns.join("・")}${hRec && hRec.lastAns && hRec.lastAns.length ? `（直近の選択：${hRec.lastAns.join("・")} → ${ok ? "正解" : "不正解"}）` : ""}`
       : `${ok ? "正解" : "不正解"}　正解は ${dispAns.join("・")}${store.shuf ? `（元記号 ${q.answer.join("・")}）` : ""}`;
-    h += `<div class="verdict ${isInspect ? "ro" : (ok ? "ok" : "ng")}" role="status"><h3>${title}</h3><p>${rich(q.explanation)}</p>${q.source ? `<p class="src">出典の目安：${esc(q.source)}</p>` : ""}${OBJ_SLIDE[q.obj] ? `<a class="slide-cta" href="${slideUrl(OBJ_SLIDE[q.obj])}">この論点をスライドで復習する（p.${OBJ_SLIDE[q.obj]}）→</a>` : ""}</div>`;
-    h += renderNoteBox(q.id);
+    qCard += `<div class="verdict ${isInspect ? "ro" : (ok ? "ok" : "ng")}" role="status"><h3>${title}</h3><p>${rich(q.explanation)}</p>${q.source ? `<p class="src">出典の目安：${esc(q.source)}</p>` : ""}${OBJ_SLIDE[q.obj] ? `<a class="slide-cta" href="${slideUrl(OBJ_SLIDE[q.obj])}">この論点をスライドで復習する（p.${OBJ_SLIDE[q.obj]}）→</a>` : ""}</div>`;
+    qCard += renderNoteBox(q.id);
   }
   const flagged = isExam ? sess.flags[q.id] : own(store.flags, q.id);
-  h += `<div class="actions"><div class="grp">`;
-  if (isExam || isInspect) h += `<button class="btn" data-act="prev" ${sess.i === 0 ? "disabled" : ""}>前へ</button>`;
-  h += `<button class="btn flag ${flagged ? "on" : ""}" data-act="flag" aria-pressed="${flagged ? "true" : "false"}">${flagged ? "印をつけた" : "あとで見直す"}</button></div><div class="grp">`;
+  qCard += `<div class="actions"><div class="grp">`;
+  if (isExam || isInspect) qCard += `<button class="btn" data-act="prev" ${sess.i === 0 ? "disabled" : ""}>前へ</button>`;
+  qCard += `<button class="btn flag ${flagged ? "on" : ""}" data-act="flag" aria-pressed="${flagged ? "true" : "false"}">${flagged ? "印をつけた" : "あとで見直す"}</button></div><div class="grp">`;
   if (isExam) {
-    h += sess.i < total - 1 ? `<button class="btn main" data-act="next">次へ</button>` : `<button class="btn main" data-act="askFinish">採点する</button>`;
+    qCard += sess.i < total - 1 ? `<button class="btn main" data-act="next">次へ</button>` : `<button class="btn main" data-act="askFinish">採点する</button>`;
   } else if (isInspect) {
-    h += sess.i < total - 1 ? `<button class="btn main" data-act="next">次の問題 →</button>` : `<button class="btn main" data-act="${sess.fromAnalysis ? "exitInspect" : "home"}">${sess.fromAnalysis ? "分析へ戻る" : "ホームへ戻る"}</button>`;
+    qCard += sess.i < total - 1 ? `<button class="btn main" data-act="next">次の問題 →</button>` : `<button class="btn main" data-act="${sess.fromAnalysis ? "exitInspect" : "home"}">${sess.fromAnalysis ? "分析へ戻る" : "ホームへ戻る"}</button>`;
   } else if (!revealed) {
-    h += `<button class="btn main" id="chkBtn" data-act="check" ${chosenOrig.length !== q.select ? "disabled" : ""}>答え合わせ</button>`;
+    qCard += `<button class="btn main" id="chkBtn" data-act="check" ${chosenOrig.length !== q.select ? "disabled" : ""}>答え合わせ</button>`;
   } else {
-    h += sess.i < total - 1 ? `<button class="btn main" data-act="next">次の問題</button>` : `<button class="btn main" data-act="done">結果を見る</button>`;
+    qCard += sess.i < total - 1 ? `<button class="btn main" data-act="next">次の問題</button>` : `<button class="btn main" data-act="done">結果を見る</button>`;
   }
-  h += `</div></div><p class="kbd">${isInspect ? "キーボード：← / → で前後移動（入力欄以外）" : `キーボード：A〜F で選択、Enter で${isExam ? "次へ" : "答え合わせ／次へ"}`}</p></div>`;
+  qCard += `</div></div><p class="kbd">${isInspect ? "キーボード：← / → で前後移動（入力欄以外）" : `キーボード：A〜F で選択、Enter で${isExam ? "次へ" : "答え合わせ／次へ"}`}</p></div>`;
+
+  let navHtml = "";
   if (isExam || (isInspect && total > 1)) {
-    h += `<section class="card"><div class="sec-h"><h2 style="font-size:15px">問題一覧</h2><span class="hint">${isInspect ? "赤＝誤答中 / 緑＝正解中 / 下線＝理由メモあり" : "灰色＝解答済み、下線＝印あり"}</span></div><div class="navgrid">`;
-    sess.ids.forEach((id, k) => {
+    const mkBtn = (id, k) => {
       const c = [];
       if (isExam && (sess.sel[id] || []).length) c.push("ans");
       if (isInspect) {
@@ -826,12 +898,39 @@ function renderQ(scrollTop = false) {
       }
       if (k === sess.i) c.push("cur");
       if ((isExam ? sess.flags[id] : own(store.flags, id))) c.push("flg");
-      h += `<button class="${c.join(" ")}" data-act="go" data-k="${k}" aria-label="${k + 1}問目">${k + 1}</button>`;
-    });
-    if (isExam) h += `</div><div class="confirm" id="finishBox">`;
-    h += `</div></section>`;
+      return `<button class="${c.join(" ")}" data-act="go" data-k="${k}" aria-label="${k + 1}問目">${k + 1}</button>`;
+    };
+    navHtml += `<section class="card"><div class="sec-h"><h2 style="font-size:15px">問題一覧</h2><span class="hint">${isInspect ? "赤＝誤答中 / 緑＝正解中 / 下線＝理由メモあり" : "灰色＝解答済み、枠線＝シナリオ連問、下線＝印あり"}</span></div><div class="navgrid">`;
+    if (isExam) {
+      let idx = 0;
+      while (idx < sess.ids.length) {
+        const id0 = sess.ids[idx];
+        const scId = (byId[id0] || {}).scenarioId;
+        if (scId) {
+          let j = idx + 1;
+          while (j < sess.ids.length && (byId[sess.ids[j]] || {}).scenarioId === scId) j++;
+          if (j - idx > 1) {
+            navHtml += `<div class="nav-grp"><span class="nav-grp-lbl">${esc(scId)}</span>`;
+            for (let k = idx; k < j; k++) navHtml += mkBtn(sess.ids[k], k);
+            navHtml += `</div>`;
+            idx = j;
+            continue;
+          }
+        }
+        navHtml += mkBtn(id0, idx);
+        idx++;
+      }
+    } else {
+      sess.ids.forEach((id, k) => { navHtml += mkBtn(id, k); });
+    }
+    if (isExam) navHtml += `</div><div class="confirm" id="finishBox">`;
+    navHtml += `</div></section>`;
   }
-  app.innerHTML = h;
+
+  let bodyHtml = useSplit
+    ? `<div class="exam-split"><aside class="split-left" aria-label="共通シナリオと成果物">${renderScenarioArtifacts(q)}</aside><div class="split-right">${qCard}${navHtml}</div></div>`
+    : `${qCard}${navHtml}`;
+  app.innerHTML = topBar + bodyHtml;
   if (scrollTop) window.scrollTo({ top: 0 });
 }
 
@@ -849,6 +948,7 @@ function updateChoiceUI(q) {
   if (sess.mode === "exam") {
     const navBtn = document.querySelector(`.navgrid button[data-k="${sess.i}"]`);
     if (navBtn) navBtn.classList.toggle("ans", chosenOrig.length > 0);
+    updatePacingHud();
   }
 }
 
@@ -907,29 +1007,57 @@ function askFinish() {
 function finishExam() {
   stopTimer(); commitElapsed();
   const per = {}; let ok = 0;
-  sess.ids.forEach(id => {
+  const singleStat = { n: 0, ok: 0 }, multiStat = { n: 0, ok: 0 };
+  const slowQs = [];
+  sess.ids.forEach((id, k) => {
     const q = byId[id];
     const sel = sess.sel[id] || [];
     const r = sel.length === q.select && same(sel, q.answer);
+    const ms = (sess.spent && sess.spent[id]) || 0;
     if (r) ok++;
+    if (q.select > 1) { multiStat.n++; if (r) multiStat.ok++; } else { singleStat.n++; if (r) singleStat.ok++; }
+    if (ms >= 120000) slowQs.push({ k, id, sec: Math.round(ms / 1000), ok: r, stem: q.stem });
     if (sel.length > 0) record(q, r, sel, { mode: "exam", conf: (sess.conf && sess.conf[id]) || null, ms: (sess.spent && sess.spent[id]) ?? null });
-    per[q.domain] = per[q.domain] || { n: 0, ok: 0 }; per[q.domain].n++; if (r) per[q.domain].ok++;
+    per[q.domain] = per[q.domain] || { n: 0, ok: 0, ms: 0 };
+    per[q.domain].n++; if (r) per[q.domain].ok++; per[q.domain].ms += ms;
   });
+  const durMin = sess.durMin || EXAM_MIN;
+  const used = Math.max(0, durMin * 60000 - Math.max(0, sess.deadline - Date.now()));
   const score = pct(ok, sess.ids.length);
-  store.exams = (store.exams || []).concat({ t: Date.now(), score, ok, n: sess.ids.length, ver: "v1.1" }).slice(-20); save();
-  sess.result = { per, ok, score, used: EXAM_MIN * 60000 - Math.max(0, sess.deadline - Date.now()) };
+  const estScaled = Math.round(100 + score * 9);
+  const kind = sess.examKind || "standard70";
+  store.exams = (store.exams || []).concat({ t: Date.now(), score, ok, n: sess.ids.length, ver: kind, usedSec: Math.round(used / 1000), estScaled }).slice(-20); save();
+  sess.result = { per, ok, score, used, estScaled, singleStat, multiStat, slowQs, examKind: kind };
   result();
 }
 function result() {
-  const r = sess.result; const isExam = sess.mode === "exam";
+  app.classList.remove("wide");
+  if (sess.fullIds) { sess.ids = sess.fullIds; sess.fullIds = null; }
+  const r = sess.result; const isExam = sess.mode === "exam" || !!r.examKind;
+  const avgSecAll = Math.round((r.used || 0) / 1000 / Math.max(1, sess.ids.length));
+  const ngIds = sess.ids.filter(id => !same(sess.sel[id] || [], byId[id].answer));
+  const rangeHtml = isExam && sess.ids.length === 70
+    ? (() => {
+        const minOk = Math.max(0, r.ok - 10), maxOk = Math.min(60, r.ok);
+        return `<div class="range-box"><b>採点対象60問（不採点10問除外）の想定レンジ：${pct(minOk, 60)}% 〜 ${pct(maxOk, 60)}%（正解 ${minOk}〜${maxOk} / 60問）</b><span class="hint">本番は70問中10問が採点対象外です。換算推定 <b>${r.estScaled} 点</b>（参考合格ライン 720 / 1000 スケール）</span></div>`;
+      })()
+    : "";
+  const fmtStatHtml = r.singleStat || r.multiStat
+    ? `<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)"><span>1つ選択：<b>${r.singleStat.ok}/${r.singleStat.n}（${pct(r.singleStat.ok, r.singleStat.n)}%）</b></span><span>複数選択：<b>${r.multiStat.ok}/${r.multiStat.n}（${pct(r.multiStat.ok, r.multiStat.n)}%）</b></span>${isExam ? `<span>平均回答時間：<b>${avgSecAll}秒/問</b></span>` : ""}</div>`
+    : "";
+  const slowHtml = r.slowQs && r.slowQs.length
+    ? `<div class="alert-box"><b>⏱ 120秒以上かかった問題（${r.slowQs.length}問）：</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${r.slowQs.slice(0, 12).map(x => `<button type="button" class="chip-btn" data-act="review" data-k="${x.k}">${x.k + 1}. ${esc(x.id)}（${x.sec}秒・${x.ok ? "○" : "×"}）</button>`).join("")}</div></div>`
+    : "";
+
   let h = `<div class="qbar"><button class="link" data-act="home">← ホームへ</button><button class="link" data-act="analysis">📊 誤答・認知分析を見る</button></div>
-  <section class="card"><p class="eyebrow">${isExam ? "v1.1 模擬試験の結果" : "練習の結果"}</p>
-  <div class="score"><div><p class="big">${r.score}<span style="font-size:24px">%</span></p><p class="lbl">${r.ok} / ${sess.ids.length} 問正解${isExam ? `　所要 ${fmt(r.used)}` : ""}</p></div>
-  <p style="flex:1;min-width:220px;font-size:13px;color:var(--muted)">本番の合格ラインは換算スコア720（70問中採点60問・正答率とは別物）です。この正答率は領域ごとの弱点発見に使ってください。</p></div>
+  <section class="card"><p class="eyebrow">${isExam ? esc(sess.label || "v1.1 模擬試験の結果") : "練習の結果"}</p>
+  <div class="score"><div><p class="big">${r.score}<span style="font-size:24px">%</span></p><p class="lbl">${r.ok} / ${sess.ids.length} 問正解${isExam ? `　所要 ${fmt(r.used)}（${avgSecAll}秒/問）` : ""}</p></div>
+  <p style="flex:1;min-width:220px;font-size:13px;color:var(--muted)">${isExam ? `換算スコア参考推定：<b>${r.estScaled} 点</b>（合格ライン 720）。領域別スコアと所要時間から本番弱点を特定してください。` : "本番の合格ラインは換算スコア720です。領域ごとの弱点発見に活用してください。"}</p></div>
+  ${rangeHtml}${fmtStatHtml}
   <div class="dbars">`;
-  Object.keys(DOM).forEach(d => { const p = r.per[d]; if (!p) return; h += `<div class="dbar" style="--dc:${dcol(d)}"><span>${DOM[d].ch} ${esc(d)}</span><div class="bar"><i style="width:${pct(p.ok, p.n)}%"></i></div><span class="num">${p.ok}/${p.n}</span></div>`; });
-  h += `</div></section><section style="display:flex;flex-direction:column;gap:10px"><div class="sec-h"><h2>問題ごとの見直し</h2><span class="hint">押すと選択履歴・解説・誤答理由メモを開きます（履歴は変わりません）</span></div><div class="rlist">`;
-  sess.ids.forEach((id, k) => { const q = byId[id]; const okk = same(sess.sel[id] || [], q.answer); h += `<button class="ritem" data-act="review" data-k="${k}"><span class="num">${k + 1}. ${esc(q.id)}</span><span class="s">${esc(q.stem)}</span><span class="pill ${okk ? "ok" : "ng"}">${okk ? "正解" : "不正解"}</span></button>`; });
+  Object.keys(DOM).forEach(d => { const p = r.per[d]; if (!p) return; const avgD = typeof p.ms === "number" && p.n ? `・${Math.round(p.ms / 1000 / p.n)}秒/問` : ""; h += `<div class="dbar" style="--dc:${dcol(d)}"><span>${DOM[d].ch} ${esc(d)}</span><div class="bar"><i style="width:${pct(p.ok, p.n)}%"></i></div><span class="num">${p.ok}/${p.n} (${pct(p.ok, p.n)}%${avgD})</span></div>`; });
+  h += `</div>${slowHtml}<div style="display:flex;flex-wrap:wrap;gap:8px">${ngIds.length ? `<button class="btn main" data-act="reviewWrong">👁️ 誤答のみ見直す（${ngIds.length}問）</button>` : ""}${isExam ? `<button class="btn" data-act="exportExamAi">📥 この模試結果のAI分析JSON</button>` : ""}</div></section><section style="display:flex;flex-direction:column;gap:10px"><div class="sec-h"><h2>問題ごとの見直し</h2><span class="hint">押すと選択履歴・解説・誤答理由メモを開きます（履歴は変わりません）</span></div><div class="rlist">`;
+  sess.ids.forEach((id, k) => { const q = byId[id]; const okk = same(sess.sel[id] || [], q.answer); const sec = Math.round(((sess.spent && sess.spent[id]) || 0) / 1000); h += `<button class="ritem" data-act="review" data-k="${k}"><span class="num">${k + 1}. ${esc(q.id)}${sec ? ` (${sec}s)` : ""}</span><span class="s">${esc(q.stem)}</span><span class="pill ${okk ? "ok" : "ng"}">${okk ? "正解" : "不正解"}</span></button>`; });
   h += `</div></section>`;
   app.innerHTML = h; window.scrollTo({ top: 0 });
 }
@@ -1091,6 +1219,7 @@ function renderAnaListHTML(ana) {
 
 function analysisView(preserveFocus = false) {
   stopTimer(); sess = null; viewMode = "analysis";
+  app.classList.remove("wide");
   const ana = computeAnalytics();
   const s = ana.all;
   const fPct = s.done ? pct(s.firstOk, s.done) : null;
@@ -1376,9 +1505,33 @@ app.addEventListener("click", e => {
   if (a === "practiceList") { try { const ids = JSON.parse(b.dataset.ids || "[]"); return startPractice(ids, `抽出一覧を解き直す（${ids.length}問）`); } catch (err) {} return; }
   if (a === "inspectAt") { try { const ids = JSON.parse(b.dataset.ids || "[]"); const idx = Math.max(0, +b.dataset.idx || 0); return startInspect(ids, `分析一覧から閲覧（${ids.length}問）`, idx, true); } catch (err) {} return; }
   if (a === "togglePeek" && sess && sess.mode === "inspect") { sess.hideAns = !sess.hideAns; return renderQ(false); }
+  if (a === "toggleSplit") { store.split = !store.split; save(); if (sess) return renderQ(false); return; }
   if (a === "exitInspect") { if (sess && sess.fromAnalysis) return analysisView(); return home(); }
   if (a === "home") return home();
+  if (a === "examScenario") return startScenarioExam();
+  if (a === "examHalf") return startHalfExam();
   if (a === "exam") return startExam();
+  if (a === "reviewWrong" && sess && sess.result) {
+    const base = sess.fullIds || sess.ids;
+    const ngIds = base.filter(id => !same(sess.sel[id] || [], byId[id].answer));
+    if (!ngIds.length) { flash("誤答した問題はありません"); return; }
+    sess.fullIds = base.slice();
+    sess.ids = ngIds;
+    return review(0);
+  }
+  if (a === "exportExamAi" && sess && sess.result) {
+    const r = sess.result;
+    const base = sess.fullIds || sess.ids;
+    const out = {
+      meta: { portalId: PORTAL_ID, examKind: r.examKind || "exam", label: sess.label, exportedAt: new Date().toISOString(), scorePct: r.score, estScaledScore: r.estScaled, ok: r.ok, total: base.length, usedSec: Math.round((r.used || 0) / 1000), singleStat: r.singleStat, multiStat: r.multiStat },
+      perDomain: r.per,
+      slowQuestionsOver120s: r.slowQs || [],
+      items: base.map((id, idx) => { const q = byId[id]; const sel = sess.sel[id] || []; return { order: idx + 1, id, domain: q.domain, skillId: q.obj, scenarioId: q.scenarioId || null, selected: sel, answer: q.answer, correct: same(sel, q.answer), spentSec: Math.round(((sess.spent && sess.spent[id]) || 0) / 1000), conf: (sess.conf && sess.conf[id]) || null, stem: q.stem }; })
+    };
+    downloadJson(out, `ccarp-v11-mock-result-${new Date().toISOString().slice(0, 10)}.json`);
+    flash("模試結果のAI分析用JSONをダウンロードしました");
+    return;
+  }
   if (a === "scenario") return startPractice(sortScenarios(Q.filter(q => q.bucket === "scenario")).map(q => q.id), "本番シナリオ・成果物");
   if (a === "scOne") { const scId = b.dataset.sc; const blk = sortScenarios(Q.filter(q => q.scenarioId === scId)); return startPractice(blk.map(q => q.id), `${scId} ${blk[0] ? blk[0].scenarioTitle : ""}`); }
   if (a === "v11") return startPractice(shuffle(Q.filter(q => q.isV11)).map(q => q.id), "v1.1 新論点・難関");
@@ -1398,7 +1551,7 @@ app.addEventListener("click", e => {
   if (a === "quitExam") { const box = document.getElementById("finishBox"); if (box) { box.innerHTML = `<span>模擬試験を中断します。</span><button class="btn main" data-act="home">中断する</button><button class="btn" data-act="cancelFinish">続ける</button>`; box.scrollIntoView({ block: "nearest" }); } return; }
   if (a === "review") return review(+b.dataset.k);
   if (a === "reset") { document.getElementById("resetBox").innerHTML = `<span>v1.1の解答記録・印・誤答理由メモ・模擬試験履歴をすべて消します（旧版 v1.0 側の記録は消えません）。</span><button class="btn" data-act="resetYes">消す</button><button class="btn main" data-act="home">やめる</button>`; return; }
-  if (a === "resetYes") { store = { hist: {}, flags: {}, notes: {}, exams: [], flt: store.flt, shuf: store.shuf, migratedV10: true }; save(); migrationMsg = ""; return home(); }
+  if (a === "resetYes") { store = { hist: {}, flags: {}, notes: {}, exams: [], flt: store.flt, shuf: store.shuf, split: store.split, migratedV10: true }; save(); migrationMsg = ""; return home(); }
 });
 
 function route() {
@@ -1409,6 +1562,8 @@ function route() {
   let hit = true;
   if (h === "analysis") analysisView();
   else if (h === "inspect") { const p = inspectIdsWrongFirst(); startInspect(p.ids, p.label, 0, false); }
+  else if (h === "mock-v11") startScenarioExam();
+  else if (h === "mock-half") startHalfExam();
   else if (h === "exam") startExam();
   else if (h === "scenario") startPractice(sortScenarios(Q.filter(q => q.bucket === "scenario")).map(q => q.id), "本番シナリオ・成果物");
   else if (h === "v11") startPractice(shuffle(Q.filter(q => q.isV11)).map(q => q.id), "v1.1 新論点・難関");
