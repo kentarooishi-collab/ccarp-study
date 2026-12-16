@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCAR-P v1.1 問題演習（309問・70問模試）</title>
+<title>CCAR-P v1.1 問題演習（336問・70問模試）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root {
@@ -224,6 +224,26 @@ td.c { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-s
 .cmp-col .why-item { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; margin-top: 2px; }
 .export-box { background: var(--surface); border: 1px solid var(--d-S); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
 
+/* Shared Scenarios & Artifacts */
+.sc-box { border: 1px solid var(--line); border-left: 5px solid var(--d-S); border-radius: 12px; background: var(--bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.sc-box > summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; list-style: none; }
+.sc-box > summary::-webkit-details-marker { display: none; }
+.sc-box > summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+.sc-box[open] > summary::after { content: "▴"; }
+.sc-body { font-size: 14px; line-height: 1.75; margin: 0; white-space: pre-wrap; color: var(--ink); }
+.art-list { display: flex; flex-direction: column; gap: 10px; }
+.art-box { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.art-head { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: var(--surface2); border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 700; }
+.art-badge { font-family: var(--font-num); font-size: 10.5px; letter-spacing: .06em; padding: 1px 7px; border-radius: 5px; background: var(--ink); color: var(--bg); text-transform: uppercase; }
+.art-pre { margin: 0; padding: 11px 13px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; line-height: 1.55; overflow-x: auto; white-space: pre; color: var(--ink); }
+.tw { overflow-x: auto; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.tw th, .tw td { padding: 7px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tw th { background: var(--surface2); font-weight: 700; font-size: 12px; }
+.tw tr:last-child td { border-bottom: none; }
+.sc-strip { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+.mode.sc { border-color: var(--d-S); background: var(--surface); border-left: 5px solid var(--d-S); }
+
 @media (max-width: 820px) {
   .strip { grid-template-columns: repeat(2, 1fr); }
   .modes, .ana-bar, .ana-split, .cmp-box { grid-template-columns: 1fr; }
@@ -314,7 +334,7 @@ function load() {
         flags: (s.flags && typeof s.flags === "object" && !Array.isArray(s.flags)) ? s.flags : {},
         notes: (s.notes && typeof s.notes === "object" && !Array.isArray(s.notes)) ? s.notes : {},
         exams: Array.isArray(s.exams) ? s.exams : [],
-        flt: ["all", "v11", "base"].includes(s.flt) ? s.flt : "all",
+        flt: ["all", "scenario", "v11", "base"].includes(s.flt) ? s.flt : "all",
         shuf: typeof s.shuf === "boolean" ? s.shuf : true,
         migratedV10: !!s.migratedV10
       };
@@ -463,9 +483,17 @@ function mergeLegacyProgress(isAuto = false) {
 }
 
 function pool(flt = store.flt) {
+  if (flt === "scenario") return Q.filter(q => q.bucket === "scenario");
   if (flt === "v11") return Q.filter(q => q.isV11);
   if (flt === "base") return Q.filter(q => !q.isV11);
   return Q;
+}
+function sortScenarios(qs) {
+  return qs.slice().sort((a, b) => {
+    const sa = a.scenarioId || "", sb = b.scenarioId || "";
+    if (sa !== sb) return sa.localeCompare(sb);
+    return (a.scenarioOrder || 0) - (b.scenarioOrder || 0);
+  });
 }
 function statOf(ids) {
   let done = 0, ok = 0, firstOk = 0, everNg = 0, overcome = 0, regressed = 0, shaky = 0, solid = 0;
@@ -518,6 +546,10 @@ function home() {
   const P = pool();
   const all = statOf(P.map(q => q.id));
   const v11Pool = Q.filter(q => q.isV11);
+  const scPool = sortScenarios(Q.filter(q => q.bucket === "scenario"));
+  const scGroups = [];
+  const scSeen = new Set();
+  scPool.forEach(q => { if (q.scenarioId && !scSeen.has(q.scenarioId)) { scSeen.add(q.scenarioId); scGroups.push({ id: q.scenarioId, title: q.scenarioTitle || q.scenarioId, count: scPool.filter(x => x.scenarioId === q.scenarioId).length }); } });
   const weakIds = Q.filter(q => (own(store.hist, q.id) && !store.hist[q.id].last) || own(store.flags, q.id)).map(q => q.id);
   const wrongIdsAll = Q.filter(q => own(store.hist, q.id) && !store.hist[q.id].last).map(q => q.id);
   const everNgIdsAll = Q.filter(q => { const h = own(store.hist, q.id) ? store.hist[q.id] : null; return h && h.n && !firstInfo(h).val; }).map(q => q.id);
@@ -542,12 +574,13 @@ function home() {
     <div class="ctrl-grp">
       <b>表示対象：</b>
       <button class="chip-btn ${store.flt === "all" ? "on" : ""}" data-flt="all">すべて（${Q.length}問）</button>
+      <button class="chip-btn ${store.flt === "scenario" ? "on" : ""}" data-flt="scenario">本番シナリオ・成果物（${scPool.length}問）</button>
       <button class="chip-btn ${store.flt === "v11" ? "on" : ""}" data-flt="v11">v1.1新論点・難関（${v11Pool.length}問）</button>
       <button class="chip-btn ${store.flt === "base" ? "on" : ""}" data-flt="base">基礎・補強（${Q.length - v11Pool.length}問）</button>
     </div>
     <label class="toggle"><input type="checkbox" id="shufTgl" ${store.shuf ? "checked" : ""}> 選択肢シャッフル（位置暗記防止）</label>
   </div>
-  <p class="note">個人学習用の非公式練習問題（Anthropic 非提携）です。進捗・選択履歴・誤答理由メモはこのブラウザにだけ保存されます（既存の履歴も保持されます）。</p>
+  <p class="note">個人学習用の非公式練習問題（Anthropic 非提携）です。v1.1では基礎200問の品質補正＋問題バンク109問＋長文共通シナリオ・成果物読解${scPool.length}問（9シナリオ）の計${Q.length}問を39スキルへ収録しています。進捗・選択履歴・誤答理由メモはこのブラウザにだけ保存されます。</p>
   <section class="strip" aria-label="全体の進み具合と初回・復習後の分離">
     <div><span class="k">解いた問題（表示内）</span><span class="v">${all.done}<small> / ${all.n}</small></span><span class="s">カバー率 ${pct(all.done, all.n)}%</span></div>
     <div><span class="k">初回正答率（実力値）</span><span class="v">${firstPct !== null ? firstPct + "<small>%</small>" : "—"}</span><span class="s">${all.done ? `初回正解 ${all.firstOk}/${all.done}問` : "未着手"}</span></div>
@@ -557,10 +590,11 @@ function home() {
   </section>
   <section class="modes">
     <button class="mode primary" data-act="exam"><b>v1.1 模擬試験 70問・120分</b><span>新配点どおりに抽出（1問1分43秒ペース）</span></button>
+    <button class="mode sc" data-act="scenario"><b>本番シナリオ・成果物（${scPool.length}問）</b><span>9シナリオ×3問連問（設定・ログ・評価表読解）</span></button>
     <button class="mode v11m" data-act="v11"><b>v1.1 新論点・難関（${v11Pool.length}問）</b><span>配置先・冪等性・Judge・6権限モードを集中演習</span></button>
     <button class="mode" data-act="weak"><b>苦手を解き直す（${weakIds.length}問）</b><span>間違えた問題・印つき（履歴更新あり）</span></button>
-    <button class="mode" data-act="random"><b>ランダムに20問</b><span>未回答の問題を優先して出題</span></button>
   </section>
+  ${scGroups.length ? `<div class="ctrl" style="gap:8px"><div class="ctrl-grp"><b>共通シナリオ別：</b>${scGroups.map(g => `<button class="chip-btn" data-act="scOne" data-sc="${esc(g.id)}">${esc(g.id)} ${esc(g.title)}（${g.count}）</button>`).join("")}</div><button class="chip-btn" data-act="random">未回答優先ランダム20問</button></div>` : ""}
   <section class="ana-bar">
     <button class="ana-cta" data-act="analysis"><div><b>📊 誤答・認知傾向の分析ダッシュボード</b><span>選択と正解の対比一覧・初回vs復習後・誤答理由集計・AI分析用JSON出力</span></div><span class="go">分析を開く →</span></button>
     <button class="ana-cta ro" data-act="inspectWrong"><div><b>👁️ 誤答を履歴変更なしで閲覧（${roPack.ids.length}問）</b><span>正答率や回数を変えずに選択履歴・解説・誤答理由を確認／記録</span></div><span class="go">閲覧のみ →</span></button>
@@ -620,15 +654,28 @@ function startInspect(ids, label, startIdx = 0, fromAnalysis = false) {
 }
 function startExam() {
   viewMode = "session";
-  let ids = [];
+  let picked = [];
   Object.entries(DOM).forEach(([d, m]) => {
     const dPool = Q.filter(q => q.domain === d);
-    const v11Fresh = shuffle(dPool.filter(q => q.isV11 && !own(store.hist, q.id)));
+    const scFresh = shuffle(dPool.filter(q => q.bucket === "scenario" && !own(store.hist, q.id)));
+    const v11Fresh = shuffle(dPool.filter(q => q.isV11 && q.bucket !== "scenario" && !own(store.hist, q.id)));
     const otherFresh = shuffle(dPool.filter(q => !q.isV11 && !own(store.hist, q.id)));
     const seen = shuffle(dPool.filter(q => own(store.hist, q.id)));
-    ids = ids.concat(v11Fresh.concat(otherFresh, seen).slice(0, m.exam).map(q => q.id));
+    picked = picked.concat(scFresh.concat(v11Fresh, otherFresh, seen).slice(0, m.exam));
   });
-  ids = shuffle(ids);
+  // Keep linked scenario questions contiguous in scenarioOrder while shuffling standalone items and blocks
+  const blocks = [];
+  const scBuckets = new Map();
+  picked.forEach(q => {
+    if (q.scenarioId) {
+      if (!scBuckets.has(q.scenarioId)) { scBuckets.set(q.scenarioId, []); blocks.push(scBuckets.get(q.scenarioId)); }
+      scBuckets.get(q.scenarioId).push(q);
+    } else {
+      blocks.push([q]);
+    }
+  });
+  const ordered = shuffle(blocks).flatMap(blk => blk.length > 1 ? blk.slice().sort((a, b) => (a.scenarioOrder || 0) - (b.scenarioOrder || 0)) : blk);
+  const ids = ordered.map(q => q.id);
   sess = { mode: "exam", label: "v1.1 模擬試験（70問）", ids, i: 0, sel: {}, flags: {}, conf: {}, spent: {}, qStart: Date.now(), perms: {}, deadline: Date.now() + EXAM_MIN * 60000 };
   startTimer();
   renderQ(true);
@@ -644,6 +691,29 @@ function commitElapsed() {
   sess.spent = sess.spent || {};
   sess.spent[qid] = Math.min(600000, (sess.spent[qid] || 0) + dt);
   sess.qStart = Date.now();
+}
+
+function renderArtifactBody(content) {
+  const lines = String(content || "").split("\n");
+  const isPipeTable = lines.some(l => l.trim().startsWith("|")) && lines.every(l => !l.trim() || l.trim().startsWith("|"));
+  if (isPipeTable) {
+    const rows = lines.filter(l => l.trim().startsWith("|") && !/^\|\s*[-:| ]+\|$/.test(l.trim()));
+    if (rows.length) {
+      const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(x => x.trim());
+      const head = parseRow(rows[0]);
+      return `<div class="tw"><table><thead><tr>${head.map(c => `<th>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${parseRow(r).map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+  }
+  return `<pre class="art-pre"><code>${esc(content)}</code></pre>`;
+}
+
+function renderScenarioArtifacts(q) {
+  if (!q.scenario && !(Array.isArray(q.artifacts) && q.artifacts.length)) return "";
+  const scTag = q.scenarioId ? `<span class="pill mid">共通シナリオ ${esc(q.scenarioId)}（${q.scenarioOrder || 1}/${q.scenarioTotal || 1}問目）</span>` : "";
+  const arts = Array.isArray(q.artifacts) && q.artifacts.length
+    ? `<div class="art-list">${q.artifacts.map(a => `<div class="art-box"><div class="art-head"><span class="art-badge">${esc(a.kind || "doc")}</span><span>${esc(a.title || "参考資料")}</span></div>${renderArtifactBody(a.content)}</div>`).join("")}</div>`
+    : "";
+  return `<details class="sc-box" open><summary>${scTag}<span>${esc(q.scenarioTitle || "シナリオ・成果物")}</span></summary>${q.scenario ? `<p class="sc-body">${rich(q.scenario)}</p>` : ""}${arts}</details>`;
 }
 
 function renderNoteBox(qid) {
@@ -693,8 +763,9 @@ function renderQ(scrollTop = false) {
   }
   h += `<div class="progress"><i style="width:${pct(sess.i + 1, total)}%"></i></div>
   <div id="qcard" class="card" style="--dc:${dcol(q.domain)}">
-    <div class="qmeta"><span class="tag">${m.ch || ""} ${esc(q.domain)}</span><span class="num">スキル ${esc(q.obj)} ${esc(OBJ[q.obj] || "")}</span><span class="num">${esc(q.id)}</span>${q.isV11 ? '<span class="pill newtag">v1.1新論点/難関</span>' : ''}</div>
+    <div class="qmeta"><span class="tag">${m.ch || ""} ${esc(q.domain)}</span><span class="num">スキル ${esc(q.obj)} ${esc(OBJ[q.obj] || "")}</span><span class="num">${esc(q.id)}</span>${q.bucket === "scenario" ? `<span class="pill mid">本番シナリオ ${esc(q.scenarioId || "")} (${q.scenarioOrder || 1}/${q.scenarioTotal || 1})</span>` : (q.isV11 ? '<span class="pill newtag">v1.1新論点/難関</span>' : '')}</div>
     ${isInspect && !sess.hideAns ? formatAttemptStrip(q) : ""}
+    ${renderScenarioArtifacts(q)}
     <p class="stem" id="qstem">${rich(q.stem)}</p>
     <p class="sel" id="qsel">${q.select > 1 ? `${q.select}つ選んでください` : "1つ選んでください"}${!isInspect && store.shuf ? "（選択肢シャッフル中）" : ""}</p>
     <div class="opts" id="optsBox" role="${q.select > 1 ? "group" : "radiogroup"}" aria-labelledby="qstem">`;
@@ -989,6 +1060,7 @@ function renderAnaListHTML(ana) {
       <div class="head">
         <span class="tag">${m.ch || ""} ${esc(q.domain)}</span>
         <span class="num">${esc(q.id)} ・ スキル ${esc(q.obj)} ${esc(OBJ[q.obj] || "")}</span>
+        ${q.scenarioId ? `<span class="pill mid">共通シナリオ ${esc(q.scenarioId)} (${q.scenarioOrder || 1}/${q.scenarioTotal || 1})</span>` : ""}
         <span class="pill ${lcCls}">${lcLab}</span>
         <span>解答 ${hh.n}回（正解 ${hh.ok}回）</span>
         ${hh.lastConf ? `<span class="pill none">${CONF_LABEL[hh.lastConf] || hh.lastConf}</span>` : ""}
@@ -997,6 +1069,7 @@ function renderAnaListHTML(ana) {
         <button class="chip-btn ro" data-act="inspectAt" data-qid="${esc(q.id)}" data-idx="${idx}" data-ids="${idsAttr}">👁️ 解説・理由編集</button>
       </div>
       <p class="stem-p">${rich(q.stem)}</p>
+      ${q.scenario ? `<details class="sc-box"><summary><span class="pill mid">${esc(q.scenarioId || "")}</span><span>共通シナリオ・成果物を表示</span></summary><p class="sc-body">${rich(q.scenario)}</p>${Array.isArray(q.artifacts) ? `<div class="art-list">${q.artifacts.map(a => `<div class="art-box"><div class="art-head"><span class="art-badge">${esc(a.kind || "doc")}</span><span>${esc(a.title || "")}</span></div>${renderArtifactBody(a.content)}</div>`).join("")}</div>` : ""}</details>` : ""}
       <div class="cmp-box">
         <div class="cmp-col yours ${hh.last ? "ok" : ""}">
           <b class="hd">あなたの選択${lastAns.length ? `（直近：${lastAns.join("・")}）` : ""}</b>
@@ -1119,6 +1192,11 @@ function buildAiPayload(scope = exportScope) {
       skillName: OBJ[q.obj] || "",
       selectCount: q.select,
       isV11Topic: !!q.isV11,
+      scenarioId: q.scenarioId || null,
+      scenarioTitle: q.scenarioTitle || null,
+      scenarioOrder: q.scenarioOrder || null,
+      scenario: q.scenario || null,
+      artifacts: Array.isArray(q.artifacts) ? q.artifacts : null,
       stem: q.stem,
       options: q.options,
       correctAnswer: q.answer,
@@ -1301,6 +1379,8 @@ app.addEventListener("click", e => {
   if (a === "exitInspect") { if (sess && sess.fromAnalysis) return analysisView(); return home(); }
   if (a === "home") return home();
   if (a === "exam") return startExam();
+  if (a === "scenario") return startPractice(sortScenarios(Q.filter(q => q.bucket === "scenario")).map(q => q.id), "本番シナリオ・成果物");
+  if (a === "scOne") { const scId = b.dataset.sc; const blk = sortScenarios(Q.filter(q => q.scenarioId === scId)); return startPractice(blk.map(q => q.id), `${scId} ${blk[0] ? blk[0].scenarioTitle : ""}`); }
   if (a === "v11") return startPractice(shuffle(Q.filter(q => q.isV11)).map(q => q.id), "v1.1 新論点・難関");
   if (a === "random") { const P = pool(); const fresh = shuffle(P.filter(q => !own(store.hist, q.id))); const rest = shuffle(P.filter(q => own(store.hist, q.id))); return startPractice(fresh.concat(rest).slice(0, 20).map(q => q.id), "ランダム20問"); }
   if (a === "weak") return startPractice(shuffle(Q.filter(q => (own(store.hist, q.id) && !store.hist[q.id].last) || own(store.flags, q.id))).map(q => q.id), "苦手の復習");
@@ -1330,6 +1410,7 @@ function route() {
   if (h === "analysis") analysisView();
   else if (h === "inspect") { const p = inspectIdsWrongFirst(); startInspect(p.ids, p.label, 0, false); }
   else if (h === "exam") startExam();
+  else if (h === "scenario") startPractice(sortScenarios(Q.filter(q => q.bucket === "scenario")).map(q => q.id), "本番シナリオ・成果物");
   else if (h === "v11") startPractice(shuffle(Q.filter(q => q.isV11)).map(q => q.id), "v1.1 新論点・難関");
   else if (h === "weak") startPractice(shuffle(Q.filter(q => (own(store.hist, q.id) && !store.hist[q.id].last) || own(store.flags, q.id))).map(q => q.id), "苦手の復習");
   else if (h === "random") { const P = pool(); const fresh = shuffle(P.filter(q => !own(store.hist, q.id))); const rest = shuffle(P.filter(q => own(store.hist, q.id))); startPractice(fresh.concat(rest).slice(0, 20).map(q => q.id), "ランダム20問"); }

@@ -10,7 +10,7 @@ Claude Certified Architect – Professional（CCAR-P）の学習用サイト。G
 | **親ポータル（総合ハブ）** | バージョン選択・改訂比較表 | https://kentarooishi-collab.github.io/ccarp-study/ |
 | **新バージョン（v1.1・現行）** | **v1.1 学習ポータル（2026-12-07〜・70問・39スキル）** | https://kentarooishi-collab.github.io/ccarp-study/v1.1/ |
 | ↳ v1.1 教材 | スライド（58枚） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/slides/ |
-| ↳ v1.1 演習 | 問題演習（309問・70問模試・シャッフル） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/drill/ |
+| ↳ v1.1 演習 | 問題演習（336問・本番シナリオ・70問模試・誤答分析） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/drill/ |
 | ↳ v1.1 実践 | 実践編（上級ケース演習 74問） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/cases/ |
 | ↳ v1.1 資料 | 資料一覧（39スキル診断・4大クラウド比較表） | https://kentarooishi-collab.github.io/ccarp-study/v1.1/docs/ |
 | **旧バージョン（v1.0・アーカイブ）** | **v1.0 学習ポータル（〜2026-12-06・63問・38目標）** | https://kentarooishi-collab.github.io/ccarp-study/v1.0/ |
@@ -25,7 +25,7 @@ Claude Certified Architect – Professional（CCAR-P）の学習用サイト。G
 | パス | 中身 |
 | --- | --- |
 | `index.html` | **親ポータル（総合ハブ）**：新版 v1.1 / 旧版 v1.0 の呼び分け、改訂差分・配点比較表、共通リソース入口 |
-| `v1.1/` | **新版ポータル（Exam Guide v1.1：2026-12-07〜現行）**：39スキル自己診断、58枚スライド、309問（70問/120分模試・初回/復習後分離・誤答閲覧専用・誤答理由記録・AI分析JSON出力・旧版履歴自動引継）、実践74問（ルーブリック観点別分析）、クラウド比較表・39スキルチェックシート |
+| `v1.1/` | **新版ポータル（Exam Guide v1.1：2026-12-07〜現行）**：39スキル自己診断、58枚スライド、336問（9本番共通シナリオ×3問・成果物読解27問・70問/120分模試・初回/復習後分離・誤答閲覧専用・誤答理由記録・AI分析JSON出力・旧版履歴自動引継）、実践74問（ルーブリック観点別分析）、クラウド比較表・39スキルチェックシート |
 | `v1.0/` | **旧版アーカイブ（Exam Guide v1.0：〜2026-12-06）**：38目標ポータル、51枚スライド、基礎200問（63問模試・誤答分析・閲覧専用・JSON出力）、実践54問、資料 |
 | `bank/` | **共通問題バンク**：`bank/inbox/` に置いたMDを GitHub Actions が自動チェックして取り込む追加問題（v1.0/v1.1両対応。書式は `bank/FORMAT.md`） |
 | `slides/`, `drill/`, `cases/`, `docs/` | 旧ブックマーク用の後方互換ブリッジ（クエリとハッシュを保持して `v1.1/` へ転送） |
